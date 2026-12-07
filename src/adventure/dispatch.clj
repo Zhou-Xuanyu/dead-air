@@ -1,0 +1,70 @@
+(ns adventure.dispatch
+  (:require [clojure.string :as str]
+            [clojure.core.match :refer [match]]
+            [adventure.actions :as actions]
+            [adventure.tools :as tools]))
+
+;; # Dispatch: decide which action a command means.
+;;
+;; Matches the command against the normal verbs and calls the right function
+;; in actions (or tools/use-item for `use`).  Commands typed while using a
+;; tool never come here: the tool's own REPL handles them (see tools).
+
+;; Every word the player may use for a direction, mapped to the real one.
+(def directions
+  {:n :north, :north :north
+   :s :south, :south :south
+   :e :east,  :east  :east
+   :w :west,  :west  :west})
+
+;; Verbs that need exactly one thing after them (take antenna-feed).
+(def object-verbs #{:examine :inspect :take :drop :use :read})
+
+;; Replies to a command nobody understands; one is picked at random.
+(def confused
+  ["I don't understand."
+   "The static swallows your words."
+   "Nothing in the station responds to that."
+   "You mutter it to yourself.  Nothing happens."
+   "Dead air."])
+
+(defn respond
+  "Carry out command and return the new state.
+  `match` tries the patterns top to bottom; the first one that fits wins."
+  [state command]
+  (match command
+    ;; --- moving ---
+    [(d :guard directions)]      (actions/go state (directions d))
+    [:go (d :guard directions)]  (actions/go state (directions d))
+
+    ;; --- looking ---
+    [:look]                      (actions/look state)
+    [:inspect]                   (actions/inspect state)
+    [:examine x]                 (actions/examine state x)
+    [:inspect x]                 (actions/examine state x)
+    ;; treats the same as examine when called followed by object
+
+    ;; --- items ---
+    [:take x]                    (actions/take-item state x)
+    [:drop x]                    (actions/drop-item state x)
+    [:i]                         (actions/inventory state)
+    [:inventory]                 (actions/inventory state)
+
+    ;; --- tools ---
+    [:use x]                     (tools/use-item state x)
+    [:read x]                    (tools/use-item state x)
+
+    [:help]                      (actions/help state)
+    [:h]                         (actions/help state)
+    [:quit]                      (actions/quit state)
+
+    ;; --- errors ---
+    ;; a verb with nothing after it: "take"
+    [(v :guard object-verbs)]
+    (do (println (str (str/capitalize (name v)) " what?")) state)
+    ;; a verb with 2+ words after it: "take antenna feed"
+    [(v :guard object-verbs) _ _ & _]
+    (do (println "Names are one word, with dashes: e.g. antenna-feed.") state)
+
+    :else
+    (do (println (rand-nth confused)) state)))   ; a random reply
