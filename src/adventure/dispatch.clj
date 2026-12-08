@@ -15,7 +15,9 @@
   {:n :north, :north :north
    :s :south, :south :south
    :e :east,  :east  :east
-   :w :west,  :west  :west})
+   :w :west,  :west  :west
+   :u :up,    :up    :up
+   :d :down,  :down  :down})
 
 ;; Verbs that need exactly one thing after them (take antenna-feed).
 (def object-verbs #{:examine :inspect :take :drop :use :read})

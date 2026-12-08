@@ -22,16 +22,13 @@ Maps and flow only; the details are in `DESIGN.md`.
  ┌─────┴─────┐ ┌─────┴─────┐ ┌─────┴─────┐
  │ 1 RF      │─│ 2 STUDIO  │─│ 3 SCOPE   │
  │   FILTER  │ │  ★ START  │ │   / ADC   │
- │ rough,    │ │ antenna   │ │ sampling  │
- │ ~1000 kHz │ │           │ │           │
- └───────────┘ └─────┬─────┘ └───────────┘
-               ┌─────┴─────┐
-               │  0 EXIT   │
-               │  keypad   │
-               └───────────┘
+ │ rough,    │ │ antenna,  │ │ sampling  │
+ │ ~1000 kHz │ │ keypad    │ │           │
+ └───────────┘ └───────────┘ └───────────┘
 ```
 
-Numbered like a keyboard numpad: 1 at the bottom left, 0 (exit) below 2.
+Numbered like a keyboard numpad: 1 at the bottom left.  The exit keypad is
+on the studio's locked door.
 The signal path snakes through in order: 2 → 1 → 2 → 3 → 6 → 9.
 
 ## Floor 2 — demodulation
@@ -95,5 +92,5 @@ The signal path snakes through in order: 2 → 1 → 2 → 3 → 6 → 9.
    Downstairs → 8 Analysis: view message → picture → code
              │
              ▼
-   0 EXIT: enter code → ESCAPED
+   2 Studio keypad: enter code → ESCAPED
 ```

@@ -6,12 +6,12 @@
 ;; | Function    |  Status |
 ;; |-------------+---------|
 ;; | status      |  done   |
-;; | look        |  TODO   |
-;; | inspect     |  TODO   |
-;; | examine     |  TODO   |
-;; | take-item   |  TODO   |
-;; | drop-item   |  TODO   |
-;; | inventory   |  TODO   |
+;; | look        |  done   |
+;; | inspect     |  done   |
+;; | examine     |  done   |
+;; | take-item   |  done   |
+;; | drop-item   |  done   |
+;; | inventory   |  done   |
 ;; | help        |  done   |
 ;; | go          |  done   |
 ;; | quit        |  done   |
@@ -142,6 +142,7 @@
 (def help-text
   "Commands:
   n, s, e, w  (or north, go north, ...)   move
+  u, d        (or up, down)               take the stairs
   look                                    describe the room again
   inspect                                 list what's here
   examine <thing>                         look closely at something
