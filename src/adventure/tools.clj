@@ -23,13 +23,15 @@
 ;;
 ;; Each instrument adds the next signal to the inventory; the inputs stay:
 ;;
-;;   antenna-feed -> filtered-feed -> samples -> if-signal -> clean-if
-;;     rf-filter      adc              tuner      if-filter
+;;   antenna-feed -> filtered-feed -> if-signal -> clean-if     (floor 1, analog)
+;;              rf-filter        tuner       if-filter
 ;;
-;;   clean-if -> rectified-if -> message                (envelope path)
+;;   clean-if -> rectified-if -> message                (envelope path, analog)
 ;;          diode          rc-filter
-;;   clean-if + carrier-copy -> mixed-signal -> message  (coherent path)
+;;   clean-if + carrier-copy -> mixed-signal -> message  (coherent path, analog)
 ;;            (oscillator)  mixer          low-pass
+;;   clean-if -> samples -> message                      (digital path)
+;;            adc      computer
 ;;
 ;; A wrong setting explains why and changes nothing.  Running an instrument
 ;; again overwrites its output, so a bad band is never a dead end.
@@ -130,64 +132,7 @@
     :else         (do (println "The filter takes: band <low kHz> <high kHz>")
                       state)))
 
-;; ## [2] ADC: filtered-feed -> samples
-
-(defn bandpass-ok?
-  "Bandpass sampling: a rate below 2 x hi still works if the whole band fits
-  in one Nyquist zone:  2 hi / n <= fs <= 2 lo / (n - 1)  for some n >= 2."
-  [lo hi fs]
-  (some (fn [n] (<= (/ (* 2 hi) n) fs (/ (* 2 lo) (dec n))))
-        (range 2 (inc (quot hi (- hi lo))))))
-
-(defn sample
-  "Sample at rate kHz for window microseconds."
-  [state rate window]
-  (let [[lo hi] (get-in state [:items :filtered-feed :band])]
-    (cond
-      (or (nil? rate) (nil? window))
-      (do (println "Two numbers: sample rate in kHz, window in microseconds. Try: sample 100 100")
-          state)
-
-      (and (not (has? state :filtered-feed)) (has? state :antenna-feed))
-      (do (println "A spike sits right on 1000 kHz: something far away folded onto your station.")
-          (println "Once sampled, an alias can't be removed. Filter before the adc.")
-          state)
-
-      (not (has? state :filtered-feed))
-      (wrong-input state :filtered-feed)
-
-      (< rate 100)
-      (do (println "Garbage. You are sampling the broadcast, not the slow message:")
-          (println "the highest frequency here is near the carrier, not a few kHz.")
-          state)
-
-      (not (or (> rate (* 2 hi)) (bandpass-ok? lo hi rate)))
-      (do (println (str "Aliasing: everything above fs/2 = " (/ rate 2) " kHz folds back on top of your band."))
-          (println (str "The highest frequency reaching the adc is " hi " kHz, your band's top edge."))
-          state)
-
-      (< window 333)
-      (do (println "Partial capture: only part of the picture.")
-          (println "The message repeats every 333 microseconds; capture at least one cycle.")
-          state)
-
-      :else
-      (do (if (> rate (* 2 hi))
-            (println "A clean capture.")
-            (println "A clean capture, below 2 x f_max: bandpass sampling! The band fit in one Nyquist zone. Expert work."))
-          (-> state
-              (add-signal :samples)
-              (assoc-in [:items :samples :band] [lo hi]))))))
-
-(defn adc-respond
-  "adc> sample 2200 400"
-  [state command]
-  (match command
-    [:sample rate window] (sample state (number rate) (number window))
-    :else                 (do (println "The adc takes: sample <rate kHz> <window microseconds>")
-                              state)))
-
-;; ## [3] Tuner: samples -> if-signal
+;; ## [2] Tuner: filtered-feed -> if-signal
 
 (defn explain-lo
   "Print why a wrong LO setting (in kHz) does not land the 1000 kHz station
@@ -209,17 +154,17 @@
           (println "Neither is the 455 kHz IF.")))))
 
 (defn set-lo
-  "Set the oscillator to lo kHz.  The right value turns the samples into an
-  if-signal, unless the RF band let the 1910 kHz image in."
+  "Set the oscillator to lo kHz.  The right value turns the filtered-feed
+  into an if-signal, unless the RF band let the 1910 kHz image in."
   [state lo]
-  (let [[_ hi] (get-in state [:items :samples :band])]
+  (let [[_ hi] (get-in state [:items :filtered-feed :band])]
     (cond
       (nil? lo)
       (do (println "The dial is marked in kHz. Try: lo 1000")
           state)
 
-      (not (has? state :samples))
-      (wrong-input state :samples)
+      (not (has? state :filtered-feed))
+      (wrong-input state :filtered-feed)
 
       (contains? #{1395 485} lo)
       (do (println "Polka music! You tuned in the 940 kHz neighbor.")
@@ -235,7 +180,7 @@
       (do (println "Your station is there, but a beacon screams on top of it.")
           (println "1910 kHz also lands on 455: mixing can't tell f_LO - f from f - f_LO.")
           (println "That is the image. Your RF band let it through; it must go before the mixer.")
-          (println "Narrow the band at the rf-filter and sample again.")
+          (println "Narrow the band at the rf-filter and tune again.")
           state)
 
       (contains? #{1455 545} lo)              ; 1000 + 455 or 1000 - 455
@@ -254,7 +199,7 @@
     :else   (do (println "The tuner takes: lo <kHz>")
                 state)))
 
-;; ## [4] IF filter: if-signal -> clean-if
+;; ## [3] IF filter: if-signal -> clean-if
 
 (defn set-width
   "Bandwidth in kHz around 455.  The station needs 40; neighbors enter above 80."
@@ -312,7 +257,7 @@
     :else     (do (println "The scope takes: time <signal> or freq <signal>")
                   state)))
 
-;; ## [5a] Envelope path: clean-if -> rectified-if -> message
+;; ## [4a] Envelope path: clean-if -> rectified-if -> message
 
 (defn diode-respond
   "No knobs: rectify the clean-if."
@@ -355,7 +300,7 @@
     :else   (do (println "The filter takes: rc <microseconds>")
                 state)))
 
-;; ## [5b] Coherent path: oscillator, mixer, low-pass
+;; ## [4b] Coherent path: oscillator, mixer, low-pass
 
 (defn set-osc
   "Make a carrier-copy at f kHz and phase degrees.  Needs 455 and about 0."
@@ -413,7 +358,7 @@
 
     (not (has? state :carrier-copy))
     (do (println "One input is empty. The mixer needs the carrier-copy too.")
-        (println "Make it in the oscillator room, north of here.")
+        (println "Make it in the oscillator room, west of here.")
         state)
 
     :else
@@ -451,6 +396,69 @@
     :else       (do (println "The filter takes: cutoff <kHz>")
                     state)))
 
+;; ## [4c] Digital path: clean-if -> samples -> message
+
+(def if-band
+  "Where the clean-if sits: 455 +- 20 kHz."
+  [435 475])
+
+(defn bandpass-ok?
+  "Bandpass sampling: a rate below 2 x hi still works if the whole band fits
+  in one Nyquist zone:  2 hi / n <= fs <= 2 lo / (n - 1)  for some n >= 2."
+  [lo hi fs]
+  (some (fn [n] (<= (/ (* 2 hi) n) fs (/ (* 2 lo) (dec n))))
+        (range 2 (inc (quot hi (- hi lo))))))
+
+(defn sample
+  "Sample the clean-if at rate kHz for window microseconds."
+  [state rate window]
+  (let [[lo hi] if-band]
+    (cond
+      (or (nil? rate) (nil? window))
+      (do (println "Two numbers: sample rate in kHz, window in microseconds. Try: sample 100 100")
+          state)
+
+      (not (has? state :clean-if))
+      (wrong-input state :clean-if)
+
+      (< rate 100)
+      (do (println "Garbage. You are sampling the carrier, not the slow message:")
+          (println "the highest frequency here is near the IF (intermediate frequency), not a few kHz.")
+          state)
+
+      (not (or (> rate (* 2 hi)) (bandpass-ok? lo hi rate)))
+      (do (println (str "Aliasing: everything above fs/2 = " (/ rate 2.0) " kHz folds back on top of your station."))
+          (println (str "The highest frequency reaching the adc is " hi " kHz, the top edge of the clean-if."))
+          state)
+
+      (< window 333)
+      (do (println "Partial capture: only part of the picture.")
+          (println "The message repeats every 333 microseconds; capture at least one cycle.")
+          state)
+
+      :else
+      (do (if (> rate (* 2 hi))
+            (println "A clean capture.")
+            (println "A clean capture, below 2 x f_max: bandpass sampling! The band fit in one Nyquist zone. Expert work."))
+          (add-signal state :samples)))))
+
+(defn adc-respond
+  "adc> sample 1000 400"
+  [state command]
+  (match command
+    [:sample rate window] (sample state (number rate) (number window))
+    :else                 (do (println "The adc takes: sample <rate kHz> <window microseconds>")
+                              state)))
+
+(defn computer-respond
+  "No knobs: the program demodulates the samples."
+  [state _]
+  (if (has? state :samples)
+    (do (println "The program finds the carrier in the samples.")
+        (println "It takes |x| of every sample and averages out the carrier: a digital envelope detector.")
+        (add-signal state :message))
+    (wrong-input state :samples)))
+
 ;; ## The tool REPL
 
 (defn tool-respond
@@ -470,6 +478,7 @@
     :oscillator (oscillator-respond state command)
     :mixer      (mixer-respond state command)
     :low-pass   (low-pass-respond state command)
+    :computer   (computer-respond state command)
     (do (println "Nothing happens.")
         state)))
 

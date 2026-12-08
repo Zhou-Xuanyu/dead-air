@@ -8,16 +8,17 @@
 ;;      │             │              │
 ;;   4 STAIRS ─── 5 HALLWAY ──── 6 TUNING
 ;;      │             │              │
-;;   1 RF-ROOM ── 2 STUDIO ★ ─── 3 SAMPLING-ROOM
+;;   1 RF-ROOM ── 2 STUDIO ★ ─── 3 ARCHIVE
 ;;              (keypad on the locked south door)
 ;;
-;; Floor 2 (up from the stairs):
+;; Floor 2 (up from the stairs; the landing sits right above them):
+;; three ways to detect the message, one per row.
 ;;
-;;   A DIODE-ROOM ─── B LANDING ─── C OSC-ROOM
-;;      │                              │
-;;   D RC-ROOM                      E MIXER-ROOM
-;;                                     │
-;;                                  F LOWPASS-ROOM
+;;   OSC-ROOM ──── MIXER-ROOM ───── LOWPASS-ROOM     coherent (analog)
+;;      │
+;;   LANDING ───── SAMPLING-ROOM ── COMPUTER-ROOM    digital
+;;      │
+;;   DIODE-ROOM ── RC-ROOM                           envelope (analog)
 ;;
 ;; Naming: every thing has a ONE-WORD name, with dashes if needed
 ;; (antenna-feed).  Descriptions show it exactly as the player must type it.
@@ -36,16 +37,16 @@
                       :east  :studio}
                 :contents #{:rf-filter}}
    :studio     {:title "in the studio"
-                :desc "A small broadcast studio, dead silent.  A cable from the roof antenna ends in a wall-jack, and an antenna-feed hangs from it.  The hallway is north, the RF (radio frequency) filter room west, the sampling room east.  The way out, a heavy door, is locked; a keypad glows beside it."
+                :desc "A small broadcast studio, dead silent.  A cable from the roof antenna ends in a wall-jack, and an antenna-feed hangs from it.  The hallway is north, the RF (radio frequency) filter room west, the archive east.  The way out, a heavy door, is locked; a keypad glows beside it."
                 :dir {:north :hallway
                       :west  :rf-room
-                      :east  :sampling-room}
+                      :east  :archive}
                 :contents #{:wall-jack :antenna-feed :keypad}}
-   :sampling-room {:title "in the sampling room"
-                   :desc "The border between analog and digital.  An adc (analog-to-digital converter) on the bench turns a signal into numbers.  Everything after this room works on samples.  The tuning room is north, the studio west."
-                   :dir {:north :tuning
-                         :west  :studio}
-                   :contents #{:adc}}
+   :archive    {:title "in the archive"
+                :desc "Shelves of old logbooks and tape reels, smelling of dust.  A handbook lies open on a reading stand, as if someone left it for you.  The tuning room is north, the studio west."
+                :dir {:north :tuning
+                      :west  :studio}
+                :contents #{:handbook}}
 
    ;; --- floor 1, middle row ---
    :stairs     {:title "at the foot of the stairs"
@@ -63,10 +64,10 @@
                       :east  :tuning}
                 :contents #{:map :credits}}
    :tuning     {:title "in the tuning room"
-                :desc "A narrow room lined with racks.  A tuner with a big frequency dial sits on the bench, humming quietly.  The IF (intermediate frequency) filter room is north, the hallway west, the sampling room south."
+                :desc "A narrow room lined with racks.  A tuner with a big frequency dial sits on the bench, humming quietly.  The IF (intermediate frequency) filter room is north, the hallway west, the archive south."
                 :dir {:north :if-room
                       :west  :hallway
-                      :south :sampling-room}
+                      :south :archive}
                 :contents #{:tuner}}
 
    ;; --- floor 1, top row ---
@@ -89,34 +90,47 @@
 
    ;; --- floor 2 ---
    :landing      {:title "on the second-floor landing"
-                  :desc "The top of the stairs.  Two paths split here: the envelope-detector wing starts at the diode room to the west, the coherent-detector wing at the oscillator room to the east.  The stairs lead down."
-                  :dir {:down :stairs
-                        :west :diode-room
-                        :east :osc-room}
+                  :desc "The top of the stairs.  Three paths split here: the coherent-detector wing starts at the oscillator room to the north, the digital wing at the sampling room to the east, and the envelope-detector wing at the diode room to the south.  The stairs lead down."
+                  :dir {:down  :stairs
+                        :north :osc-room
+                        :east  :sampling-room
+                        :south :diode-room}
                   :contents #{}}
-   :diode-room   {:title "in the diode room"
-                  :desc "The first stop on the envelope path.  A diode block on the bench, a digital model of a real diode, lets values through one way only.  The RC (resistor-capacitor) filter room is south, the landing east."
-                  :dir {:east  :landing
-                        :south :rc-room}
-                  :contents #{:diode}}
-   :rc-room      {:title "in the RC filter room"
-                  :desc "The end of the envelope path.  An rc-filter (resistor-capacitor filter) sits on the bench.  The diode room is north."
-                  :dir {:north :diode-room}
-                  :contents #{:rc-filter}}
+   ;; north row: coherent path
    :osc-room     {:title "in the oscillator room"
-                  :desc "The first stop on the coherent path.  An oscillator with a frequency dial and a phase knob hums on the bench.  The landing is west, the mixer room south."
-                  :dir {:west  :landing
-                        :south :mixer-room}
+                  :desc "The first stop on the coherent path.  An oscillator with a frequency dial and a phase knob hums on the bench.  The landing is south, the mixer room east."
+                  :dir {:south :landing
+                        :east  :mixer-room}
                   :contents #{:oscillator}}
    :mixer-room   {:title "in the mixer room"
-                  :desc "A mixer with two inputs and one output multiplies whatever you feed it.  The oscillator room is north, the low-pass room south."
-                  :dir {:north :osc-room
-                        :south :lowpass-room}
+                  :desc "A mixer with two inputs and one output multiplies whatever you feed it.  The oscillator room is west, the low-pass room east."
+                  :dir {:west :osc-room
+                        :east :lowpass-room}
                   :contents #{:mixer}}
    :lowpass-room {:title "in the low-pass room"
-                  :desc "The end of the coherent path.  A low-pass filter keeps only the slow part of a signal.  The mixer room is north."
-                  :dir {:north :mixer-room}
-                  :contents #{:low-pass}}})
+                  :desc "The end of the coherent path.  A low-pass filter keeps only the slow part of a signal.  The mixer room is west."
+                  :dir {:west :mixer-room}
+                  :contents #{:low-pass}}
+   ;; middle row: digital path
+   :sampling-room {:title "in the sampling room"
+                   :desc "The first stop on the digital path, the border between analog and digital.  An adc (analog-to-digital converter) on the bench turns a signal into numbers.  The landing is west, the computer room east."
+                   :dir {:west :landing
+                         :east :computer-room}
+                   :contents #{:adc}}
+   :computer-room {:title "in the computer room"
+                   :desc "The end of the digital path.  A computer hums under a desk, its screen showing a demodulation program waiting for samples.  The sampling room is west."
+                   :dir {:west :sampling-room}
+                   :contents #{:computer}}
+   ;; south row: envelope path
+   :diode-room   {:title "in the diode room"
+                  :desc "The first stop on the envelope path.  A diode on the bench lets current through one way only.  The landing is north, the RC (resistor-capacitor) filter room east."
+                  :dir {:north :landing
+                        :east  :rc-room}
+                  :contents #{:diode}}
+   :rc-room      {:title "in the RC filter room"
+                  :desc "The end of the envelope path.  An rc-filter (resistor-capacitor filter) sits on the bench.  The diode room is west."
+                  :dir {:west :diode-room}
+                  :contents #{:rc-filter}}})
 
 ;; Every thing in the game, fixtures and items alike.
 ;;   :name        how it is shown (always the same as its key)
@@ -128,8 +142,8 @@
 ;;   :carry       true = must be carried to use it
 ;;   :usage       printed on entering the tool's REPL: what to type there.
 ;;                A tool without :usage has no knobs: `use` acts at once.
-;;   :band        set while playing (filtered-feed, samples): the RF band
-;;                [lo hi] that made it
+;;   :band        set while playing (filtered-feed): the RF band [lo hi]
+;;                that made it
 
 (def init-items
   {;; --- studio ---
@@ -141,22 +155,18 @@
    ;; --- RF filter room ---
    :rf-filter    {:name "rf-filter" :fixed true :tool true
                   :usage "Set the pass band with: band <low kHz> <high kHz>"
-                  :desc "A rough band-pass filter.  Two dials set its low and high edges in kHz.  It removes far-away junk before sampling."}
-   ;; --- sampling room ---
-   :adc          {:name "adc" :fixed true :tool true
-                  :usage "Sample with: sample <rate kHz> <window microseconds>"
-                  :desc "An analog-to-digital converter.  Two knobs: sample rate (kHz) and capture window (microseconds)."}
+                  :desc "A rough band-pass filter.  Two dials set its low and high edges in kHz.  It removes far-away junk, including the image, before the mixer."}
    ;; --- hallway ---
    :map          {:name "map"
                   :desc "A hand-drawn map of the station:
 
   FLOOR 1                                       FLOOR 2
 
-  OFFICE ---- SCOPE-ROOM -- IF-ROOM             DIODE-ROOM -- LANDING --- OSC-ROOM
-  |           |             |                   |                         |
-  STAIRS ---- HALLWAY ----- TUNING              RC-ROOM                   MIXER-ROOM
-  |           |             |                                             |
-  RF-ROOM --- STUDIO ------ SAMPLING-ROOM                                 LOWPASS-ROOM
+  OFFICE ---- SCOPE-ROOM -- IF-ROOM     OSC-ROOM ---- MIXER-ROOM ---- LOWPASS-ROOM
+  |           |             |           |
+  STAIRS ---- HALLWAY ----- TUNING      LANDING ----- SAMPLING-ROOM - COMPUTER-ROOM
+  |           |             |           |
+  RF-ROOM --- STUDIO ------ ARCHIVE     DIODE-ROOM -- RC-ROOM
 
   STAIRS (up) <-> LANDING (down)"}
    :credits      {:name "credits" :fixed true
@@ -164,16 +174,15 @@
    ;; --- tuning room ---
    :tuner        {:name "tuner" :fixed true :tool true
                   :usage "Set the oscillator with: lo <kHz>"
-                  :desc "A digital tuner: an input for captured samples, a local oscillator (LO) dial marked in kHz, and an output marked IF (intermediate frequency)."}
+                  :desc "A tuner: a local oscillator (LO) and a mixer in one box.  An input for the filtered-feed, an LO dial marked in kHz, and an output marked IF (intermediate frequency)."}
    ;; --- office ---
    :plaque       {:name "plaque" :fixed true
                   :desc "A brass plaque: \"Licensed to broadcast on 1000 kHz.\""}
    :chassis      {:name "chassis" :fixed true
                   :desc "The bare metal frame of an old receiver.  A stamped label reads: \"IF 455 kHz\".  IF stands for intermediate frequency."}
    :desk         {:name "desk" :fixed true
-                  :desc "A desk buried in old logbooks and coffee rings."
-                  :reveals :handbook
-                  :reveal-text "Under a pile of logbooks you find a handbook."}
+                  :desc "A desk buried in old logbooks and coffee rings."}
+   ;; --- archive ---
    :handbook     {:name "handbook" :tool true :carry true
                   :usage "Type a topic, or contents for the list."
                   :desc "A worn Radio Operator's Handbook.  It looks portable; you could take it and read it."}
@@ -187,10 +196,10 @@
                   :desc "A precise band-pass filter, fixed at 455 kHz.  One dial sets its bandwidth in kHz."}
    ;; --- floor 2: envelope path ---
    :diode        {:name "diode" :fixed true :tool true
-                  :desc "A diode block: a digital model of a diode.  Positive samples pass, negative ones become zero.  No knobs: just use it."}
+                  :desc "A diode.  It passes the positive half of a signal and blocks the negative half.  No knobs: just use it."}
    :rc-filter    {:name "rc-filter" :fixed true :tool true
                   :usage "Set the time constant with: rc <microseconds>"
-                  :desc "A digital model of a capacitor and a resistor.  The capacitor charges to each peak; the resistor lets it drain slowly, so the output traces the outline of the signal.  A dial sets the time constant RC (resistance times capacitance)."}
+                  :desc "A capacitor and a resistor.  The capacitor charges to each peak; the resistor lets it drain slowly, so the output traces the outline of the signal.  A dial sets the time constant RC (resistance times capacitance)."}
    ;; --- floor 2: coherent path ---
    :oscillator   {:name "oscillator" :fixed true :tool true
                   :usage "Set it with: osc <kHz> <phase degrees>"
@@ -200,6 +209,12 @@
    :low-pass     {:name "low-pass" :fixed true :tool true
                   :usage "Set the cutoff with: cutoff <kHz>"
                   :desc "A low-pass filter.  It keeps the slow message and removes the high-frequency leftover."}
+   ;; --- floor 2: digital path ---
+   :adc          {:name "adc" :fixed true :tool true
+                  :usage "Sample with: sample <rate kHz> <window microseconds>"
+                  :desc "An analog-to-digital converter.  Two knobs: sample rate (kHz) and capture window (microseconds)."}
+   :computer     {:name "computer" :fixed true :tool true
+                  :desc "A computer running a demodulation program.  Feed it samples and it finds the carrier and recovers the message on its own.  No knobs: just use it."}
 
    ;; --- the signal: one item that changes form at each stage ---
    :antenna-feed  {:name "antenna-feed"
@@ -207,7 +222,7 @@
    :filtered-feed {:name "filtered-feed"
                    :desc "The antenna signal after the RF (radio frequency) filter.  Far-away junk is gone; your station and its close neighbors remain."}
    :samples       {:name "samples"
-                   :desc "A memory card of captured samples: the filtered signal, now as numbers."}
+                   :desc "A memory card of captured samples: the clean-if, now as numbers."}
    :if-signal     {:name "if-signal"
                    :desc "Your station, moved to 455 kHz.  Its neighbors still whisper on either side."}
    :clean-if      {:name "clean-if"
@@ -279,27 +294,6 @@ else.  It keeps a wide band around your station and removes far-away
 junk, including the image (see: image).  It does not need to be exact;
 the IF (intermediate frequency) filter does the fine work later."]
 
-   [:sampling
-    "SAMPLING
-An adc (analog-to-digital converter) measures a signal fs times per
-second.  To capture a signal without damage (Nyquist):
-
-    fs > 2 f_max
-
-f_max is the highest frequency that reaches the adc.  That is the
-broadcast in the air, not the slow message: limit it with the RF
-(radio frequency) filter first.  Capture at least one full cycle of the message."]
-
-   [:aliasing
-    "ALIASING
-Sampled too slowly, a frequency f shows up at a false place:
-
-    f_alias = |f - k fs|   (k = the whole number that gets it closest to 0)
-
-Example: fs = 1000 kHz turns a 1700 kHz signal into 300 kHz.
-Once sampled, an alias looks exactly like a real signal, so no later
-filter can remove it.  Filter BEFORE you sample."]
-
    [:if
     "IF (intermediate frequency)
 A receiver does not re-tune its filters for every station.  It moves
@@ -346,7 +340,7 @@ A narrow band-pass fixed at the IF.  Its bandwidth decides what survives:
 Look at the spectrum to see how wide the station is."]
 
    [:envelope
-    "ENVELOPE DETECTOR (upstairs, west)
+    "ENVELOPE DETECTOR (upstairs, south wing)
 1. diode: keeps only the positive half of the wave.
 2. rc-filter: the capacitor charges to each peak and the resistor lets
    it drain slowly, so the output follows the outline:
@@ -358,7 +352,7 @@ capacitance, B the message bandwidth.
 Simple and phase-free.  Works only when m <= 1 (see: am)."]
 
    [:coherent
-    "COHERENT DETECTOR (upstairs, east)
+    "COHERENT DETECTOR (upstairs, north wing)
 1. oscillator: a copy of the carrier, now at the IF (intermediate
    frequency), with phase phi.
 2. mixer: multiplies the signal by the copy:
@@ -366,7 +360,38 @@ Simple and phase-free.  Works only when m <= 1 (see: am)."]
        (1 + m x(t)) cos(phi) / 2   +   a part at 2 f_IF
 
 3. low-pass: removes the part at 2 f_IF; the message is left.
-cos(0) = 1 is the strongest; cos(90 deg) = 0 is silence."]])
+cos(0) = 1 is the strongest; cos(90 deg) = 0 is silence."]
+
+   [:sampling
+    "SAMPLING
+An adc (analog-to-digital converter) measures a signal fs times per
+second.  To capture a signal without damage (Nyquist):
+
+    fs > 2 f_max
+
+f_max is the highest frequency that reaches the adc.  That is the
+carrier, not the slow message: here the clean-if, whose top edge is
+the IF (intermediate frequency) plus the message bandwidth.
+Capture at least one full cycle of the message."]
+
+   [:aliasing
+    "ALIASING
+Sampled too slowly, a frequency f shows up at a false place:
+
+    f_alias = |f - k fs|   (k = the whole number that gets it closest to 0)
+
+Example: fs = 1000 kHz turns a 1700 kHz signal into 300 kHz.
+Once sampled, an alias looks exactly like a real signal, so no later
+filter can remove it.  Filter BEFORE you sample."]
+
+   [:digital
+    "DIGITAL DETECTOR (upstairs, east wing)
+1. adc: samples the clean-if (see: sampling, aliasing).
+2. computer: a program finds the carrier and takes the envelope in
+   software: the size |x| of every sample, then an average that
+   smooths out the carrier.
+No phase to match and no capacitor to pick: the hard part is
+sampling right."]])
 
 
 ;; What the scope shows for each signal: predrawn, since the player only
@@ -403,14 +428,14 @@ Your station spans 980 to 1020 kHz."}
    {:wave "
   . . . . . . . . . . . . . . . . . . . . . . . .
  . . . . . . . . . . . . . . . . . . . . . . . . .
-Dots: the signal, measured at the sample rate you chose."
+Dots: the clean-if, measured at the sample rate you chose."
     :spectrum "
-        #          #          #
-       ###        ###        ###
+                   #
+                  ###
   ------+----------+----------+---------------> kHz
-       940       1000       1060
-      polka       ours      talk
-The same stations as the filtered-feed: nothing folded on top of them."}
+       395        455        515
+                  ours
+The same as the clean-if: nothing folded on top of it."}
 
    :if-signal
    {:wave "
@@ -503,15 +528,10 @@ A 3 kHz tone and its harmonics, all below 20 kHz."}})
 ;; Each `hint` in that room gives the next one; the last one repeats.
 (def room-hints
   {:rf-room
-   ["The analog-to-digital converter (adc) in the sampling room can only sample what this filter lets through.  What should it keep?"
+   ["This filter decides what reaches the tuner's mixer.  What should it keep, and what must it stop?"
     "Keep your station whole, drop far-away signals.  Look at the antenna-feed's spectrum in the scope room."
     "The band must cover 980 to 1020 kHz and stay below the 1910 kHz beacon."
     "Try: band 950 1050"]
-   :sampling-room
-   ["Sample fast enough, and long enough."
-    "Nyquist: the rate must be above twice the highest frequency reaching the adc.  The window must hold one whole cycle of the message."
-    "fs > 2 x (top edge of your RF band).  Window >= one message period = 1 / 3 kHz."
-    "With band 950 1050, try: sample 2200 400"]
    :tuning
    ["Your station has to land on the receiver's IF (intermediate frequency).  Two numbers in the office tell you both."
     "Mixing makes copies at f_LO + f and |f_LO - f|.  Read the handbook page on mixing."
@@ -530,8 +550,8 @@ A 3 kHz tone and its harmonics, all below 20 kHz."}})
    :diode-room
    ["Bring the clean-if and use the diode."
     "The diode keeps the positive half, so the outline can be followed."
-    "Then go south to the rc-filter."
-    "use diode, then go south."]
+    "Then go east to the rc-filter."
+    "use diode, then go east."]
    :rc-room
    ["The capacitor must follow the outline, not the carrier."
     "Too short and it follows every carrier wiggle; too long and it can't follow the message."
@@ -544,26 +564,36 @@ A 3 kHz tone and its harmonics, all below 20 kHz."}})
     "Try: osc 455 0"]
    :mixer-room
    ["The mixer needs two inputs: the clean-if and the carrier-copy."
-    "Get the carrier-copy from the oscillator room to the north, then use the mixer."
+    "Get the carrier-copy from the oscillator room to the west, then use the mixer."
     "use mixer"
-    "use mixer, then go south."]
+    "use mixer, then go east."]
    :lowpass-room
    ["Keep the message, remove the leftover."
     "The message is below 20 kHz; the leftover sits at twice the IF (intermediate frequency)."
     "20 <= cutoff < 2 x 455 = 910."
-    "Try: cutoff 100"]})
+    "Try: cutoff 100"]
+   :sampling-room
+   ["Sample fast enough, and long enough."
+    "Nyquist: the rate must be above twice the highest frequency reaching the adc.  The window must hold one whole cycle of the message."
+    "The clean-if spans 435 to 475 kHz, so fs > 2 x 475 = 950.  Window >= one message period = 1 / 3 kHz, about 333 us."
+    "Try: sample 1000 400"]
+   :computer-room
+   ["Bring the samples and use the computer."
+    "The program does the detection for you: it needs samples, nothing else."
+    "use computer"
+    "use computer, then read the message on the scope."]})
 
 ;; Where to go next, by the signal form the player carries.  Used by `todo`
 ;; and by tools refusing the wrong signal.  Checked in this order.
 (def next-steps
   [[:message       "Look at the message on the scope (scope room), then enter the code at the studio keypad."]
-   [:mixed-signal  "Remove the leftover: the low-pass room, south of the mixer room."]
-   [:rectified-if  "Trace the outline: the RC (resistor-capacitor) filter room, south of the diode room."]
-   [:carrier-copy  "Mix it with the clean-if: the mixer room, south of the oscillator room."]
-   [:clean-if      "Detect the message upstairs: the diode room (west) or the oscillator room (east)."]
+   [:mixed-signal  "Remove the leftover: the low-pass room, east of the mixer room."]
+   [:rectified-if  "Trace the outline: the RC (resistor-capacitor) filter room, east of the diode room."]
+   [:carrier-copy  "Mix it with the clean-if: the mixer room, east of the oscillator room."]
+   [:samples       "Run the program: the computer room, east of the sampling room."]
+   [:clean-if      "Detect the message upstairs: the oscillator room (north), the sampling room (east) or the diode room (south)."]
    [:if-signal     "Remove the neighbors: the IF (intermediate frequency) filter room, north of the tuning room."]
-   [:samples       "Move your station to the IF (intermediate frequency): the tuning room, north of the sampling room."]
-   [:filtered-feed "Sample it: the sampling room, east of the studio."]
+   [:filtered-feed "Move your station to the IF (intermediate frequency): the tuning room, east of the hallway."]
    [:antenna-feed  "Filter it: the RF (radio frequency) filter room, west of the studio."]])
 
 ;; Said when the player carries no signal at all.

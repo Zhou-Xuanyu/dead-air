@@ -317,8 +317,7 @@ Names are one word, with dashes: antenna-feed.")
     (println "You now carry the map and the handbook.")
     (-> state
         (assoc-in [:adventurer :seen] (set rooms))
-        (update-in [:adventurer :inventory] into gifts)
-        (update-in [:items :desk] dissoc :reveals))))   ; nothing left under the desk
+        (update-in [:adventurer :inventory] into gifts))))
 
 (defn quit
   "Say goodbye and mark the game as done, which stops the main loop."
