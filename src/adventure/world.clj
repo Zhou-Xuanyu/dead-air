@@ -227,12 +227,14 @@
 ;;   :tick       number of commands entered so far
 ;;   :seen       keys of the rooms already visited
 ;;   :hints      room -> how many hints were already given there
+;;   :mode       :easy, :medium or :hard: which help commands work
 (def init-adventurer
   {:location :studio
    :inventory #{}
    :tick 0
    :seen #{}
-   :hints {}})
+   :hints {}
+   :mode :hard})
 
 ;; Handbook pages, in receiver order: [topic page] pairs.
 ;; A vector, not a map, so `contents` lists them in this order.

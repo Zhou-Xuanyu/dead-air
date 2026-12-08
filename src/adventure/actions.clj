@@ -15,6 +15,7 @@
 ;; | inventory   |  done   |
 ;; | hint        |  done   |
 ;; | todo        |  done   |
+;; | mode        |  done   |
 ;; | help        |  done   |
 ;; | options     |  done   |
 ;; | go          |  done   |
@@ -172,6 +173,10 @@
   use <thing> / read <thing>              operate a tool, read a book
   hint                                    a hint for this room (ask again for more)
   todo                                    what to do next
+  mode                                    show the difficulty (starts on hard)
+  mode easy / medium / hard               easy: hint and todo work
+                                          medium: only todo works
+                                          hard: neither works
   help                                    this list
   quit                                    leave the game
 Names are one word, with dashes: antenna-feed.")
@@ -194,24 +199,62 @@ Names are one word, with dashes: antenna-feed.")
       world/first-step)))
 
 (defn hint
-  "The next hint of this room's ladder (the last one repeats)."
+  "The next hint of this room's ladder (the last one repeats).
+  Easy mode only."
   [state]
   (let [location (get-in state [:adventurer :location])
+        mode     (get-in state [:adventurer :mode])
         ladder   (get world/room-hints location)
         given    (get-in state [:adventurer :hints location] 0)]
-    (if ladder
+    (cond
+      (not= mode :easy)
+      (do (println (str "No hints in " (name mode) " mode. (mode easy turns them on.)"))
+          state)
+
+      (nil? ladder)
+      (do (println "No hints for this room. Try todo.")
+          state)
+
+      :else
       (let [last-i (dec (count ladder))
             i      (min given last-i)]           ; past the end: repeat the last
         (println (str "Hint " (inc i) "/" (count ladder) ": " (nth ladder i)))
-        (assoc-in state [:adventurer :hints location] (inc given)))
-      (do (println "No hints for this room. Try todo.")
-          state))))
+        (assoc-in state [:adventurer :hints location] (inc given))))))
 
 (defn todo
-  "What to do next, judged by the signal the player carries."
+  "What to do next, judged by the signal the player carries.
+  Easy and medium mode."
   [state]
-  (println (next-step state))
+  (if (= (get-in state [:adventurer :mode]) :hard)
+    (println "No todo in hard mode. (mode medium turns it on.)")
+    (println (next-step state)))
   state)
+
+;; ## Difficulty
+
+(def modes
+  "Each mode and what it says when chosen."
+  {:easy   "Easy: hint and todo both work."
+   :medium "Medium: no room hints; todo still works."
+   :hard   "Hard: no hint, no todo. Tools still explain your mistakes."})
+
+(defn mode
+  "mode        -- show the current mode.
+  mode hard   -- change it."
+  [state new-mode]
+  (let [current (get-in state [:adventurer :mode])]
+    (cond
+      (nil? new-mode)
+      (do (println (str "Mode: " (name current) ". Change it with: mode easy, mode medium or mode hard."))
+          state)
+
+      (contains? modes new-mode)
+      (do (println (get modes new-mode))
+          (assoc-in state [:adventurer :mode] new-mode))
+
+      :else
+      (do (println "Modes: easy, medium, hard.")
+          state))))
 
 ;; ## Moving and quitting
 

@@ -60,6 +60,8 @@
 
     [:hint]                      (actions/hint state)
     [:todo]                      (actions/todo state)
+    [:mode]                      (actions/mode state nil)
+    [:mode m]                    (actions/mode state m)
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
     [:quit]                      (actions/quit state)

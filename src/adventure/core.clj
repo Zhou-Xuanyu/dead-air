@@ -20,7 +20,8 @@
   Each iteration: prompt -> read -> parse -> respond -> tick -> recur
   ."
   [& args]
-  (println "Type help for a list of commands.\n")
+  (println "Type help for a list of commands.")
+  (println "Mode: hard (no hint, no todo). Stuck? Type mode easy.\n")
   (loop [state (actions/status world/init-state)]
     (print "\nNow what?\n> ")
     (flush)
