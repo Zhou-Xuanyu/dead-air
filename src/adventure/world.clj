@@ -349,6 +349,11 @@ Look at the spectrum to see how wide the station is."]
 
 f_IF is the intermediate frequency, RC the resistance times the
 capacitance, B the message bandwidth.
+Too small an RC: the capacitor empties between carrier peaks, and the
+output still wiggles at f_IF.  Too large: it can't drain fast enough
+to follow the message down.  \"<<\" means a few times smaller; pick a
+value near the middle.
+Example: f_IF = 100 kHz (10 us) and B = 5 kHz (200 us): RC = 45 us.
 Simple and phase-free.  Works only when m <= 1 (see: am)."]
 
    [:coherent
