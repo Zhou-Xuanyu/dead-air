@@ -62,6 +62,7 @@
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
     [:quit]                      (actions/quit state)
+    [:cs225]                     (actions/cs225 state)   ; cheat, not in help
 
     ;; --- errors ---
     ;; a verb with nothing after it: "take"

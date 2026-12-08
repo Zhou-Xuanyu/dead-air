@@ -18,6 +18,7 @@
 ;; | options     |  done   |
 ;; | go          |  done   |
 ;; | jump        |  done   |
+;; | cs225       |  done   |
 ;; | quit        |  done   |
 
 ;; ## Helpers (shared with tools)
@@ -249,6 +250,14 @@ Names are one word, with dashes: antenna-feed.")
 
       :else
       (status (assoc-in state [:adventurer :location] room)))))
+
+;; ## Cheat (for debugging; not in help)
+
+(defn cs225
+  "Mark every room as visited, so `jump` can go anywhere."
+  [state]
+  (println "Cheat on: every room counts as visited.")
+  (assoc-in state [:adventurer :seen] (set (keys (:rooms state)))))
 
 (defn quit
   "Say goodbye and mark the game as done, which stops the main loop."
