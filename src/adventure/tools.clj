@@ -436,7 +436,7 @@
         state)
 
     (>= cutoff 910)
-    (do (println "A high whine remains: the leftover at twice the IF gets through.")
+    (do (println "A high whine remains: the leftover at twice the IF (intermediate frequency) gets through.")
         state)
 
     :else
