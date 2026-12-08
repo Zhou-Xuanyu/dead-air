@@ -1,5 +1,6 @@
 (ns adventure.actions
-  (:require [clojure.string :as str]))
+  (:require [clojure.string :as str]
+            [adventure.world :as world]))
 
 ;; # Actions: what the player does while walking around.
 ;;
@@ -12,9 +13,24 @@
 ;; | take-item   |  done   |
 ;; | drop-item   |  done   |
 ;; | inventory   |  done   |
+;; | hint        |  done   |
 ;; | help        |  done   |
+;; | options     |  done   |
 ;; | go          |  done   |
 ;; | quit        |  done   |
+
+;; ## Helpers (shared with tools)
+
+(defn has?
+  "Is the player carrying item?"
+  [state item]
+  (contains? (get-in state [:adventurer :inventory]) item))
+
+(defn in-room?
+  "Is item in the room the player is standing in?"
+  [state item]
+  (let [location (get-in state [:adventurer :location])]
+    (contains? (get-in state [:rooms location :contents]) item)))
 
 ;; ## Looking
 
@@ -60,8 +76,8 @@
   (only once)."
   [state item]
   (let [location  (get-in state [:adventurer :location])
-        here?     (contains? (get-in state [:rooms location :contents]) item)
-        carrying? (contains? (get-in state [:adventurer :inventory]) item)
+        here?     (in-room? state item)
+        carrying? (has? state item)
         {:keys [desc reveals reveal-text]} (get-in state [:items item])]
     (cond
       (not (or here? carrying?))
@@ -85,8 +101,8 @@
   "Move item from the room to the inventory.  Fixed things refuse."
   [state item]
   (let [location  (get-in state [:adventurer :location])
-        here?     (contains? (get-in state [:rooms location :contents]) item)
-        carrying? (contains? (get-in state [:adventurer :inventory]) item)
+        here?     (in-room? state item)
+        carrying? (has? state item)
         fixed?    (get-in state [:items item :fixed])]
     (cond
       carrying?
@@ -111,7 +127,7 @@
   "Move item from the inventory to the current room."
   [state item]
   (let [location  (get-in state [:adventurer :location])
-        carrying? (contains? (get-in state [:adventurer :inventory]) item)]
+        carrying? (has? state item)]
     (cond
       (not carrying?)
       (do (println "It's funny that you want to drop something that you do not have.")
@@ -143,12 +159,14 @@
   "Commands:
   n, s, e, w  (or north, go north, ...)   move
   u, d        (or up, down)               take the stairs
+  options                                 list the exits
   look                                    describe the room again
   inspect                                 list what's here
   examine <thing>                         look closely at something
   take <thing> / drop <thing>             pick up / put down
   i, inventory                            what you're carrying
   use <thing> / read <thing>              operate a tool, read a book
+  hint                                    a hint (ask again for more)
   help                                    this list
   quit                                    leave the game
 Names are one word, with dashes: antenna-feed.")
@@ -159,7 +177,43 @@ Names are one word, with dashes: antenna-feed.")
   (println help-text)
   state)
 
+;; ## Hints
+
+(defn next-step
+  "Where to go next, judged by the signal form the player carries."
+  [state]
+  (let [carried (get-in state [:adventurer :inventory])
+        step    (first (filter #(contains? carried (first %)) world/next-steps))]
+    (if step
+      (second step)
+      world/first-step)))
+
+(defn hint
+  "In a puzzle room: the next hint of its ladder (the last one repeats).
+  Elsewhere: where to go next."
+  [state]
+  (let [location (get-in state [:adventurer :location])
+        ladder   (get world/room-hints location)
+        given    (get-in state [:adventurer :hints location] 0)]
+    (if ladder
+      (let [last-i (dec (count ladder))
+            i      (min given last-i)]           ; past the end: repeat the last
+        (println (str "Hint " (inc i) "/" (count ladder) ": " (nth ladder i)))
+        (assoc-in state [:adventurer :hints location] (inc given)))
+      (do (println (next-step state))
+          state))))
+
 ;; ## Moving and quitting
+
+(defn options
+  "List the exits: direction and the room behind it."
+  [state]
+  (let [location (get-in state [:adventurer :location])]
+    (doseq [[dir dest] (get-in state [:rooms location :dir])]
+      (println (str (name dir) ": "
+                    ;; "in the hallway" -> "the hallway"
+                    (str/replace (get-in state [:rooms dest :title]) #"^(in|at|on) " ""))))
+    state))
 
 (defn go
   "Move in direction dir if the room has an exit that way, then show the new

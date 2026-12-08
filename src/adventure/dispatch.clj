@@ -38,6 +38,7 @@
     ;; --- moving ---
     [(d :guard directions)]      (actions/go state (directions d))
     [:go (d :guard directions)]  (actions/go state (directions d))
+    [:options]                   (actions/options state)
 
     ;; --- looking ---
     [:look]                      (actions/look state)
@@ -56,6 +57,7 @@
     [:use x]                     (tools/use-item state x)
     [:read x]                    (tools/use-item state x)
 
+    [:hint]                      (actions/hint state)
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
     [:quit]                      (actions/quit state)

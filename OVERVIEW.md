@@ -9,10 +9,10 @@ Maps and flow only; the details are in `DESIGN.md`.
 
 ```
  ┌───────────┐ ┌───────────┐ ┌───────────┐
- │ 7 OFFICE  │─│ 8 ANALYSIS│─│ 9 IF      │
- │ clues +   │ │ waveform +│ │   FILTER  │
- │ handbook  │ │ spectrum  │ │ precise,  │
- │           │ │           │ │ 455 kHz   │
+ │ 7 OFFICE  │─│ 8 SCOPE   │─│ 9 IF      │
+ │ clues +   │ │ time +    │ │   FILTER  │
+ │ handbook  │ │ frequency │ │ precise,  │
+ │           │ │ domain    │ │ 455 kHz   │
  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
  ┌─────┴─────┐ ┌─────┴─────┐ ┌─────┴─────┐
  │ 4 STAIRS  │─│ 5 HALLWAY │─│ 6 TUNING  │
@@ -20,10 +20,10 @@ Maps and flow only; the details are in `DESIGN.md`.
  │  floor 2  │ │ + credits │ │           │
  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
  ┌─────┴─────┐ ┌─────┴─────┐ ┌─────┴─────┐
- │ 1 RF      │─│ 2 STUDIO  │─│ 3 SCOPE   │
- │   FILTER  │ │  ★ START  │ │   / ADC   │
- │ rough,    │ │ antenna,  │ │ sampling  │
- │ ~1000 kHz │ │ keypad    │ │           │
+ │ 1 RF      │─│ 2 STUDIO  │─│ 3 SAMPLING│
+ │   FILTER  │ │  ★ START  │ │   (ADC)   │
+ │ rough,    │ │ antenna,  │ │ analog →  │
+ │ ~1000 kHz │ │ keypad    │ │ digital   │
  └───────────┘ └───────────┘ └───────────┘
 ```
 
@@ -68,7 +68,7 @@ The signal path snakes through in order: 2 → 1 → 2 → 3 → 6 → 9.
        antenna feed → filtered feed
              │
              ▼
-   [2] SAMPLE         @ 3 Scope / ADC
+   [2] SAMPLE         @ 3 Sampling (ADC)
        filtered feed → captured samples
              │
              ▼
@@ -89,7 +89,7 @@ The signal path snakes through in order: 2 → 1 → 2 → 3 → 6 → 9.
        clean IF signal → recovered message
              │
              ▼
-   Downstairs → 8 Analysis: view message → picture → code
+   Downstairs → 8 Scope: view message → picture → code
              │
              ▼
    2 Studio keypad: enter code → ESCAPED

@@ -5,3 +5,4 @@
 target/
 *.jar
 .nrepl-port
+test/
