@@ -382,7 +382,17 @@ Sampled too slowly, a frequency f shows up at a false place:
 
 Example: fs = 1000 kHz turns a 1700 kHz signal into 300 kHz.
 Once sampled, an alias looks exactly like a real signal, so no later
-filter can remove it.  Filter BEFORE you sample."]
+filter can remove it.  Filter BEFORE you sample.
+
+A narrow band far from 0 Hz can be sampled slower than 2 f_max
+(bandpass sampling).  Sampling folds the frequency axis at every
+multiple of fs/2; the band survives if no fold lands inside it:
+
+    2 f_hi / n  <=  fs  <=  2 f_lo / (n - 1)    for some n >= 2
+
+Example: a band at 700-720 kHz.  fs = 500 folds at 250, 500, 750:
+none is inside 700-720, so it works.  fs = 470 folds at 235, 470,
+705: 705 is inside, so the band lands on itself."]
 
    [:digital
     "DIGITAL DETECTOR (upstairs, east wing)
