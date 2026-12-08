@@ -37,6 +37,9 @@
 ;;   :fixed       true = can be examined but not taken
 ;;   :reveals     examining it adds this item to the room (once)
 ;;   :reveal-text printed when that happens
+;;   :tool        true = can be `use`d (opens its own REPL)
+;;   :carry       true = must be carried to use it
+;;   :usage       printed on entering the tool: what to type there
 
 (def init-items
   {;; --- studio ---
@@ -44,7 +47,8 @@
                   :desc "A coax socket labelled ANTENNA.  The antenna-feed is plugged into it: everything the roof antenna hears comes down this cable."}
    :antenna-feed {:name "antenna-feed"
                   :desc "A short patch cable carrying the raw antenna signal.  Every station on the dial is mixed together in it, a wall of hiss."}
-   :keypad       {:name "keypad" :fixed true
+   :keypad       {:name "keypad" :fixed true :tool true
+                  :usage "Type the four-digit code."
                   :desc "A four-digit keypad beside the south door.  The display reads: - - - -"}
    ;; --- office ---
    :plaque       {:name "plaque" :fixed true
@@ -55,10 +59,12 @@
                   :desc "A desk buried in old logbooks and coffee rings."
                   :reveals :handbook
                   :reveal-text "Under a pile of logbooks you find a handbook."}
-   :handbook     {:name "handbook"
+   :handbook     {:name "handbook" :tool true :carry true
+                  :usage "Type a topic: carrier, if, mixing."
                   :desc "A worn Radio Operator's Handbook.  It looks portable; you could take it and read it."}
    ;; --- tuning room ---
-   :tuner        {:name "tuner" :fixed true
+   :tuner        {:name "tuner" :fixed true :tool true
+                  :usage "Set the oscillator with: lo <kHz>"
                   :desc "A tuner: an input socket, a local oscillator (LO) dial marked in kHz, and an output marked IF.  You could use it."}
    ;; --- created by the tuner (not in any room at the start) ---
    :if-signal    {:name "if-signal"
@@ -74,6 +80,12 @@
    :inventory #{}
    :tick 0
    :seen #{}})
+
+;; Handbook pages, read inside the handbook's REPL.
+(def handbook-topics
+  {:carrier "CARRIER: every AM station sends a steady sine wave at its licensed frequency. The message rides on the carrier's amplitude."
+   :if      "IF: a receiver does not re-tune its filters for every station. It moves the station to one fixed intermediate frequency (IF) and filters it there."
+   :mixing  "MIXING: multiplying a station by a local oscillator (LO) makes two copies, at LO + station and at |LO - station|. To land the station on the IF: LO = station + IF, or LO = station - IF."})
 
 ;; The whole game state: one map.
 (def init-state
