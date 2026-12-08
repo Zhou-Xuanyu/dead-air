@@ -17,9 +17,8 @@
 ;;
 ;; - The main loop only sees ONE command (`use tuner`), so using a tool
 ;;   counts as one move (:tick + 1), however many commands are typed inside.
-;; - Inside, only the tool's own commands, `back` and `quit` work.
-;; - quit inside a tool returns a state with :done true; the main loop sees
-;;   it and ends the game.
+;; - Inside, only the tool's own commands and `back` work.  `quit` counts
+;;   as `back`, so it never ends the game by accident.
 ;; - A tool without :usage (diode, mixer) has no knobs: `use` acts at once.
 ;;
 ;; Each instrument adds the next signal to the inventory; the inputs stay:
@@ -475,8 +474,8 @@
         state)))
 
 (defn tool-loop
-  "The tool's REPL.  Runs until `back`, `quit` or end of input, then returns
-  the state to whoever called it."
+  "The tool's REPL.  Runs until `back` (or `quit`, same thing) or end of
+  input, then returns the state to whoever called it."
   [state tool]
   (loop [state state]
     (print (str (name tool) "> "))
@@ -485,12 +484,12 @@
       (if (nil? line)
         (actions/quit state)
         (let [command (parse/canonicalize line)]
-          (cond (= command [:back]) state
-                (= command [:quit]) (actions/quit state)
-                :else (let [new-state (tool-respond state tool command)]
-                        (if (:done new-state)
-                          new-state
-                          (recur new-state)))))))))
+          (if (#{[:back] [:quit]} command)        ; quit = back inside a tool
+            state
+            (let [new-state (tool-respond state tool command)]
+              (if (:done new-state)                 ; the keypad won the game
+                new-state
+                (recur new-state)))))))))
 
 (defn use-item
   "If item is a tool the player can use here, run it and return the new
@@ -517,5 +516,5 @@
 
       :else
       (do (println usage)
-          (println "(back to leave)")
+          (println "(back or quit to leave)")
           (tool-loop state item)))))
