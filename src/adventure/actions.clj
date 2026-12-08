@@ -231,7 +231,7 @@ Names are one word, with dashes: antenna-feed.")
 
 (defn jump
   "Go straight to a room the player has already visited, by its one-word
-  name (as on the floor-map: jump scope-room)."
+  name (as on the map: jump scope-room)."
   [state room]
   (let [location (get-in state [:adventurer :location])
         seen     (get-in state [:adventurer :seen])
@@ -255,16 +255,16 @@ Names are one word, with dashes: antenna-feed.")
 
 (defn cs225
   "Mark every room as visited, so `jump` can go anywhere, and give the
-  player the floor-map and the handbook."
+  player the map and the handbook."
   [state]
   (let [rooms (keys (:rooms state))
-        gifts #{:floor-map :handbook}
+        gifts #{:map :handbook}
         ;; take the gifts out of whichever room holds them
         state (reduce (fn [s r] (update-in s [:rooms r :contents] #(apply disj % gifts)))
                       state
                       rooms)]
     (println "Cheat on: every room counts as visited.")
-    (println "You now carry the floor-map and the handbook.")
+    (println "You now carry the map and the handbook.")
     (-> state
         (assoc-in [:adventurer :seen] (set rooms))
         (update-in [:adventurer :inventory] into gifts)

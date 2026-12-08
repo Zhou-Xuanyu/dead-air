@@ -56,12 +56,12 @@
                       :south :rf-room}
                 :contents #{}}
    :hallway    {:title "in the hallway"
-                :desc "The station's central hallway.  A floor-map is pinned to the wall next to a framed list of credits.  The scope room is north, the studio south, the stairs west, the tuning room east."
+                :desc "The station's central hallway.  A map of the station is pinned to the wall next to a framed list of credits.  The scope room is north, the studio south, the stairs west, the tuning room east."
                 :dir {:north :scope-room
                       :south :studio
                       :west  :stairs
                       :east  :tuning}
-                :contents #{:floor-map :credits}}
+                :contents #{:map :credits}}
    :tuning     {:title "in the tuning room"
                 :desc "A narrow room lined with racks.  A tuner with a big frequency dial sits on the bench, humming quietly.  The IF filter room is north, the hallway west, the sampling room south."
                 :dir {:north :if-room
@@ -147,7 +147,7 @@
                   :usage "Sample with: sample <rate kHz> <window microseconds>"
                   :desc "An analog-to-digital converter.  Two knobs: sample rate (kHz) and capture window (microseconds)."}
    ;; --- hallway ---
-   :floor-map    {:name "floor-map"
+   :map          {:name "map"
                   :desc "A hand-drawn map of the station:
 
   FLOOR 1                                       FLOOR 2
