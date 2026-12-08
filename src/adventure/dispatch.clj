@@ -20,7 +20,7 @@
    :d :down,  :down  :down})
 
 ;; Verbs that need exactly one thing after them (take antenna-feed).
-(def object-verbs #{:examine :inspect :take :drop :use :read})
+(def object-verbs #{:examine :inspect :take :drop :use :read :jump})
 
 ;; Replies to a command nobody understands; one is picked at random.
 (def confused
@@ -39,6 +39,7 @@
     [(d :guard directions)]      (actions/go state (directions d))
     [:go (d :guard directions)]  (actions/go state (directions d))
     [:options]                   (actions/options state)
+    [:jump r]                    (actions/jump state r)
 
     ;; --- looking ---
     [:look]                      (actions/look state)

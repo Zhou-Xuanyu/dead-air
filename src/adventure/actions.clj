@@ -17,6 +17,7 @@
 ;; | help        |  done   |
 ;; | options     |  done   |
 ;; | go          |  done   |
+;; | jump        |  done   |
 ;; | quit        |  done   |
 
 ;; ## Helpers (shared with tools)
@@ -160,6 +161,7 @@
   n, s, e, w  (or north, go north, ...)   move
   u, d        (or up, down)               take the stairs
   options                                 list the exits
+  jump <room>                             go to a room you have visited
   look                                    describe the room again
   inspect                                 list what's here
   examine <thing>                         look closely at something
@@ -225,6 +227,28 @@ Names are one word, with dashes: antenna-feed.")
       (do (println "You can't go that way.")
           state)
       (status (assoc-in state [:adventurer :location] dest)))))
+
+(defn jump
+  "Go straight to a room the player has already visited, by its one-word
+  name (as on the floor-map: jump scope-room)."
+  [state room]
+  (let [location (get-in state [:adventurer :location])
+        seen     (get-in state [:adventurer :seen])
+        visited  (str/join ", " (sort (map name seen)))]
+    (cond
+      (= room location)
+      (do (println "You are already there.")
+          state)
+
+      (not (contains? seen room))
+      (do (if (contains? (:rooms state) room)
+            (println "You haven't been there yet. Walk there first.")
+            (println "There's no room by that name."))
+          (println (str "You can jump to: " visited "."))
+          state)
+
+      :else
+      (status (assoc-in state [:adventurer :location] room)))))
 
 (defn quit
   "Say goodbye and mark the game as done, which stops the main loop."
