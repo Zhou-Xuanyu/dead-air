@@ -254,10 +254,21 @@ Names are one word, with dashes: antenna-feed.")
 ;; ## Cheat (for debugging; not in help)
 
 (defn cs225
-  "Mark every room as visited, so `jump` can go anywhere."
+  "Mark every room as visited, so `jump` can go anywhere, and give the
+  player the floor-map and the handbook."
   [state]
-  (println "Cheat on: every room counts as visited.")
-  (assoc-in state [:adventurer :seen] (set (keys (:rooms state)))))
+  (let [rooms (keys (:rooms state))
+        gifts #{:floor-map :handbook}
+        ;; take the gifts out of whichever room holds them
+        state (reduce (fn [s r] (update-in s [:rooms r :contents] #(apply disj % gifts)))
+                      state
+                      rooms)]
+    (println "Cheat on: every room counts as visited.")
+    (println "You now carry the floor-map and the handbook.")
+    (-> state
+        (assoc-in [:adventurer :seen] (set rooms))
+        (update-in [:adventurer :inventory] into gifts)
+        (update-in [:items :desk] dissoc :reveals))))   ; nothing left under the desk
 
 (defn quit
   "Say goodbye and mark the game as done, which stops the main loop."
