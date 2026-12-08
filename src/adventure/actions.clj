@@ -14,6 +14,7 @@
 ;; | drop-item   |  done   |
 ;; | inventory   |  done   |
 ;; | hint        |  done   |
+;; | todo        |  done   |
 ;; | help        |  done   |
 ;; | options     |  done   |
 ;; | go          |  done   |
@@ -169,7 +170,8 @@
   take <thing> / drop <thing>             pick up / put down
   i, inventory                            what you're carrying
   use <thing> / read <thing>              operate a tool, read a book
-  hint                                    a hint (ask again for more)
+  hint                                    a hint for this room (ask again for more)
+  todo                                    what to do next
   help                                    this list
   quit                                    leave the game
 Names are one word, with dashes: antenna-feed.")
@@ -192,8 +194,7 @@ Names are one word, with dashes: antenna-feed.")
       world/first-step)))
 
 (defn hint
-  "In a puzzle room: the next hint of its ladder (the last one repeats).
-  Elsewhere: where to go next."
+  "The next hint of this room's ladder (the last one repeats)."
   [state]
   (let [location (get-in state [:adventurer :location])
         ladder   (get world/room-hints location)
@@ -203,8 +204,14 @@ Names are one word, with dashes: antenna-feed.")
             i      (min given last-i)]           ; past the end: repeat the last
         (println (str "Hint " (inc i) "/" (count ladder) ": " (nth ladder i)))
         (assoc-in state [:adventurer :hints location] (inc given)))
-      (do (println (next-step state))
+      (do (println "No hints for this room. Try todo.")
           state))))
+
+(defn todo
+  "What to do next, judged by the signal the player carries."
+  [state]
+  (println (next-step state))
+  state)
 
 ;; ## Moving and quitting
 

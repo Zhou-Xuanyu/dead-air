@@ -59,6 +59,7 @@
     [:read x]                    (tools/use-item state x)
 
     [:hint]                      (actions/hint state)
+    [:todo]                      (actions/todo state)
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
     [:quit]                      (actions/quit state)

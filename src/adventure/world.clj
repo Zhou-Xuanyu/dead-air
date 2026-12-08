@@ -547,8 +547,8 @@ A 3 kHz tone and its harmonics, all below 20 kHz."}})
     "20 <= cutoff < 2 x 455 = 910."
     "Try: cutoff 100"]})
 
-;; Where to go next, by the signal form the player carries.  Used by `hint`
-;; in rooms without their own hints.  Checked in this order.
+;; Where to go next, by the signal form the player carries.  Used by `todo`
+;; and by tools refusing the wrong signal.  Checked in this order.
 (def next-steps
   [[:message       "Look at the message on the scope (scope room), then enter the code at the studio keypad."]
    [:mixed-signal  "Remove the leftover: the low-pass room, south of the mixer room."]
