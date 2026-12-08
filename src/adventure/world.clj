@@ -241,13 +241,17 @@
   [[:carrier
     "CARRIER
 A station sends a steady sine wave at its licensed frequency f_c:
+
     c(t) = cos(2 pi f_c t)
+
 Every station on the dial has its own f_c."]
 
    [:am
     "AM (amplitude modulation)
 The message x(t) rides on the carrier's amplitude:
+
     s(t) = (1 + m x(t)) cos(2 pi f_c t)
+
 m is the modulation index.  Stations keep m <= 1, so 1 + m x(t) never
 goes negative and the outline of the wave is the message itself."]
 
@@ -255,10 +259,14 @@ goes negative and the outline of the wave is the message itself."]
     "SPECTRUM
 A spectrum shows how much of each frequency a signal holds.  An AM
 station is a spike at f_c with two sidebands, one on each side:
+
     f_c - B  ...  f_c  ...  f_c + B
+
 Why: multiplying by a cosine in the time domain shifts the spectrum
 left and right by the cosine's frequency (modulation property):
+
     x(t) cos(2 pi f_c t)  <->  1/2 X(f - f_c) + 1/2 X(f + f_c)
+
 B is the message bandwidth, so the station is 2B wide.
 The scope (freq <signal>) shows the spectrum of anything you carry."]
 
@@ -272,9 +280,10 @@ the IF filter does the fine work later."]
    [:sampling
     "SAMPLING
 An adc (analog-to-digital converter) measures a signal fs times per
-second.  To capture a
-signal without damage (Nyquist):
+second.  To capture a signal without damage (Nyquist):
+
     fs > 2 f_max
+
 f_max is the highest frequency that reaches the adc.  That is the
 broadcast in the air, not the slow message: limit it with the RF
 filter first.  Capture at least one full cycle of the message."]
@@ -282,7 +291,9 @@ filter first.  Capture at least one full cycle of the message."]
    [:aliasing
     "ALIASING
 Sampled too slowly, a frequency f shows up at a false place:
+
     f_alias = |f - k fs|   (k = the whole number that gets it closest to 0)
+
 Example: fs = 1000 kHz turns a 1700 kHz signal into 300 kHz.
 Once sampled, an alias looks exactly like a real signal, so no later
 filter can remove it.  Filter BEFORE you sample."]
@@ -300,27 +311,35 @@ The IF is printed on the receiver."]
     "MIXING
 Multiplying a signal at f by a local oscillator at f_LO makes two
 copies:
+
     f_LO + f   and   |f_LO - f|
+
 (Why the absolute value: cos is even, cos(-x) = cos(x), so a
 frequency of -300 kHz is the same as +300 kHz.)
 To land a station on the IF, pick:
+
     f_LO = f_c + f_IF   or   f_LO = f_c - f_IF
+
 Example: station 700 kHz, IF 100 kHz -> f_LO = 800 or 600 kHz."]
 
    [:image
     "IMAGE
 Mixing cannot tell f_LO - f from f - f_LO.  So a second station, on the
 other side of the LO, also lands on the IF:
+
     f_image = f_LO + f_IF   (when f_LO = f_c + f_IF)
+
 Example: station 700, IF 100, f_LO = 800 -> the image is at 900 kHz.
 Remove it with the RF filter, before the mixer."]
 
    [:if-filter
     "IF FILTER
 A narrow band-pass fixed at the IF.  Its bandwidth decides what survives:
+
     too narrow  (< 2B)   cuts off the edges of the message
     just right  (>= 2B)  keeps the whole station
     too wide             lets the neighbors in
+
 Look at the spectrum to see how wide the station is."]
 
    [:envelope
@@ -328,14 +347,18 @@ Look at the spectrum to see how wide the station is."]
 1. diode: keeps only the positive half of the wave.
 2. rc-filter: the capacitor charges to each peak and the resistor lets
    it drain slowly, so the output follows the outline:
+
        1/f_IF  <<  RC  <<  1/B
+
 Simple and phase-free.  Works only when m <= 1 (see: am)."]
 
    [:coherent
     "COHERENT DETECTOR (upstairs, east)
 1. oscillator: a copy of the carrier, now at the IF, with phase phi.
 2. mixer: multiplies the signal by the copy:
+
        (1 + m x(t)) cos(phi) / 2   +   a part at 2 f_IF
+
 3. low-pass: removes the part at 2 f_IF; the message is left.
 cos(0) = 1 is the strongest; cos(90 deg) = 0 is silence."]])
 
