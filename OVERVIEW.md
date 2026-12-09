@@ -100,9 +100,11 @@ can be redone (a new result overwrites the old one).
 
 - `hint` — the next hint for this room's puzzle (a ladder of four).
 - `todo` — what to do next, judged by the latest signal carried.
-- `mode easy | medium | hard` — easy: both work; medium: only `todo`;
-  hard (the default): neither. Tool feedback and the handbook work in
-  every mode.
+- `mode easy | medium | hard` — easy: both work, and items in room
+  descriptions are marked `[like-this]`; medium: only `todo`; hard:
+  neither. Tool feedback, `inspect` and the handbook work in every mode.
+- A new game asks for the mode first; Enter picks medium. A loaded save
+  keeps its mode.
 
 ## Saving
 

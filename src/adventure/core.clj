@@ -26,6 +26,23 @@ You are locked inside an AM radio station at night.  The door code is hidden in 
 How to play: read the text, then type a command and press Enter.
 For example:  look   n   take antenna-feed   use rf-filter")
 
+(defn choose-mode
+  "Ask a new player for the difficulty.  Enter alone picks medium."
+  [state]
+  (println "Choose a difficulty (change it later with mode):")
+  (println "  easy    items are marked [like-this]; hint and todo work")
+  (println "  medium  todo works: it says what to do next")
+  (println "  hard    no help but the handbook")
+  (println "Type easy, medium or hard (Enter for medium).")
+  (print "> ")
+  (flush)
+  (let [line (str/trim (str/lower-case (or (read-line) "")))
+        mode (if (str/blank? line) :medium (keyword line))]
+    (if (contains? actions/modes mode)
+      (do (println (actions/modes mode))
+          (assoc-in state [:adventurer :mode] mode))
+      (recur state))))
+
 (defn start-state
   "Ask for a save code.  Enter alone starts a new game;
   a bad code asks again."
@@ -35,7 +52,7 @@ For example:  look   n   take antenna-feed   use rf-filter")
   (flush)
   (let [line (read-line)]
     (if (or (nil? line) (str/blank? line))
-      world/init-state
+      (choose-mode world/init-state)
       (if-let [state (save/decode line)]
         (do (println "Save loaded.")
             state)
@@ -52,7 +69,6 @@ For example:  look   n   take antenna-feed   use rf-filter")
   (println actions/help-text)
   (println)
   (println "help shows this list again any time.")
-  (println "Mode: hard (no hint, no todo).  Stuck?  Type mode easy.")
   (println)
   (let [state (start-state)]
     (println)

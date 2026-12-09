@@ -249,7 +249,7 @@
    :tick 0
    :seen #{}
    :hints {}
-   :mode :hard
+   :mode :medium
    :time-before 0          ; seconds played in earlier sessions (from a save)
    :session-start nil})    ; clock reading when this session began
 

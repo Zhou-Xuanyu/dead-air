@@ -50,9 +50,11 @@
           items))
 
 (defn room-desc
-  "The room's :desc with the items in it marked."
-  [room]
-  (highlight (:desc room) (:contents room)))
+  "The room's :desc; in easy mode, with the items in it marked."
+  [state room]
+  (if (= :easy (get-in state [:adventurer :mode]))
+    (highlight (:desc room) (:contents room))
+    (:desc room)))
 
 (defn status
   "Print \"You are <title>.\"; add the long :desc on the first visit.
@@ -64,7 +66,7 @@
     ;; if seen print title only else pritn title and description
     (if seen?
       (println (str "You are " (:title room) "."))
-      (println (str "You are " (:title room) ".\n\n" (room-desc room))))
+      (println (str "You are " (:title room) ".\n\n" (room-desc state room))))
     ;; update seen
     (update-in state [:adventurer :seen] conj location)))
 
@@ -72,7 +74,7 @@
   "Print the room's full description again."
   [state]
   (let [location (get-in state [:adventurer :location])]
-    (println (room-desc (get-in state [:rooms location])))
+    (println (room-desc state (get-in state [:rooms location])))
     state))
 
 (defn inspect
@@ -189,10 +191,10 @@
   use <thing> / read <thing>              operate a tool, read a book
   hint                                    a clue for this room (easy mode only)
   todo                                    what to do next
-  mode                                    show the difficulty (starts on hard)
-  mode easy / medium / hard               easy: hint and todo work
+  mode                                    show the difficulty
+  mode easy / medium / hard               easy: items marked, hint and todo
                                           medium: only todo works
-                                          hard: neither works
+                                          hard: no help
   time                                    time played: this session and total
   save                                    get a code; paste it at the start to continue
   quit                                    leave the game
@@ -251,9 +253,9 @@ Names are one word, with dashes: antenna-feed.")
 
 (def modes
   "Each mode and what it says when chosen."
-  {:easy   "Easy: hint and todo both work."
-   :medium "Medium: no room hints; todo still works."
-   :hard   "Hard: no hint, no todo. Tools still explain your mistakes."})
+  {:easy   "Easy: items are marked [like-this]; hint and todo work."
+   :medium "Medium: todo works; no hints, no marks."
+   :hard   "Hard: no hint, todo or marks.  Tools still explain mistakes."})
 
 (defn mode
   "mode        -- show the current mode.
