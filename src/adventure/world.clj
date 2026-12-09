@@ -33,45 +33,45 @@
 (def init-rooms
   {;; --- floor 1, bottom row ---
    :rf-room    {:title "in the RF filter room"
-                :brief "Coils line the walls around the rf-filter; the stairwell is north, the studio east."
-                :desc "Coils and tuning capacitors cover the walls.  An rf-filter (radio frequency filter) sits on the bench: a rough band-pass for the raw antenna signal.  The stairwell is just north, and the studio east."
+                :brief "The bench lamp still lights the rf-filter; the stairwell is north, the studio east."
+                :desc "A bench lamp throws a small yellow circle onto the bench; beyond it, coils and tuning capacitors crowd the walls, catching the light in copper glints.  In the circle sits an rf-filter (radio frequency filter): a rough band-pass for the raw antenna signal.  The stairwell is a darker shape to the north; the studio lies east."
                 :dir {:north :stairs
                       :east  :studio}
                 :contents #{:rf-filter}}
    :studio     {:title "in the studio"
-                :brief "The silent studio, the keypad glowing by the locked door; the hallway is north, the RF filter room west, the archive east."
-                :desc "A small broadcast studio, dead silent.  A cable from the roof antenna ends in a wall-jack, and an antenna-feed hangs from it.  A doorway north opens on the hallway, a side door west leads to the RF (radio frequency) filter room, and the smell of old paper drifts in from the archive to the east.  The way out, a heavy door, is locked; a keypad glows beside it."
+                :brief "The silent studio, the keypad glowing blue by the locked door; the hallway is north, the RF filter room west, the archive east."
+                :desc "The studio is dead silent.  The only light comes from the keypad beside the heavy door, the way out, locked; its digits glow a faint blue.  In that glow you make out a cable from the roof antenna, ending in a wall-jack, and an antenna-feed hanging from it.  The hallway opens into darkness to the north, a side door west leads to the RF (radio frequency) filter room, and from the east drifts the smell of old paper: the archive."
                 :dir {:north :hallway
                       :west  :rf-room
                       :east  :archive}
                 :contents #{:wall-jack :antenna-feed :keypad}}
    :archive    {:title "in the archive"
-                :brief "Dusty shelves of logbooks and tape reels; the tuning room is north, the studio west."
-                :desc "Shelves of old logbooks and tape reels, smelling of dust, run from the studio door in the west to a doorway in the north, where the hum of the tuning room leaks through.  A handbook lies open on a reading stand, as if someone left it for you."
+                :brief "Dusty shelves in the dark, one reading lamp still on; the tuning room is north, the studio west."
+                :desc "You feel your way between shelves of old logbooks and tape reels, the air thick with dust.  At the far end a single reading lamp is still on, and under it a handbook lies open on its stand, as if someone left it for you.  The studio door is behind you to the west; to the north, the hum of the tuning room leaks through a doorway."
                 :dir {:north :tuning
                       :west  :studio}
                 :contents #{:handbook}}
 
    ;; --- floor 1, middle row ---
    :stairs     {:title "at the foot of the stairs"
-                :brief "The stairwell; the steps lead up to the landing, and the office is north, the hallway east, the RF filter room south."
-                :desc "A narrow stairwell.  The steps lead up to the landing on the second floor.  At the bottom are three doors: the office to the north, the hallway to the east, and the RF (radio frequency) filter room to the south."
+                :brief "The dark stairwell; the steps lead up to the landing, and the office is north, the hallway east, the RF filter room south."
+                :desc "A narrow stairwell, almost pitch black.  A faint glow from the landing on the second floor shows where the steps lead up.  At the bottom are three doors: the office to the north, the hallway to the east, and the RF (radio frequency) filter room to the south."
                 :dir {:up    :landing
                       :north :office
                       :east  :hallway
                       :south :rf-room}
                 :contents #{}}
    :hallway    {:title "in the hallway"
-                :brief "The central hallway; the scope room is north, the studio south, the stairwell west, the tuning room east."
-                :desc "The station's central hallway.  A map of the station is pinned to the wall next to a framed list of credits.  Green light spills from the scope room to the north, the studio is back south, the stairwell opens to the west, and racks blink in the tuning room to the east."
+                :brief "The dark central hallway; the scope room is north, the studio south, the stairwell west, the tuning room east."
+                :desc "The station's central hallway, long and dark.  As your eyes adjust, you find a map of the station pinned to the wall next to a framed list of credits.  Green light spills from the scope room to the north, the studio is back south, the stairwell opens to the west, and blue status lights blink in the tuning room to the east."
                 :dir {:north :scope-room
                       :south :studio
                       :west  :stairs
                       :east  :tuning}
                 :contents #{:map :credits}}
    :tuning     {:title "in the tuning room"
-                :brief "Racks hum around the tuner; the IF filter room is north, the hallway west, the archive south."
-                :desc "A narrow room lined with racks, humming quietly.  A tuner with a big frequency dial sits on the bench.  The racks lead north into the IF (intermediate frequency) filter room; the hallway is west, and the dusty archive south."
+                :brief "Blue lights blink on the racks around the tuner; the IF filter room is north, the hallway west, the archive south."
+                :desc "Racks line both walls, their blue status lights blinking in a slow rhythm, the only light in the room.  A tuner with a big frequency dial sits on the bench, humming quietly.  The racks lead north into the IF (intermediate frequency) filter room; the hallway is west, and the dusty archive south."
                 :dir {:north :if-room
                       :west  :hallway
                       :south :archive}
@@ -79,21 +79,21 @@
 
    ;; --- floor 1, top row ---
    :office     {:title "in the station office"
-                :brief "The cramped office, the plaque by its door; the scope room is east, the stairs south."
-                :desc "A cramped office.  A brass plaque hangs by the door, a cluttered desk fills the corner, and the gutted chassis of an old receiver sits on a shelf.  The door east lets in the green light of the scope room; to the south are the stairs."
+                :brief "The cramped office, green light on the plaque by its door; the scope room is east, the stairs south."
+                :desc "A cramped office, lit only by green light leaking through the door to the east, from the scope room.  In it you make out a brass plaque by the door, a cluttered desk in the corner, and the gutted chassis of an old receiver on a shelf.  The stairs are to the south."
                 :dir {:east  :scope-room
                       :south :stairs}
                 :contents #{:plaque :desk :chassis}}
    :scope-room {:title "in the scope room"
                 :brief "The scope glows green in the dim room; the office is west, the IF filter room east, the hallway south."
-                :desc "A dim room lit by one green screen.  A digital scope sits on the bench: it shows any signal you bring, in the time domain or, with its FFT (fast Fourier transform), in the frequency domain.  Through a door to the west you glimpse a cluttered office; to the east lies the quieter IF (intermediate frequency) filter room.  The hallway is back south."
+                :desc "A dim room lit by one green screen.  A digital scope sits on the bench, its trace drawing a flat, patient line: it shows any signal you bring, in the time domain or, with its FFT (fast Fourier transform), in the frequency domain.  Through a door to the west you glimpse a cluttered office; to the east lies the quieter IF (intermediate frequency) filter room.  The hallway is back south."
                 :dir {:west  :office
                       :east  :if-room
                       :south :hallway}
                 :contents #{:scope}}
    :if-room    {:title "in the IF filter room"
                 :brief "The if-filter waits in its shielded box; the scope room is west, the tuning room south."
-                :desc "A clean, quiet room.  A precise if-filter (intermediate frequency filter), fixed at 455 kHz, sits in a shielded box.  The green glow of the scope room shows through the door to the west, and the racks of the tuning room hum to the south."
+                :desc "A clean, quiet room, almost cold.  A shielded box on the bench glows a steady blue: inside, a precise if-filter (intermediate frequency filter), fixed at 455 kHz.  The green glow of the scope room shows through the door to the west, and the racks of the tuning room hum to the south."
                 :dir {:west  :scope-room
                       :south :tuning}
                 :contents #{:if-filter}}
@@ -101,7 +101,7 @@
    ;; --- floor 2 ---
    :landing      {:title "on the second-floor landing"
                   :brief "The top of the stairs, where three wings split: the oscillator room north, the sampling room east, the diode room south.  The stairs lead down."
-                  :desc "The top of the stairs.  Three paths split here: the coherent-detector wing starts at the oscillator room to the north, the digital wing at the sampling room to the east, and the envelope-detector wing at the diode room to the south.  Behind you, the stairs lead back down."
+                  :desc "The top of the stairs.  Three dark corridors split here, each with a faint light at its end: the coherent-detector wing starts at the oscillator room to the north, the digital wing at the sampling room to the east, and the envelope-detector wing at the diode room to the south.  Behind you, the stairs lead back down."
                   :dir {:down  :stairs
                         :north :osc-room
                         :east  :sampling-room
@@ -110,43 +110,43 @@
    ;; north row: coherent path
    :osc-room     {:title "in the oscillator room"
                   :brief "The oscillator hums on the bench; the mixer room is east, the landing south."
-                  :desc "The first stop on the coherent path.  An oscillator with a frequency dial and a phase knob hums on the bench.  Its cable runs east through the wall into the mixer room; the landing is back south."
+                  :desc "The first stop on the coherent path.  On the bench an oscillator hums, its frequency dial and phase knob lit by a small blue display.  Its cable runs east through the wall into the mixer room; the landing is back south, in the dark."
                   :dir {:south :landing
                         :east  :mixer-room}
                   :contents #{:oscillator}}
    :mixer-room   {:title "in the mixer room"
                   :brief "The mixer sits between its cables; the oscillator room is west, the low-pass room east."
-                  :desc "A mixer with two inputs and one output multiplies whatever you feed it.  One input cable comes in from the oscillator room to the west; the output runs east, to the low-pass room."
+                  :desc "Under a single dim lamp, a mixer squats on the bench: two inputs, one output, and it multiplies whatever you feed it.  One input cable comes in from the oscillator room to the west; the output runs east, to the low-pass room."
                   :dir {:west :osc-room
                         :east :lowpass-room}
                   :contents #{:mixer}}
    :lowpass-room {:title "in the low-pass room"
                   :brief "The low-pass filter at the end of the coherent path; the mixer room is back west."
-                  :desc "The end of the coherent path.  A low-pass filter keeps only the slow part of a signal.  The only door leads back west, to the mixer room."
+                  :desc "The end of the coherent path, a small room where the hum of the building fades.  A low-pass filter sits on the bench, its pilot light glowing blue; it keeps only the slow part of a signal.  The only door leads back west, to the mixer room."
                   :dir {:west :mixer-room}
                   :contents #{:low-pass}}
    ;; middle row: digital path
    :sampling-room {:title "in the sampling room"
                    :brief "The adc waits on the bench; the landing is west, the computer room east."
-                   :desc "The first stop on the digital path, the border between analog and digital.  An adc (analog-to-digital converter) on the bench turns a signal into numbers.  The landing is back west; a thick data cable runs east into the computer room."
+                   :desc "The first stop on the digital path, the border between analog and digital.  An adc (analog-to-digital converter) blinks blue on the bench, ready to turn a signal into numbers.  The landing is back west; a thick data cable runs east into the computer room."
                    :dir {:west :landing
                          :east :computer-room}
                    :contents #{:adc}}
    :computer-room {:title "in the computer room"
                    :brief "The computer hums under its desk; the sampling room is back west."
-                   :desc "The end of the digital path.  A computer hums under a desk, its screen showing a demodulation program waiting for samples.  The only door leads back west, to the sampling room."
+                   :desc "The end of the digital path.  The room is lit only by a monitor: a computer hums under a desk, its screen showing a demodulation program waiting for samples.  The only door leads back west, to the sampling room."
                    :dir {:west :sampling-room}
                    :contents #{:computer}}
    ;; south row: envelope path
    :diode-room   {:title "in the diode room"
                   :brief "The diode sits on the bench; the landing is north, the RC filter room east."
-                  :desc "The first stop on the envelope path.  A diode on the bench lets current through one way only.  Back north is the landing; to the east, the RC (resistor-capacitor) filter room."
+                  :desc "The first stop on the envelope path.  A bench lamp flickers over a diode that lets current through one way only.  Back north is the landing; to the east, the RC (resistor-capacitor) filter room."
                   :dir {:north :landing
                         :east  :rc-room}
                   :contents #{:diode}}
    :rc-room      {:title "in the RC filter room"
                   :brief "The rc-filter sits on the bench at the end of the envelope path; the diode room is back west."
-                  :desc "The end of the envelope path.  An rc-filter (resistor-capacitor filter) sits on the bench.  The only door leads back west, to the diode room."
+                  :desc "The end of the envelope path.  In the light of a single bench lamp sits an rc-filter (resistor-capacitor filter).  The only door leads back west, to the diode room."
                   :dir {:west :diode-room}
                   :contents #{:rc-filter}}})
 
@@ -563,77 +563,77 @@ A 3 kHz tone and its harmonics, all below 20 kHz."}})
 ;; Each `hint` in that room gives the next one; the last one repeats.
 (def room-hints
   {:rf-room
-   ["This filter decides what reaches the tuner's mixer.  What should it keep, and what must it stop?"
-    "Keep your station whole, drop far-away signals.  Look at the antenna-feed's spectrum in the scope room."
-    "The band must cover 980 to 1020 kHz and stay below the 1910 kHz beacon."
-    "Try: band 950 1050"]
+   ["You study the filter.  It decides what reaches the tuner's mixer... so what should it keep, and what must it stop?"
+    "You realise it should keep your station whole and drop the far-away signals.  Maybe the antenna-feed's spectrum in the scope room would show what is out there."
+    "It clicks: the band has to cover 980 to 1020 kHz and stay below the 1910 kHz beacon."
+    "You're sure of it now: band 950 1050"]
    :tuning
-   ["Your station has to land on the receiver's IF (intermediate frequency).  Two numbers in the office tell you both."
-    "Mixing makes copies at f_LO + f and |f_LO - f|.  Read the handbook page on mixing."
-    "f_LO = f_c + f_IF  or  f_LO = f_c - f_IF, with f_c = 1000 and f_IF = 455."
-    "Try: lo 1455  (or lo 545)"]
+   ["An idea comes to mind: your station has to land on the receiver's IF (intermediate frequency).  Weren't there two numbers in the office?"
+    "You remember that mixing makes copies at f_LO + f and |f_LO - f|.  The handbook page on mixing might help."
+    "It adds up: f_LO = f_c + f_IF  or  f_LO = f_c - f_IF, with f_c = 1000 and f_IF = 455."
+    "You're sure of it now: lo 1455  (or lo 545)"]
    :if-room
-   ["Keep your station, drop the neighbors."
-    "Look at the if-signal's spectrum: how wide is your station, and how far away are the neighbors?"
-    "Your station needs 2B = 40 kHz.  The neighbors start 40 kHz from the center, so the width must stay at or below 80."
-    "Try: width 60"]
+   ["You wonder: how do you keep your station and drop the neighbors?"
+    "Maybe the if-signal's spectrum would tell you: how wide is your station, and how far away are the neighbors?"
+    "It adds up: your station needs 2B = 40 kHz, and the neighbors start 40 kHz from the center, so the width must stay at or below 80."
+    "You're sure of it now: width 60"]
    :scope-room
-   ["Bring any signal you carry and look at it: time <signal>, freq <signal>."
-    "The spectra tell you how wide your station is and where its neighbors are."
-    "The message's waveform is a picture: read the height of each step."
-    "Recover the message, then: time message"]
+   ["An idea comes to mind: you could bring any signal you carry and look at it: time <signal>, freq <signal>."
+    "You realise the spectra would show how wide your station is and where its neighbors are."
+    "It clicks: the message's waveform is a picture.  You just need to read the height of each step."
+    "You're sure of it now: recover the message, then time message"]
    :diode-room
-   ["Bring the clean-if and use the diode."
-    "The diode keeps the positive half, so the outline can be followed."
-    "Then go east to the rc-filter."
-    "use diode, then go east."]
+   ["An idea comes to mind: what if you brought the clean-if here and used the diode?"
+    "You realise the diode keeps the positive half, so the outline could be followed."
+    "After that, the rc-filter to the east must be next."
+    "You're sure of it now: use diode, then go east."]
    :rc-room
-   ["The capacitor must follow the outline, not the carrier."
-    "Too short and it follows every carrier wiggle; too long and it can't follow the message."
-    "1/f_IF << RC << 1/B: 1/455 kHz is about 2 us, 1/20 kHz is 50 us."
-    "Try: rc 10"]
+   ["You wonder: the capacitor should follow the outline, not the carrier... but how?"
+    "You realise: too short and it follows every carrier wiggle; too long and it can't follow the message."
+    "It adds up: 1/f_IF << RC << 1/B, and 1/455 kHz is about 2 us, 1/20 kHz is 50 us."
+    "You're sure of it now: rc 10"]
    :osc-room
-   ["Make a copy of the carrier, as it is now."
-    "The carrier is at the IF (intermediate frequency) now, not 1000 kHz.  Its phase must match too."
-    "Output = cos(phi)/2 times the message.  Which phi makes cos(phi) biggest?"
-    "Try: osc 455 0"]
+   ["An idea comes to mind: you need a copy of the carrier, as it is now."
+    "You realise the carrier is at the IF (intermediate frequency) now, not 1000 kHz, and its phase must match too."
+    "It adds up: output = cos(phi)/2 times the message.  Which phi makes cos(phi) biggest?"
+    "You're sure of it now: osc 455 0"]
    :mixer-room
-   ["The mixer needs two inputs: the clean-if and the carrier-copy."
-    "Get the carrier-copy from the oscillator room to the west, then use the mixer."
-    "use mixer"
-    "use mixer, then go east."]
+   ["You wonder: the mixer needs two inputs... the clean-if and the carrier-copy?"
+    "You realise the carrier-copy comes from the oscillator room to the west; then you could use the mixer."
+    "It's simple, really: use mixer"
+    "You're sure of it now: use mixer, then go east."]
    :lowpass-room
-   ["Keep the message, remove the leftover."
-    "The message is below 20 kHz; the leftover sits at twice the IF (intermediate frequency)."
-    "20 <= cutoff < 2 x 455 = 910."
-    "Try: cutoff 100"]
+   ["An idea comes to mind: keep the message, remove the leftover."
+    "You realise the message is below 20 kHz, while the leftover sits at twice the IF (intermediate frequency)."
+    "It adds up: 20 <= cutoff < 2 x 455 = 910."
+    "You're sure of it now: cutoff 100"]
    :sampling-room
-   ["Sample fast enough, and long enough."
-    "Nyquist: the rate must be above twice the highest frequency reaching the adc.  The window must hold one whole cycle of the message."
-    "The clean-if spans 435 to 475 kHz, so fs > 2 x 475 = 950.  Window >= one message period = 1 / 3 kHz, about 333 us."
-    "Try: sample 1000 400"]
+   ["You wonder: how fast, and for how long, do you need to sample?"
+    "You remember Nyquist: the rate must be above twice the highest frequency reaching the adc, and the window must hold one whole cycle of the message."
+    "It adds up: the clean-if spans 435 to 475 kHz, so fs > 2 x 475 = 950, and the window >= one message period = 1 / 3 kHz, about 333 us."
+    "You're sure of it now: sample 1000 400"]
    :computer-room
-   ["Bring the samples and use the computer."
-    "The program does the detection for you: it needs samples, nothing else."
-    "use computer"
-    "use computer, then read the message on the scope."]})
+   ["An idea comes to mind: what if you brought the samples and used the computer?"
+    "You realise the program does the detection for you: it needs samples, nothing else."
+    "It's simple, really: use computer"
+    "You're sure of it now: use computer, then read the message on the scope."]})
 
 ;; Where to go next, by the signal form the player carries.  Used by `todo`
 ;; and by tools refusing the wrong signal.  Checked in this order.
 (def next-steps
-  [[:message       "Look at the message on the scope (scope room), then enter the code at the studio keypad."]
-   [:mixed-signal  "Remove the leftover: the low-pass room, east of the mixer room."]
-   [:rectified-if  "Trace the outline: the RC (resistor-capacitor) filter room, east of the diode room."]
-   [:carrier-copy  "Mix it with the clean-if: the mixer room, east of the oscillator room."]
-   [:samples       "Run the program: the computer room, east of the sampling room."]
-   [:clean-if      "Detect the message upstairs: the oscillator room (north), the sampling room (east) or the diode room (south)."]
-   [:if-signal     "Remove the neighbors: the IF (intermediate frequency) filter room, north of the tuning room."]
-   [:filtered-feed "Move your station to the IF (intermediate frequency): the tuning room, east of the hallway."]
-   [:antenna-feed  "Filter it: the RF (radio frequency) filter room, west of the studio."]])
+  [[:message        "You realise the message should be readable on the scope (scope room); then the code goes into the studio keypad."]
+   [:mixed-signal   "Maybe the leftover could be removed in the low-pass room, east of the mixer room."]
+   [:rectified-if   "You wonder if the RC (resistor-capacitor) filter room, east of the diode room, could trace the outline."]
+   [:carrier-copy   "An idea comes to mind: mix it with the clean-if in the mixer room, east of the oscillator room."]
+   [:samples        "Maybe the computer room, east of the sampling room, could run the program on these."]
+   [:clean-if       "You realise the message has to be detected upstairs: the oscillator room (north), the sampling room (east) or the diode room (south)."]
+   [:if-signal      "You wonder if the IF (intermediate frequency) filter room, north of the tuning room, could remove the neighbors."]
+   [:filtered-feed  "An idea comes to mind: move your station to the IF (intermediate frequency) in the tuning room, east of the hallway."]
+   [:antenna-feed   "Maybe it should be filtered first: the RF (radio frequency) filter room, west of the studio."]])
 
 ;; Said when the player carries no signal at all.
 (def first-step
-  "Take the antenna-feed in the studio.  The plaque and chassis in the office hold two numbers you will need.")
+  "You wonder where to start.  Maybe the antenna-feed in the studio?  And the plaque and chassis in the office might hold two numbers you will need.")
 
 ;; The whole game state: one map.
 (def init-state

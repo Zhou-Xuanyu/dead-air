@@ -21,7 +21,9 @@
           A text adventure in Clojure")
 
 (def story
-  "You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.")
+  "You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.
+
+It is all dark and you can barely see, but you know there must be a blueprint hanging somewhere in a building like this, maybe in the hallway.  Then you realise it would be great fun to just explore and figure out the map yourself.")
 
 (def how-to-play
   "How to play: read the text, then type a command and press Enter.
