@@ -67,7 +67,7 @@
     [:time]                      (actions/show-time state)
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
-    [:quit]                      (actions/quit state)
+    [:quit]                      (actions/quit (save/save-game state))
     [:cs225]                     (actions/cs225 state)   ; cheat, not in help
 
     ;; --- errors ---

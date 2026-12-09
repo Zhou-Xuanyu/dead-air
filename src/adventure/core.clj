@@ -73,4 +73,9 @@ For example:  look   n   take antenna-feed   use rf-filter")
         (actions/quit state)
         (let [new-state (dispatch/respond state (parse/canonicalize line))]
           (when-not (:done new-state)
-            (recur (update-in new-state [:adventurer :tick] inc))))))))
+            (recur (update-in new-state [:adventurer :tick] inc)))))))
+  ;; In the browser the page closes as soon as the game ends:
+  ;; wait, so the last lines (save code, escape message) stay readable.
+  (print "\nPress Enter to close.")
+  (flush)
+  (read-line))
