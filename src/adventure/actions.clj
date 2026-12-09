@@ -30,12 +30,13 @@
           text
           items))
 
-(defn room-desc
-  "The room's :desc; in easy mode, with the items in it marked."
-  [state room]
+(defn room-text
+  "The room's text under key k (:desc or :brief); in easy mode, with the
+  items in it marked."
+  [state room k]
   (if (= :easy (get-in state [:adventurer :mode]))
-    (highlight (:desc room) (:contents room))
-    (:desc room)))
+    (highlight (k room) (:contents room))
+    (k room)))
 
 (defn header
   "\"in the archive\" => \"== The archive ==\""
@@ -44,22 +45,23 @@
     (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")))
 
 (defn status
-  "Print the room's header; add the long :desc on the first visit.
-  Marks the room as seen."
+  "Print the room's header, then the long :desc on the first visit or
+  the one-line :brief after that.  Marks the room as seen."
   [state]
   (let [location (get-in state [:adventurer :location])
         room     (get-in state [:rooms location])
         seen?    (contains? (get-in state [:adventurer :seen]) location)]
     (println (header room))
-    (when-not seen?
-      (println (str "\n" (room-desc state room))))
+    (if seen?
+      (println (room-text state room :brief))
+      (println (str "\n" (room-text state room :desc))))
     (update-in state [:adventurer :seen] conj location)))
 
 (defn look
   "Print the room's header and full description again."
   [state]
   (let [room (get-in state [:rooms (get-in state [:adventurer :location])])]
-    (println (str (header room) "\n\n" (room-desc state room)))
+    (println (str (header room) "\n\n" (room-text state room :desc)))
     state))
 
 (defn inspect
