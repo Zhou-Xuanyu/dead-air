@@ -21,9 +21,7 @@
   "=============== DEAD AIR ===============
 A text adventure in Clojure.
 
-You are locked inside an AM radio station at night.  The door code is
-hidden in the station's own broadcast: build a superheterodyne receiver,
-one stage per room, and decode it to get out.
+You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.
 
 How to play: read the text, then type a command and press Enter.
 For example:  look   n   take antenna-feed   use rf-filter")

@@ -259,58 +259,15 @@
 (def handbook-pages
   [[:overview
     "OVERVIEW
-The idea of radio is to transmit voices through radio waves. The
-simplest idea could be: they are all just waves, only based on
-different materials, so why not just directly convert whatever signal
-is in the sound into a radio wave, and that will be all done. But the
-reality is that voice signals are relatively low frequency, and
-receiving them as radio waves would need a huge, long antenna. So the
-idea of modulation comes in: basically, how to transmit low-frequency
-information with a high-frequency signal.
+The idea of radio is to transmit voices through radio waves. The simplest idea could be: they are all just waves, only based on different materials, so why not just directly convert whatever signal is in the sound into a radio wave, and that will be all done. But the reality is that voice signals are relatively low frequency, and receiving them as radio waves would need a huge, long antenna. So the idea of modulation comes in: basically, how to transmit low-frequency information with a high-frequency signal.
 
-AM modulation is simple: basically, multiply our original signal by a
-cosine. Imagine what will happen: the original signal will fluctuate
-at a specific high frequency. Think about shading the area under the
-original signal with the cosine. Then we can transmit it.
+AM modulation is simple: basically, multiply our original signal by a cosine. Imagine what will happen: the original signal will fluctuate at a specific high frequency. Think about shading the area under the original signal with the cosine. Then we can transmit it.
 
-What about decoding it? Simple. As we said, it is just like shading,
-so we can use a simple diode and capacitor to trace out the outer
-shape of the signal, using the property that a capacitor can delay the
-voltage drop a bit. That is the idea behind RC filter demodulation, or
-the envelope detector. You may also notice that with a diode we can
-only trace the upper half of the signal, which is true, so a real AM
-signal is shifted to make sure it only has positive values. Yes, there
-are fancier ways to demodulate it that need more knowledge about the
-Fourier transform, such as coherent detection, or sampling it and
-letting a computer do the work, so you can search for it if you are
-interested. That is basically the second part of the game.
+What about decoding it? Simple. As we said, it is just like shading, so we can use a simple diode and capacitor to trace out the outer shape of the signal, using the property that a capacitor can delay the voltage drop a bit. That is the idea behind RC filter demodulation, or the envelope detector. You may also notice that with a diode we can only trace the upper half of the signal, which is true, so a real AM signal is shifted to make sure it only has positive values. Yes, there are fancier ways to demodulate it that need more knowledge about the Fourier transform, such as coherent detection, or sampling it and letting a computer do the work, so you can search for it if you are interested. That is basically the second part of the game.
 
-Another problem for radio is that there are so many different radio
-stations in the air. How do we select what we want to hear? The idea
-is simple: just filter out the specific frequency that contains what
-we want to hear, and each station modulates with a different
-frequency. That works, but what makes it hard is when we want to make
-it adjustable: a precise filter that can change frequency is
-technically hard to build. So instead of building a
-frequency-shiftable filter, we can first build a precise filter at a
-fixed frequency and shift various signals into that range. But what
-can do it? Actually, it is something very similar to the modulation we
-just learned. We just looked at what happens when we multiply a signal
-by a cosine in the time domain; what about the frequency domain? The
-Fourier transform tells us that it will shift the signal both left and
-right by the cosine's frequency. So we can use this shifting property
-to shift the signal to our fixed filter, which is called the IF
-(intermediate frequency) filter. The cosine comes from a local
-oscillator, and the multiplication process is called mixing.
+Another problem for radio is that there are so many different radio stations in the air. How do we select what we want to hear? The idea is simple: just filter out the specific frequency that contains what we want to hear, and each station modulates with a different frequency. That works, but what makes it hard is when we want to make it adjustable: a precise filter that can change frequency is technically hard to build. So instead of building a frequency-shiftable filter, we can first build a precise filter at a fixed frequency and shift various signals into that range. But what can do it? Actually, it is something very similar to the modulation we just learned. We just looked at what happens when we multiply a signal by a cosine in the time domain; what about the frequency domain? The Fourier transform tells us that it will shift the signal both left and right by the cosine's frequency. So we can use this shifting property to shift the signal to our fixed filter, which is called the IF (intermediate frequency) filter. The cosine comes from a local oscillator, and the multiplication process is called mixing.
 
-Another problem you may notice is that I just said it will shift the
-signal both right and left. That means if the IF is to the right of a
-signal, some other station may also end up there by being shifted
-left. So before mixing with the local oscillator, we need a
-preselector filter that is variable but not precise, to make sure no
-overlapping can happen. And that is basically the whole picture and
-the first part of the game: we build a superheterodyne receiver and
-choose the way we are interested in to demodulate the radio."]
+Another problem you may notice is that I just said it will shift the signal both right and left. That means if the IF is to the right of a signal, some other station may also end up there by being shifted left. So before mixing with the local oscillator, we need a preselector filter that is variable but not precise, to make sure no overlapping can happen. And that is basically the whole picture and the first part of the game: we build a superheterodyne receiver and choose the way we are interested in to demodulate the radio."]
 
    [:carrier
     "CARRIER
@@ -326,18 +283,15 @@ The message x(t) rides on the carrier's amplitude:
 
     s(t) = (1 + m x(t)) cos(2 pi f_c t)
 
-m is the modulation index.  Stations keep m <= 1, so 1 + m x(t) never
-goes negative and the outline of the wave is the message itself."]
+m is the modulation index.  Stations keep m <= 1, so 1 + m x(t) never goes negative and the outline of the wave is the message itself."]
 
    [:spectrum
     "SPECTRUM
-A spectrum shows how much of each frequency a signal holds.  An AM
-station is a spike at f_c with two sidebands, one on each side:
+A spectrum shows how much of each frequency a signal holds.  An AM station is a spike at f_c with two sidebands, one on each side:
 
     f_c - B  ...  f_c  ...  f_c + B
 
-Why: multiplying by a cosine in the time domain shifts the spectrum
-left and right by the cosine's frequency (modulation property):
+Why: multiplying by a cosine in the time domain shifts the spectrum left and right by the cosine's frequency (modulation property):
 
     x(t) cos(2 pi f_c t)  <->  1/2 X(f - f_c) + 1/2 X(f + f_c)
 
@@ -346,34 +300,22 @@ The scope (freq <signal>) shows the spectrum of anything you carry."]
 
    [:rf-filter
     "RF FILTER (radio frequency filter)
-A rough band-pass filter on the raw antenna signal, before anything
-else.  It keeps a wide band around your station and removes far-away
-junk, including the image (see: image).  It does not need to be exact;
-the IF (intermediate frequency) filter does the fine work later.
-Rule: the band must hold the whole station, f_c - B to f_c + B, and
-must stop the image.
-Example: station 700 kHz, B = 5, image at 900: band 680 to 750 works;
-650 to 950 lets the image in."]
+A rough band-pass filter on the raw antenna signal, before anything else.  It keeps a wide band around your station and removes far-away junk, including the image (see: image).  It does not need to be exact; the IF (intermediate frequency) filter does the fine work later.
+Rule: the band must hold the whole station, f_c - B to f_c + B, and must stop the image.
+Example: station 700 kHz, B = 5, image at 900: band 680 to 750 works; 650 to 950 lets the image in."]
 
    [:if
     "IF (intermediate frequency)
-A receiver does not re-tune its filters for every station.  It moves
-the station to one fixed frequency, the IF, and filters it there with
-one excellent fixed filter.  Why: a sharp filter that can also be
-re-tuned is hard to build.  So instead of moving the filter, move the
-signal to the frequency the filter is built for.
+A receiver does not re-tune its filters for every station.  It moves the station to one fixed frequency, the IF, and filters it there with one excellent fixed filter.  Why: a sharp filter that can also be re-tuned is hard to build.  So instead of moving the filter, move the signal to the frequency the filter is built for.
 The IF is printed on the receiver."]
 
    [:mixing
     "MIXING
-Multiplying a signal at f by a local oscillator at f_LO makes two
-copies:
+Multiplying a signal at f by a local oscillator at f_LO makes two copies:
 
     f_LO + f   and   |f_LO - f|
 
-(Why the absolute value: cos is even, cos(-x) = cos(x), so a
-frequency of -300 kHz is the same as +300 kHz.)
-To land a station on the IF (intermediate frequency), pick:
+(Why the absolute value: cos is even, cos(-x) = cos(x), so a frequency of -300 kHz is the same as +300 kHz.) To land a station on the IF (intermediate frequency), pick:
 
     f_LO = f_c + f_IF   or   f_LO = f_c - f_IF
 
@@ -381,9 +323,7 @@ Example: station 700 kHz, IF 100 kHz -> f_LO = 800 or 600 kHz."]
 
    [:image
     "IMAGE
-Mixing cannot tell f_LO - f from f - f_LO.  So a second station, on the
-other side of the LO (local oscillator), also lands on the IF
-(intermediate frequency):
+Mixing cannot tell f_LO - f from f - f_LO.  So a second station, on the other side of the LO (local oscillator), also lands on the IF (intermediate frequency):
 
     f_image = f_LO + f_IF = f_c + 2 f_IF   (when f_LO = f_c + f_IF)
 
@@ -414,12 +354,8 @@ Look at the spectrum to see how wide the station is."]
 
        1/f_IF  <<  RC  <<  1/B
 
-f_IF is the intermediate frequency, RC the resistance times the
-capacitance, B the message bandwidth.
-Too small an RC: the capacitor empties between carrier peaks, and the
-output still wiggles at f_IF.  Too large: it can't drain fast enough
-to follow the message down.  \"<<\" means a few times smaller; pick a
-value near the middle.
+f_IF is the intermediate frequency, RC the resistance times the capacitance, B the message bandwidth.
+Too small an RC: the capacitor empties between carrier peaks, and the output still wiggles at f_IF.  Too large: it can't drain fast enough to follow the message down.  \"<<\" means a few times smaller; pick a value near the middle.
 Example: f_IF = 100 kHz (10 us) and B = 5 kHz (200 us): RC = 45 us.
 Simple and phase-free.  Works only when m <= 1 (see: am)."]
 
@@ -433,9 +369,7 @@ Simple and phase-free.  Works only when m <= 1 (see: am)."]
 
 3. low-pass: removes the part at 2 f_IF; the message is left.
 cos(0) = 1 is the strongest; cos(90 deg) = 0 is silence.
-The copy must match the carrier's frequency exactly: off by df, the
-output wobbles at df.  The low-pass must keep the message and stop
-the part at 2 f_IF:
+The copy must match the carrier's frequency exactly: off by df, the output wobbles at df.  The low-pass must keep the message and stop the part at 2 f_IF:
 
     B  <=  cutoff  <  2 f_IF
 
@@ -443,18 +377,14 @@ Example: B = 5 kHz, IF 100 kHz: any cutoff from 5 up to just below 200 kHz."]
 
    [:sampling
     "SAMPLING
-An adc (analog-to-digital converter) measures a signal fs times per
-second.  To capture a signal without damage (Nyquist):
+An adc (analog-to-digital converter) measures a signal fs times per second.  To capture a signal without damage (Nyquist):
 
     fs > 2 f_max
 
-f_max is the highest frequency that reaches the adc.  That is the
-carrier, not the slow message: here the clean-if, whose top edge is
-the IF (intermediate frequency) plus the message bandwidth.
+f_max is the highest frequency that reaches the adc.  That is the carrier, not the slow message: here the clean-if, whose top edge is the IF (intermediate frequency) plus the message bandwidth.
 Capture at least one full cycle of the message: one period T = 1/f.
 In the game's units, T (us) = 1000 / f (kHz).
-Example: a band at 100 +- 5 kHz has f_max = 105, so fs > 210 kHz;
-a message repeating at 2 kHz needs a window of at least 500 us."]
+Example: a band at 100 +- 5 kHz has f_max = 105, so fs > 210 kHz; a message repeating at 2 kHz needs a window of at least 500 us."]
 
    [:aliasing
     "ALIASING
@@ -463,18 +393,13 @@ Sampled too slowly, a frequency f shows up at a false place:
     f_alias = |f - k fs|   (k = the whole number that gets it closest to 0)
 
 Example: fs = 1000 kHz turns a 1700 kHz signal into 300 kHz.
-Once sampled, an alias looks exactly like a real signal, so no later
-filter can remove it.  Filter BEFORE you sample.
+Once sampled, an alias looks exactly like a real signal, so no later filter can remove it.  Filter BEFORE you sample.
 
-A narrow band far from 0 Hz can be sampled slower than 2 f_max
-(bandpass sampling).  Sampling folds the frequency axis at every
-multiple of fs/2; the band survives if no fold lands inside it:
+A narrow band far from 0 Hz can be sampled slower than 2 f_max (bandpass sampling).  Sampling folds the frequency axis at every multiple of fs/2; the band survives if no fold lands inside it:
 
     2 f_hi / n  <=  fs  <=  2 f_lo / (n - 1)    for some n >= 2
 
-Example: a band at 700-720 kHz.  fs = 500 folds at 250, 500, 750:
-none is inside 700-720, so it works.  fs = 470 folds at 235, 470,
-705: 705 is inside, so the band lands on itself."]
+Example: a band at 700-720 kHz.  fs = 500 folds at 250, 500, 750: none is inside 700-720, so it works.  fs = 470 folds at 235, 470, 705: 705 is inside, so the band lands on itself."]
 
    [:digital
     "DIGITAL DETECTOR (upstairs, east wing)
@@ -482,8 +407,7 @@ none is inside 700-720, so it works.  fs = 470 folds at 235, 470,
 2. computer: a program finds the carrier and takes the envelope in
    software: the size |x| of every sample, then an average that
    smooths out the carrier.
-No phase to match and no capacitor to pick: the hard part is
-sampling right."]])
+No phase to match and no capacitor to pick: the hard part is sampling right."]])
 
 
 ;; What the scope shows for each signal: predrawn, since the player only
