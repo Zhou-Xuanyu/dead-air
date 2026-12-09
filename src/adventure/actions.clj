@@ -161,6 +161,7 @@
 
 (def help-text
   "Commands:
+  help                                    this list
   n, s, e, w  (or north, go north, ...)   move
   u, d        (or up, down)               take the stairs
   options                                 list the exits
@@ -171,13 +172,12 @@
   take <thing> / drop <thing>             pick up / put down
   i, inventory                            what you're carrying
   use <thing> / read <thing>              operate a tool, read a book
-  hint                                    a hint for this room (ask again for more)
+  hint                                    a clue for this room (easy mode only)
   todo                                    what to do next
   mode                                    show the difficulty (starts on hard)
   mode easy / medium / hard               easy: hint and todo work
                                           medium: only todo works
                                           hard: neither works
-  help                                    this list
   quit                                    leave the game
 Names are one word, with dashes: antenna-feed.")
 

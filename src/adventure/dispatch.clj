@@ -76,4 +76,6 @@
     (do (println "Names are one word, with dashes: e.g. antenna-feed.") state)
 
     :else
-    (do (println (rand-nth confused)) state)))   ; a random reply
+    (do (println (rand-nth confused))             ; a random reply
+        (println "(Type help for the list of commands.)")
+        state)))
