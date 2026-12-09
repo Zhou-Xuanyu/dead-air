@@ -17,14 +17,24 @@
 ;;
 ;; One turn:  prompt -> read -> parse -> respond -> tick -> recur
 
-(def story
+(def title
   "=============== DEAD AIR ===============
-A text adventure in Clojure.
+A text adventure in Clojure.")
 
-You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.
+(def story
+  "You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.")
 
-How to play: read the text, then type a command and press Enter.
-For example:  look   n   take antenna-feed   use rf-filter")
+(def how-to-play
+  "How to play: read the text, then type a command and press Enter.
+For example: look; n; take antenna-feed; use rf-filter")
+
+(defn pause
+  "Wait for Enter, so the player reads one page at a time."
+  []
+  (print "\n(press Enter)")
+  (flush)
+  (read-line)
+  (println))
 
 (defn choose-mode
   "Ask a new player for the difficulty.  Enter alone picks medium."
@@ -43,6 +53,19 @@ For example:  look   n   take antenna-feed   use rf-filter")
           (assoc-in state [:adventurer :mode] mode))
       (recur state))))
 
+(defn new-game
+  "The pages for a new player: story, how to play, commands, difficulty."
+  []
+  (println)
+  (println story)
+  (pause)
+  (println how-to-play)
+  (pause)
+  (println actions/help-text)
+  (println "help shows this list again any time.")
+  (pause)
+  (choose-mode world/init-state))
+
 (defn start-state
   "Ask for a save code.  Enter alone starts a new game;
   a bad code asks again."
@@ -52,23 +75,19 @@ For example:  look   n   take antenna-feed   use rf-filter")
   (flush)
   (let [line (read-line)]
     (if (or (nil? line) (str/blank? line))
-      (choose-mode world/init-state)
+      (new-game)
       (if-let [state (save/decode line)]
-        (do (println "Save loaded.")
+        (do (println "Save loaded.  help shows the commands.")
             state)
         (do (println "That save code doesn't work.")
             (println "Paste it again, or press Enter for a new game.")
             (recur))))))
 
 (defn intro
-  "The start screen: story, how to play, the command list.
-  Returns the starting state: new, or loaded from a save code."
+  "The start screen: the title, then a new game or a saved one.
+  Returns the starting state."
   []
-  (println story)
-  (println)
-  (println actions/help-text)
-  (println)
-  (println "help shows this list again any time.")
+  (println title)
   (println)
   (let [state (start-state)]
     (println)
