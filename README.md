@@ -28,8 +28,6 @@ src/adventure/
   actions.clj    walking around: look, take, go, hint, todo, mode ...
   tools.clj      each tool's own prompt and the receiver physics
   world.clj      all rooms, items, handbook pages and hints (data only)
-OVERVIEW.md      floor maps and the signal chain (spoilers)
-WORLD.md         every line of game text in one file (spoilers)
 ```
 
 ## The game
