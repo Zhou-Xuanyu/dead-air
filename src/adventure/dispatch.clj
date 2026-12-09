@@ -58,7 +58,6 @@
     [:inspect]                   (actions/inspect state)
     [:examine x]                 (actions/examine state x)
     [:inspect x]                 (actions/examine state x)
-    ;; treats the same as examine when called followed by object
 
     ;; --- items ---
     [:take x]                    (actions/take-item state x)
@@ -90,6 +89,6 @@
     (do (println "Names are one word, with dashes: e.g. antenna-feed.") state)
 
     :else
-    (do (println (rand-nth confused))             ; a random reply
+    (do (println (rand-nth confused))
         (println "(Type help for the list of commands.)")
         state)))

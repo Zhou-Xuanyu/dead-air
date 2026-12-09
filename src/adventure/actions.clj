@@ -3,25 +3,6 @@
             [adventure.world :as world]))
 
 ;; # Actions: what the player does while walking around.
-;;
-;; | Function    |  Status |
-;; |-------------+---------|
-;; | status      |  done   |
-;; | look        |  done   |
-;; | inspect     |  done   |
-;; | examine     |  done   |
-;; | take-item   |  done   |
-;; | drop-item   |  done   |
-;; | inventory   |  done   |
-;; | hint        |  done   |
-;; | todo        |  done   |
-;; | mode        |  done   |
-;; | help        |  done   |
-;; | options     |  done   |
-;; | go          |  done   |
-;; | jump        |  done   |
-;; | cs225       |  done   |
-;; | quit        |  done   |
 
 ;; ## Helpers (shared with tools)
 
@@ -90,9 +71,9 @@
       (println "There's nothing here.")
       (println (str "You notice: "
                     (->> contents
-                         (map name)          ; :wall-jack -> "wall-jack"
-                         sort                ; sets have no order; sort it
-                         (str/join ", "))    ; "antenna-feed, keypad, wall-jack"
+                         (map name)
+                         sort                ; sets have no order
+                         (str/join ", "))
                     ".")))
     state))
 

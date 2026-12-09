@@ -6,14 +6,7 @@
             [adventure.dispatch :as dispatch]
             [adventure.actions :as actions]))
 
-;; # Dead Air — the main REPL.
-;;
-;; This file only runs the loop.  Everything else lives in:
-;;   world     the data: rooms, items, starting state
-;;   parse     typed text -> command
-;;   dispatch  command -> which action
-;;   actions   what you do while walking around
-;;   tools     using an instrument: its own small REPL
+;; # Dead Air: the start screen and the main REPL.
 ;;
 ;; One turn:  prompt -> read -> parse -> respond -> tick -> recur
 
@@ -100,9 +93,7 @@ For example: look; n; take antenna-feed; use rf-filter")
     state))
 
 (defn -main
-  "Start the game.  Run with `clojure -M:run`.
-  Each iteration: prompt -> read -> parse -> respond -> tick -> recur
-  ."
+  "Start the game.  Run with `clojure -M:run`."
   [& args]
   (loop [state (actions/status (actions/start-clock (intro)))]
     (print "\n> ")

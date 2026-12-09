@@ -11,10 +11,7 @@
   \"Take Antenna-Feed!\" => [:take :antenna-feed]
 
   Lowercase, split on anything that is not a letter, digit or dash, drop
-  empty strings, turn each word into a keyword.
-  
-  Only modification is to add the - dash
-  "
+  empty strings, turn each word into a keyword."
   [line]
   (->> (str/split (str/lower-case line) #"[^a-z0-9-]+")
        (remove str/blank?)

@@ -3,7 +3,7 @@
             [adventure.world :as world]
             [adventure.actions :as actions]))
 
-;; # Save codes: the whole game state packed into ~30 characters.
+;; # Save codes: the whole game state packed into 35 characters.
 ;;
 ;; Every changing part of the state is a *field* with a fixed number of
 ;; choices (its size).  A save is one big number built field by field,
