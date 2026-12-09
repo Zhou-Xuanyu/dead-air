@@ -56,25 +56,29 @@
     (highlight (:desc room) (:contents room))
     (:desc room)))
 
+(defn header
+  "\"in the archive\" => \"== The archive ==\""
+  [room]
+  (let [title (str/replace (:title room) #"^(in|at|on) " "")]
+    (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")))
+
 (defn status
-  "Print \"You are <title>.\"; add the long :desc on the first visit.
+  "Print the room's header; add the long :desc on the first visit.
   Marks the room as seen."
   [state]
   (let [location (get-in state [:adventurer :location])
         room     (get-in state [:rooms location])
         seen?    (contains? (get-in state [:adventurer :seen]) location)]
-    ;; if seen print title only else pritn title and description
-    (if seen?
-      (println (str "You are " (:title room) "."))
-      (println (str "You are " (:title room) ".\n\n" (room-desc state room))))
-    ;; update seen
+    (println (header room))
+    (when-not seen?
+      (println (str "\n" (room-desc state room))))
     (update-in state [:adventurer :seen] conj location)))
 
 (defn look
-  "Print the room's full description again."
+  "Print the room's header and full description again."
   [state]
-  (let [location (get-in state [:adventurer :location])]
-    (println (room-desc state (get-in state [:rooms location])))
+  (let [room (get-in state [:rooms (get-in state [:adventurer :location])])]
+    (println (str (header room) "\n\n" (room-desc state room)))
     state))
 
 (defn inspect

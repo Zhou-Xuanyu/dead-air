@@ -24,7 +24,7 @@
 ;; (antenna-feed).  Descriptions show it exactly as the player must type it.
 
 ;; Rooms.
-;;   :title     short name, used every turn ("You are <title>.")
+;;   :title     short name, shown as the header: "== The studio =="
 ;;   :desc      long description, shown on the first visit and by `look`
 ;;   :dir       exits: direction -> room key (a labelled, directed edge)
 ;;   :contents  keys of everything in the room, fixtures included;
@@ -32,39 +32,39 @@
 (def init-rooms
   {;; --- floor 1, bottom row ---
    :rf-room    {:title "in the RF filter room"
-                :desc "Coils and tuning capacitors cover the walls.  An rf-filter (radio frequency filter) sits on the bench: a rough band-pass for the raw antenna signal.  The stairs are north, the studio east."
+                :desc "Coils and tuning capacitors cover the walls.  An rf-filter (radio frequency filter) sits on the bench: a rough band-pass for the raw antenna signal.  The stairwell is just north, and the studio east."
                 :dir {:north :stairs
                       :east  :studio}
                 :contents #{:rf-filter}}
    :studio     {:title "in the studio"
-                :desc "A small broadcast studio, dead silent.  A cable from the roof antenna ends in a wall-jack, and an antenna-feed hangs from it.  The hallway is north, the RF (radio frequency) filter room west, the archive east.  The way out, a heavy door, is locked; a keypad glows beside it."
+                :desc "A small broadcast studio, dead silent.  A cable from the roof antenna ends in a wall-jack, and an antenna-feed hangs from it.  A doorway north opens on the hallway, a side door west leads to the RF (radio frequency) filter room, and the smell of old paper drifts in from the archive to the east.  The way out, a heavy door, is locked; a keypad glows beside it."
                 :dir {:north :hallway
                       :west  :rf-room
                       :east  :archive}
                 :contents #{:wall-jack :antenna-feed :keypad}}
    :archive    {:title "in the archive"
-                :desc "Shelves of old logbooks and tape reels, smelling of dust.  A handbook lies open on a reading stand, as if someone left it for you.  The tuning room is north, the studio west."
+                :desc "Shelves of old logbooks and tape reels, smelling of dust, run from the studio door in the west to a doorway in the north, where the hum of the tuning room leaks through.  A handbook lies open on a reading stand, as if someone left it for you."
                 :dir {:north :tuning
                       :west  :studio}
                 :contents #{:handbook}}
 
    ;; --- floor 1, middle row ---
    :stairs     {:title "at the foot of the stairs"
-                :desc "A narrow stairwell.  The steps lead up to the landing on the second floor.  The office is north, the hallway east, the RF (radio frequency) filter room south."
+                :desc "A narrow stairwell.  The steps lead up to the landing on the second floor.  At the bottom are three doors: the office to the north, the hallway to the east, and the RF (radio frequency) filter room to the south."
                 :dir {:up    :landing
                       :north :office
                       :east  :hallway
                       :south :rf-room}
                 :contents #{}}
    :hallway    {:title "in the hallway"
-                :desc "The station's central hallway.  A map of the station is pinned to the wall next to a framed list of credits.  The scope room is north, the studio south, the stairs west, the tuning room east."
+                :desc "The station's central hallway.  A map of the station is pinned to the wall next to a framed list of credits.  Green light spills from the scope room to the north, the studio is back south, the stairwell opens to the west, and racks blink in the tuning room to the east."
                 :dir {:north :scope-room
                       :south :studio
                       :west  :stairs
                       :east  :tuning}
                 :contents #{:map :credits}}
    :tuning     {:title "in the tuning room"
-                :desc "A narrow room lined with racks.  A tuner with a big frequency dial sits on the bench, humming quietly.  The IF (intermediate frequency) filter room is north, the hallway west, the archive south."
+                :desc "A narrow room lined with racks, humming quietly.  A tuner with a big frequency dial sits on the bench.  The racks lead north into the IF (intermediate frequency) filter room; the hallway is west, and the dusty archive south."
                 :dir {:north :if-room
                       :west  :hallway
                       :south :archive}
@@ -72,25 +72,25 @@
 
    ;; --- floor 1, top row ---
    :office     {:title "in the station office"
-                :desc "A cramped office.  A brass plaque hangs by the door, a cluttered desk fills the corner, and the gutted chassis of an old receiver sits on a shelf.  The scope room is east, the stairs south."
+                :desc "A cramped office.  A brass plaque hangs by the door, a cluttered desk fills the corner, and the gutted chassis of an old receiver sits on a shelf.  The door east lets in the green light of the scope room; to the south are the stairs."
                 :dir {:east  :scope-room
                       :south :stairs}
                 :contents #{:plaque :desk :chassis}}
    :scope-room {:title "in the scope room"
-                :desc "A dim room lit by one green screen.  A digital scope sits on the bench: it shows any signal you bring, in the time domain or, with its FFT (fast Fourier transform), in the frequency domain.  The office is west, the IF (intermediate frequency) filter room east, the hallway south."
+                :desc "A dim room lit by one green screen.  A digital scope sits on the bench: it shows any signal you bring, in the time domain or, with its FFT (fast Fourier transform), in the frequency domain.  Through a door to the west you glimpse a cluttered office; to the east lies the quieter IF (intermediate frequency) filter room.  The hallway is back south."
                 :dir {:west  :office
                       :east  :if-room
                       :south :hallway}
                 :contents #{:scope}}
    :if-room    {:title "in the IF filter room"
-                :desc "A clean, quiet room.  A precise if-filter (intermediate frequency filter), fixed at 455 kHz, sits in a shielded box.  The scope room is west, the tuning room south."
+                :desc "A clean, quiet room.  A precise if-filter (intermediate frequency filter), fixed at 455 kHz, sits in a shielded box.  The green glow of the scope room shows through the door to the west, and the racks of the tuning room hum to the south."
                 :dir {:west  :scope-room
                       :south :tuning}
                 :contents #{:if-filter}}
 
    ;; --- floor 2 ---
    :landing      {:title "on the second-floor landing"
-                  :desc "The top of the stairs.  Three paths split here: the coherent-detector wing starts at the oscillator room to the north, the digital wing at the sampling room to the east, and the envelope-detector wing at the diode room to the south.  The stairs lead down."
+                  :desc "The top of the stairs.  Three paths split here: the coherent-detector wing starts at the oscillator room to the north, the digital wing at the sampling room to the east, and the envelope-detector wing at the diode room to the south.  Behind you, the stairs lead back down."
                   :dir {:down  :stairs
                         :north :osc-room
                         :east  :sampling-room
@@ -98,37 +98,37 @@
                   :contents #{}}
    ;; north row: coherent path
    :osc-room     {:title "in the oscillator room"
-                  :desc "The first stop on the coherent path.  An oscillator with a frequency dial and a phase knob hums on the bench.  The landing is south, the mixer room east."
+                  :desc "The first stop on the coherent path.  An oscillator with a frequency dial and a phase knob hums on the bench.  Its cable runs east through the wall into the mixer room; the landing is back south."
                   :dir {:south :landing
                         :east  :mixer-room}
                   :contents #{:oscillator}}
    :mixer-room   {:title "in the mixer room"
-                  :desc "A mixer with two inputs and one output multiplies whatever you feed it.  The oscillator room is west, the low-pass room east."
+                  :desc "A mixer with two inputs and one output multiplies whatever you feed it.  One input cable comes in from the oscillator room to the west; the output runs east, to the low-pass room."
                   :dir {:west :osc-room
                         :east :lowpass-room}
                   :contents #{:mixer}}
    :lowpass-room {:title "in the low-pass room"
-                  :desc "The end of the coherent path.  A low-pass filter keeps only the slow part of a signal.  The mixer room is west."
+                  :desc "The end of the coherent path.  A low-pass filter keeps only the slow part of a signal.  The only door leads back west, to the mixer room."
                   :dir {:west :mixer-room}
                   :contents #{:low-pass}}
    ;; middle row: digital path
    :sampling-room {:title "in the sampling room"
-                   :desc "The first stop on the digital path, the border between analog and digital.  An adc (analog-to-digital converter) on the bench turns a signal into numbers.  The landing is west, the computer room east."
+                   :desc "The first stop on the digital path, the border between analog and digital.  An adc (analog-to-digital converter) on the bench turns a signal into numbers.  The landing is back west; a thick data cable runs east into the computer room."
                    :dir {:west :landing
                          :east :computer-room}
                    :contents #{:adc}}
    :computer-room {:title "in the computer room"
-                   :desc "The end of the digital path.  A computer hums under a desk, its screen showing a demodulation program waiting for samples.  The sampling room is west."
+                   :desc "The end of the digital path.  A computer hums under a desk, its screen showing a demodulation program waiting for samples.  The only door leads back west, to the sampling room."
                    :dir {:west :sampling-room}
                    :contents #{:computer}}
    ;; south row: envelope path
    :diode-room   {:title "in the diode room"
-                  :desc "The first stop on the envelope path.  A diode on the bench lets current through one way only.  The landing is north, the RC (resistor-capacitor) filter room east."
+                  :desc "The first stop on the envelope path.  A diode on the bench lets current through one way only.  Back north is the landing; to the east, the RC (resistor-capacitor) filter room."
                   :dir {:north :landing
                         :east  :rc-room}
                   :contents #{:diode}}
    :rc-room      {:title "in the RC filter room"
-                  :desc "The end of the envelope path.  An rc-filter (resistor-capacitor filter) sits on the bench.  The diode room is west."
+                  :desc "The end of the envelope path.  An rc-filter (resistor-capacitor filter) sits on the bench.  The only door leads back west, to the diode room."
                   :dir {:west :diode-room}
                   :contents #{:rc-filter}}})
 
