@@ -255,7 +255,62 @@
 ;; A vector, not a map, so `contents` lists them in this order.
 ;; Examples use a made-up station (700 kHz, IF 100 kHz), never the game's.
 (def handbook-pages
-  [[:carrier
+  [[:overview
+    "OVERVIEW
+The idea of radio is to transmit voices through radio waves. The
+simplest idea could be: they are all just waves, only based on
+different materials, so why not just directly convert whatever signal
+is in the sound into a radio wave, and that will be all done. But the
+reality is that voice signals are relatively low frequency, and
+receiving them as radio waves would need a huge, long antenna. So the
+idea of modulation comes in: basically, how to transmit low-frequency
+information with a high-frequency signal.
+
+AM modulation is simple: basically, multiply our original signal by a
+cosine. Imagine what will happen: the original signal will fluctuate
+at a specific high frequency. Think about shading the area under the
+original signal with the cosine. Then we can transmit it.
+
+What about decoding it? Simple. As we said, it is just like shading,
+so we can use a simple diode and capacitor to trace out the outer
+shape of the signal, using the property that a capacitor can delay the
+voltage drop a bit. That is the idea behind RC filter demodulation, or
+the envelope detector. You may also notice that with a diode we can
+only trace the upper half of the signal, which is true, so a real AM
+signal is shifted to make sure it only has positive values. Yes, there
+are fancier ways to demodulate it that need more knowledge about the
+Fourier transform, such as coherent detection, or sampling it and
+letting a computer do the work, so you can search for it if you are
+interested. That is basically the second part of the game.
+
+Another problem for radio is that there are so many different radio
+stations in the air. How do we select what we want to hear? The idea
+is simple: just filter out the specific frequency that contains what
+we want to hear, and each station modulates with a different
+frequency. That works, but what makes it hard is when we want to make
+it adjustable: a precise filter that can change frequency is
+technically hard to build. So instead of building a
+frequency-shiftable filter, we can first build a precise filter at a
+fixed frequency and shift various signals into that range. But what
+can do it? Actually, it is something very similar to the modulation we
+just learned. We just looked at what happens when we multiply a signal
+by a cosine in the time domain; what about the frequency domain? The
+Fourier transform tells us that it will shift the signal both left and
+right by the cosine's frequency. So we can use this shifting property
+to shift the signal to our fixed filter, which is called the IF
+(intermediate frequency) filter. The cosine comes from a local
+oscillator, and the multiplication process is called mixing.
+
+Another problem you may notice is that I just said it will shift the
+signal both right and left. That means if the IF is to the right of a
+signal, some other station may also end up there by being shifted
+left. So before mixing with the local oscillator, we need a
+preselector filter that is variable but not precise, to make sure no
+overlapping can happen. And that is basically the whole picture and
+the first part of the game: we build a superheterodyne receiver and
+choose the way we are interested in to demodulate the radio."]
+
+   [:carrier
     "CARRIER
 A station sends a steady sine wave at its licensed frequency f_c:
 
@@ -292,7 +347,11 @@ The scope (freq <signal>) shows the spectrum of anything you carry."]
 A rough band-pass filter on the raw antenna signal, before anything
 else.  It keeps a wide band around your station and removes far-away
 junk, including the image (see: image).  It does not need to be exact;
-the IF (intermediate frequency) filter does the fine work later."]
+the IF (intermediate frequency) filter does the fine work later.
+Rule: the band must hold the whole station, f_c - B to f_c + B, and
+must stop the image.
+Example: station 700 kHz, B = 5, image at 900: band 680 to 750 works;
+650 to 950 lets the image in."]
 
    [:if
     "IF (intermediate frequency)
@@ -324,7 +383,7 @@ Mixing cannot tell f_LO - f from f - f_LO.  So a second station, on the
 other side of the LO (local oscillator), also lands on the IF
 (intermediate frequency):
 
-    f_image = f_LO + f_IF   (when f_LO = f_c + f_IF)
+    f_image = f_LO + f_IF = f_c + 2 f_IF   (when f_LO = f_c + f_IF)
 
 Example: station 700, IF 100, f_LO = 800 -> the image is at 900 kHz.
 Remove it with the RF (radio frequency) filter, before the mixer."]
@@ -337,6 +396,12 @@ A narrow band-pass fixed at the IF.  Its bandwidth decides what survives:
     just right  (>= 2B)  keeps the whole station
     too wide             lets the neighbors in
 
+The neighbor's own sideband reaches B toward you, so:
+
+    2B  <=  width  <=  2 (d - B)
+
+d is the distance from your station to its nearest neighbor.
+Example: B = 5, neighbors 30 kHz away: width from 10 to 50.
 Look at the spectrum to see how wide the station is."]
 
    [:envelope
@@ -365,7 +430,14 @@ Simple and phase-free.  Works only when m <= 1 (see: am)."]
        (1 + m x(t)) cos(phi) / 2   +   a part at 2 f_IF
 
 3. low-pass: removes the part at 2 f_IF; the message is left.
-cos(0) = 1 is the strongest; cos(90 deg) = 0 is silence."]
+cos(0) = 1 is the strongest; cos(90 deg) = 0 is silence.
+The copy must match the carrier's frequency exactly: off by df, the
+output wobbles at df.  The low-pass must keep the message and stop
+the part at 2 f_IF:
+
+    B  <=  cutoff  <  2 f_IF
+
+Example: B = 5 kHz, IF 100 kHz: any cutoff from 5 up to just below 200 kHz."]
 
    [:sampling
     "SAMPLING
@@ -377,7 +449,10 @@ second.  To capture a signal without damage (Nyquist):
 f_max is the highest frequency that reaches the adc.  That is the
 carrier, not the slow message: here the clean-if, whose top edge is
 the IF (intermediate frequency) plus the message bandwidth.
-Capture at least one full cycle of the message."]
+Capture at least one full cycle of the message: one period T = 1/f.
+In the game's units, T (us) = 1000 / f (kHz).
+Example: a band at 100 +- 5 kHz has f_max = 105, so fs > 210 kHz;
+a message repeating at 2 kHz needs a window of at least 500 us."]
 
    [:aliasing
     "ALIASING
@@ -470,7 +545,8 @@ Your station is at the IF.  The neighbors sit 60 kHz away on each side."}
   ################################################
   ################################################
 A fast blur: the carrier wiggles 455,000 times a second.
-The message is hidden in its outline; detect it upstairs."
+The message is hidden in its outline; detect it upstairs.
+The outline repeats every 333 microseconds."
     :spectrum "
                    #
                   ###
