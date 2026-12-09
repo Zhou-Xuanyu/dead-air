@@ -183,9 +183,9 @@
   u, d        (or up, down)               take the stairs
   options                                 list the exits
   jump <room>                             go to a room you have visited
-  look                                    describe the room again
+  l, look                                 describe the room again
   inspect                                 list what's here
-  examine <thing>                         look closely at something
+  x, examine <thing>                      look closely at something
   take <thing> / drop <thing>             pick up / put down
   i, inventory                            what you're carrying
   use <thing> / read <thing>              operate a tool, read a book

@@ -80,7 +80,7 @@ For example:  look   n   take antenna-feed   use rf-filter")
   ."
   [& args]
   (loop [state (actions/status (actions/start-clock (intro)))]
-    (print "\nNow what?\n> ")
+    (print "\n> ")
     (flush)
     (let [line (read-line)]
       (if (nil? line)

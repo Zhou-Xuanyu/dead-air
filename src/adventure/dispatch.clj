@@ -23,6 +23,17 @@
 ;; Verbs that need exactly one thing after them (take antenna-feed).
 (def object-verbs #{:examine :inspect :take :drop :use :read :jump})
 
+(def shortcuts
+  "One-letter verbs and the command they stand for."
+  {:l :look, :x :examine})
+
+(defn expand
+  "Replace a shortcut in the first word: [:x :map] => [:examine :map]."
+  [[verb & more :as command]]
+  (if-let [full (shortcuts verb)]
+    (into [full] more)
+    command))
+
 ;; Replies to a command nobody understands; one is picked at random.
 (def confused
   ["I don't understand."
@@ -35,7 +46,7 @@
   "Carry out command and return the new state.
   `match` tries the patterns top to bottom; the first one that fits wins."
   [state command]
-  (match command
+  (match (expand command)
     ;; --- moving ---
     [(d :guard directions)]      (actions/go state (directions d))
     [:go (d :guard directions)]  (actions/go state (directions d))
