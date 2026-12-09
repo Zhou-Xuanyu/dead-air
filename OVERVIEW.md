@@ -1,96 +1,105 @@
 # Dead Air — Overview
 
 Escape a locked AM radio station by building a receiver and decoding the
-broadcast. The decoded message draws a picture that shows the door code.
+broadcast. The decoded message draws a staircase whose step heights are the
+door code.
 
-Maps and flow only; the details are in `DESIGN.md`.
+Maps and flow only. All game text (rooms, items, handbook, hints, messages)
+is collected in `WORLD.md`.
 
-## Floor 1 — front end
+## Floor 1 — front end (analog)
 
 ```
  ┌───────────┐ ┌───────────┐ ┌───────────┐
  │ 7 OFFICE  │─│ 8 SCOPE   │─│ 9 IF      │
- │ clues +   │ │ time +    │ │   FILTER  │
- │ handbook  │ │ frequency │ │ precise,  │
- │           │ │ domain    │ │ 455 kHz   │
+ │ plaque +  │ │ time +    │ │   FILTER  │
+ │ chassis   │ │ frequency │ │ precise,  │
+ │ (clues)   │ │ domain    │ │ 455 kHz   │
  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
  ┌─────┴─────┐ ┌─────┴─────┐ ┌─────┴─────┐
  │ 4 STAIRS  │─│ 5 HALLWAY │─│ 6 TUNING  │
- │  up to    │ │ floor map │ │ LO + mixer│
- │  floor 2  │ │ + credits │ │           │
+ │  up to    │ │ map +     │ │ LO + mixer│
+ │  floor 2  │ │ credits   │ │           │
  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘
  ┌─────┴─────┐ ┌─────┴─────┐ ┌─────┴─────┐
- │ 1 RF      │─│ 2 STUDIO  │─│ 3 SAMPLING│
- │   FILTER  │ │  ★ START  │ │   (ADC)   │
- │ rough,    │ │ antenna,  │ │ analog →  │
- │ ~1000 kHz │ │ keypad    │ │ digital   │
+ │ 1 RF      │─│ 2 STUDIO  │─│ 3 ARCHIVE │
+ │   FILTER  │ │  ★ START  │ │ handbook  │
+ │ rough,    │ │ antenna,  │ │           │
+ │ ~1000 kHz │ │ keypad    │ │           │
  └───────────┘ └───────────┘ └───────────┘
 ```
 
-Numbered like a keyboard numpad: 1 at the bottom left.  The exit keypad is
+Numbered like a keyboard numpad: 1 at the bottom left. The exit keypad is
 on the studio's locked door.
-The signal path snakes through in order: 2 → 1 → 2 → 3 → 6 → 9.
+The signal path: 2 → 1 → 2 → 5 → 6 → 9, then up the stairs (4).
 
-## Floor 2 — demodulation
+## Floor 2 — three ways to detect the message
+
+The landing sits right above the stairs. Each row is one detector.
 
 ```
  ┌───────────┐   ┌───────────┐   ┌───────────┐
- │ A DIODE   │───│ B LANDING │───│ C OSCILLA-│
- │ rectifier │   │ stairs    │   │   TOR     │
- │           │   │ down      │   │ 455 kHz,  │
- │           │   │           │   │ phase     │
- └─────┬─────┘   └───────────┘   └─────┬─────┘
- ┌─────┴─────┐                   ┌─────┴─────┐
- │ D RC      │                   │ E MIXER   │
- │ FILTER    │                   │           │
- │ capacitor │                   │           │
- │ + resistor│                   │           │
- └───────────┘                   └─────┬─────┘
-                                 ┌─────┴─────┐
-                                 │ F LOW-PASS│
-                                 │ FILTER    │
-                                 └───────────┘
-
-   envelope path  ← A → D        coherent path  C → E → F →
+ │ OSCILLATOR│───│ MIXER     │───│ LOW-PASS  │   coherent (analog)
+ │ 455 kHz,  │   │           │   │ FILTER    │
+ │ phase     │   │           │   │           │
+ └─────┬─────┘   └───────────┘   └───────────┘
+ ┌─────┴─────┐   ┌───────────┐   ┌───────────┐
+ │ LANDING   │───│ SAMPLING  │───│ COMPUTER  │   digital
+ │ stairs    │   │ (ADC)     │   │ demod     │
+ │ down      │   │           │   │ program   │
+ └─────┬─────┘   └───────────┘   └───────────┘
+ ┌─────┴─────┐   ┌───────────┐
+ │ DIODE     │───│ RC FILTER │                   envelope (analog)
+ │ rectifier │   │ capacitor │
+ │           │   │ + resistor│
+ └───────────┘   └───────────┘
 ```
 
 ## Flow
+
+Each tool adds its output to the inventory; the inputs stay, so any stage
+can be redone (a new result overwrites the old one).
 
 ```
         START: 2 Studio
              │
              ▼
    Explore for clues (any order)
-   5 Hallway · 7 Office
+   3 Archive (handbook) · 5 Hallway (map) · 7 Office (1000 kHz, IF 455)
              │
              ▼
    [1] RF FILTER      @ 1 RF filter
-       antenna feed → filtered feed
+       antenna-feed → filtered-feed       (band must stop the 1910 kHz image)
              │
              ▼
-   [2] SAMPLE         @ 3 Sampling (ADC)
-       filtered feed → captured samples
+   [2] TUNE           @ 6 Tuning
+       filtered-feed → if-signal          (lo 1455 or lo 545)
              │
              ▼
-   [3] TUNE           @ 6 Tuning
-       captured samples → IF signal
+   [3] IF FILTER      @ 9 IF filter
+       if-signal → clean-if               (width 40 to 80)
              │
              ▼
-   [4] IF FILTER      @ 9 IF filter
-       IF signal → clean IF signal
+   Upstairs: 4 Stairs → Landing
              │
              ▼
-   Upstairs: 4 Stairs → B Landing
+   [4] DETECT (pick one path)
+       coherent:  Oscillator → Mixer → Low-pass
+       digital:   Sampling (ADC) → Computer
+       envelope:  Diode → RC filter
+       clean-if → message
              │
              ▼
-   [5] DEMODULATE (pick one path)
-       envelope:  A Diode → D RC filter
-       coherent:  C Oscillator → E Mixer → F Low-pass
-       clean IF signal → recovered message
-             │
-             ▼
-   Downstairs → 8 Scope: view message → picture → code
+   Downstairs → 8 Scope: time message → staircase → code
              │
              ▼
    2 Studio keypad: enter code → ESCAPED
 ```
+
+## Help commands and difficulty
+
+- `hint` — the next hint for this room's puzzle (a ladder of four).
+- `todo` — what to do next, judged by the latest signal carried.
+- `mode easy | medium | hard` — easy: both work; medium: only `todo`;
+  hard (the default): neither. Tool feedback and the handbook work in
+  every mode.

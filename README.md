@@ -1,5 +1,51 @@
 # Dead Air
 
-A text adventure set in a locked AM radio station: escape by building a
-superheterodyne receiver and decoding the broadcast. Final project for
-CS 225 honor (Fall 2026).
+A text adventure in Clojure. You are locked inside an AM radio station at
+night. The door code is hidden in the station's own broadcast: build a
+superheterodyne receiver, one stage per room, and decode it to get out.
+Simple as that.
+
+Final project for CS 225 honors (Fall 2026).
+
+## Run it
+
+You need Java and the [Clojure CLI](https://clojure.org/guides/install_clojure).
+
+```
+clojure -M:run
+```
+
+You will figure out how to play once the game starts: every clue and
+guide is inside it, though some are hidden.
+
+## Project layout
+
+```
+src/adventure/
+  core.clj       the main loop: read, parse, respond
+  parse.clj      typed line -> command vector
+  dispatch.clj   command -> action or tool
+  actions.clj    walking around: look, take, go, hint, todo, mode ...
+  tools.clj      each tool's own prompt and the receiver physics
+  world.clj      all rooms, items, handbook pages and hints (data only)
+OVERVIEW.md      floor maps and the signal chain (spoilers)
+WORLD.md         every line of game text in one file (spoilers)
+```
+
+## The game
+
+If you are an ECE student at UIUC and have taken ECE 210, this game may
+look very familiar: it is inspired by the course, especially its five
+labs. Everyone says the course is hard; I hope turning it into a game
+makes learning it more fun.
+
+If you don't have an electrical background, even better. Learning how an
+AM radio works is one of the most satisfying experiences I have had in
+ECE so far. Every component is fairly simple, and with some beautiful
+math we can suddenly hear sound out of thin air. However, there is only
+so much I could put into the game with my limited time during finals, so
+working out exactly how everything works with zero background will be
+challenging. I highly recommend keeping a browser open while you play, or
+watching a YouTube video first to get the general picture of a
+superheterodyne receiver. The game also covers sampling and aliasing, if
+you end up on the digital path. Anyway, I hope you have fun.
