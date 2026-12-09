@@ -65,7 +65,7 @@ For example:  look   n   take antenna-feed   use rf-filter")
   Each iteration: prompt -> read -> parse -> respond -> tick -> recur
   ."
   [& args]
-  (loop [state (actions/status (intro))]
+  (loop [state (actions/status (actions/start-clock (intro)))]
     (print "\nNow what?\n> ")
     (flush)
     (let [line (read-line)]

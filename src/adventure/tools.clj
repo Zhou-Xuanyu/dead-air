@@ -75,7 +75,9 @@
 
       :else
       (do (println "The lock clicks. You step out into the night.")
-          (println (str "*** You escaped in " moves " moves. ***"))
+          (println (str "*** You escaped in " moves " moves and "
+                        (actions/format-time (actions/total-seconds state))
+                        ". ***"))
           (assoc state :done true)))))
 
 (defn handbook-respond

@@ -249,7 +249,9 @@
    :tick 0
    :seen #{}
    :hints {}
-   :mode :hard})
+   :mode :hard
+   :time-before 0          ; seconds played in earlier sessions (from a save)
+   :session-start nil})    ; clock reading when this session began
 
 ;; Handbook pages, in receiver order: [topic page] pairs.
 ;; A vector, not a map, so `contents` lists them in this order.

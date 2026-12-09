@@ -1,6 +1,7 @@
 (ns adventure.save
   (:require [clojure.string :as str]
-            [adventure.world :as world]))
+            [adventure.world :as world]
+            [adventure.actions :as actions]))
 
 ;; # Save codes: the whole game state packed into ~30 characters.
 ;;
@@ -16,7 +17,7 @@
 
 (def version
   "Bump when rooms or movable items change: old codes then stop loading."
-  1)
+  2)
 
 ;; ## Lookup tables  (sorted, so the order is stable)
 
@@ -40,6 +41,9 @@
 ;; ## Encoders and decoders for the longer fields
 ;; encode-x: state -> number            (save)
 ;; decode-x: state, number -> state     (load)
+
+;; Saved time stops at 2^22 - 1 seconds, about 48 days.
+(def max-seconds (dec (bit-shift-left 1 22)))
 
 (defn clamp [lo x hi] (max lo (min x hi)))
 
@@ -149,7 +153,11 @@
 
     {:size 65536                                         ; tick, wraps around
      :get  #(mod (get-in % [:adventurer :tick]) 65536)
-     :put  #(assoc-in %1 [:adventurer :tick] %2)}]
+     :put  #(assoc-in %1 [:adventurer :tick] %2)}
+
+    {:size (inc max-seconds)                             ; total time played
+     :get  #(min (actions/total-seconds %) max-seconds)
+     :put  #(assoc-in %1 [:adventurer :time-before] %2)}]
 
    ;; one field per movable item
    (for [item movable]
@@ -262,4 +270,5 @@
   (println "Your save code (select it to copy):")
   (println (encode state))
   (println "Paste it at the start screen to continue later.")
+  (actions/show-time state)
   state)

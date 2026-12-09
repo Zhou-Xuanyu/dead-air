@@ -109,6 +109,9 @@ can be redone (a new result overwrites the old one).
 `save` prints a ~30-character code (Crockford base 32, with 2 check
 characters). Paste it at the start screen to continue. Nothing is stored
 on the server: the code packs mode, location, seen rooms, where each
-movable item is, the RF band, the turn count and the hint counts (see
-`save.clj`). Changing rooms or movable items means bumping `version`,
-and old codes stop loading.
+movable item is, the RF band, the turn count, the hint counts and the
+total time played (see `save.clj`). Changing rooms or movable items
+means bumping `version`, and old codes stop loading.
+
+`time` shows this session and the total.  Only the total goes into a
+save; a session starts on the wall clock after the start screen.

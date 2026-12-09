@@ -64,6 +64,7 @@
     [:mode]                      (actions/mode state nil)
     [:mode m]                    (actions/mode state m)
     [:save]                      (save/save-game state)
+    [:time]                      (actions/show-time state)
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
     [:quit]                      (actions/quit state)

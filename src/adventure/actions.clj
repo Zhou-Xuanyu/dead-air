@@ -178,6 +178,7 @@
   mode easy / medium / hard               easy: hint and todo work
                                           medium: only todo works
                                           hard: neither works
+  time                                    time played: this session and total
   save                                    get a code; paste it at the start to continue
   quit                                    leave the game
 Names are one word, with dashes: antenna-feed.")
@@ -256,6 +257,42 @@ Names are one word, with dashes: antenna-feed.")
       :else
       (do (println "Modes: easy, medium, hard.")
           state))))
+
+;; ## Time played (wall clock)
+;; Only :time-before (earlier sessions) and :session-start are stored;
+;; everything else is computed, so nothing can get out of sync.
+
+(defn now-seconds [] (quot (System/currentTimeMillis) 1000))
+
+(defn start-clock
+  "Mark the start of this session.  Called once, after the start screen."
+  [state]
+  (assoc-in state [:adventurer :session-start] (now-seconds)))
+
+(defn session-seconds [state]
+  (if-let [start (get-in state [:adventurer :session-start])]
+    (- (now-seconds) start)
+    0))
+
+(defn total-seconds [state]
+  (+ (get-in state [:adventurer :time-before]) (session-seconds state)))
+
+(defn format-time
+  "3725 -> \"1h 02m 05s\",  125 -> \"2m 05s\""
+  [secs]
+  (let [h (quot secs 3600)
+        m (quot (mod secs 3600) 60)
+        s (mod secs 60)]
+    (if (pos? h)
+      (format "%dh %02dm %02ds" h m s)
+      (format "%dm %02ds" m s))))
+
+(defn show-time
+  "time -- this session and the total, saves included."
+  [state]
+  (println (str "This session: " (format-time (session-seconds state))
+                ".  Total: " (format-time (total-seconds state)) "."))
+  state)
 
 ;; ## Moving and quitting
 
