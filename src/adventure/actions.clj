@@ -38,6 +38,22 @@
 
 ;; ## Looking
 
+(defn highlight
+  "Put [brackets] around each item the text names, as a whole word."
+  [text items]
+  (reduce (fn [text item]
+            (str/replace text
+                         (re-pattern (str "(?<![\\w-])" (name item)
+                                          "(?![\\w-])"))
+                         (str "[" (name item) "]")))
+          text
+          items))
+
+(defn room-desc
+  "The room's :desc with the items in it marked."
+  [room]
+  (highlight (:desc room) (:contents room)))
+
 (defn status
   "Print \"You are <title>.\"; add the long :desc on the first visit.
   Marks the room as seen."
@@ -48,16 +64,15 @@
     ;; if seen print title only else pritn title and description
     (if seen?
       (println (str "You are " (:title room) "."))
-      (println (str "You are " (:title room) ".\n\n" (:desc room))))
+      (println (str "You are " (:title room) ".\n\n" (room-desc room))))
     ;; update seen
     (update-in state [:adventurer :seen] conj location)))
 
 (defn look
   "Print the room's full description again."
   [state]
-  (let [location (get-in state [:adventurer :location])
-        desc     (get-in state [:rooms location :desc])]
-    (println desc)
+  (let [location (get-in state [:adventurer :location])]
+    (println (room-desc (get-in state [:rooms location])))
     state))
 
 (defn inspect
