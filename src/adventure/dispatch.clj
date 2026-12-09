@@ -2,7 +2,8 @@
   (:require [clojure.string :as str]
             [clojure.core.match :refer [match]]
             [adventure.actions :as actions]
-            [adventure.tools :as tools]))
+            [adventure.tools :as tools]
+            [adventure.save :as save]))
 
 ;; # Dispatch: decide which action a command means.
 ;;
@@ -62,6 +63,7 @@
     [:todo]                      (actions/todo state)
     [:mode]                      (actions/mode state nil)
     [:mode m]                    (actions/mode state m)
+    [:save]                      (save/save-game state)
     [:help]                      (actions/help state)
     [:h]                         (actions/help state)
     [:quit]                      (actions/quit state)

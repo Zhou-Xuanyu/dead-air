@@ -103,3 +103,12 @@ can be redone (a new result overwrites the old one).
 - `mode easy | medium | hard` — easy: both work; medium: only `todo`;
   hard (the default): neither. Tool feedback and the handbook work in
   every mode.
+
+## Saving
+
+`save` prints a ~30-character code (Crockford base 32, with 2 check
+characters). Paste it at the start screen to continue. Nothing is stored
+on the server: the code packs mode, location, seen rooms, where each
+movable item is, the RF band, the turn count and the hint counts (see
+`save.clj`). Changing rooms or movable items means bumping `version`,
+and old codes stop loading.

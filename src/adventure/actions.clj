@@ -178,6 +178,7 @@
   mode easy / medium / hard               easy: hint and todo work
                                           medium: only todo works
                                           hard: neither works
+  save                                    get a code; paste it at the start to continue
   quit                                    leave the game
 Names are one word, with dashes: antenna-feed.")
 

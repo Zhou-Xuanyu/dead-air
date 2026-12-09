@@ -1,5 +1,7 @@
 (ns adventure.core
-  (:require [adventure.world :as world]
+  (:require [clojure.string :as str]
+            [adventure.world :as world]
+            [adventure.save :as save]
             [adventure.parse :as parse]
             [adventure.dispatch :as dispatch]
             [adventure.actions :as actions]))
@@ -26,9 +28,26 @@ one stage per room, and decode it to get out.
 How to play: read the text, then type a command and press Enter.
 For example:  look   n   take antenna-feed   use rf-filter")
 
+(defn start-state
+  "Ask for a save code.  Enter alone starts a new game;
+  a bad code asks again."
+  []
+  (println "Press Enter for a new game, or paste a save code.")
+  (print "> ")
+  (flush)
+  (let [line (read-line)]
+    (if (or (nil? line) (str/blank? line))
+      world/init-state
+      (if-let [state (save/decode line)]
+        (do (println "Save loaded.")
+            state)
+        (do (println "That save code doesn't work.")
+            (println "Paste it again, or press Enter for a new game.")
+            (recur))))))
+
 (defn intro
   "The start screen: story, how to play, the command list.
-  Waits for Enter so the list doesn't scroll away."
+  Returns the starting state: new, or loaded from a save code."
   []
   (println story)
   (println)
@@ -37,18 +56,16 @@ For example:  look   n   take antenna-feed   use rf-filter")
   (println "help shows this list again any time.")
   (println "Mode: hard (no hint, no todo).  Stuck?  Type mode easy.")
   (println)
-  (print "Press Enter to begin.")
-  (flush)
-  (read-line)
-  (println))
+  (let [state (start-state)]
+    (println)
+    state))
 
 (defn -main
   "Start the game.  Run with `clojure -M:run`.
   Each iteration: prompt -> read -> parse -> respond -> tick -> recur
   ."
   [& args]
-  (intro)
-  (loop [state (actions/status world/init-state)]
+  (loop [state (actions/status (intro))]
     (print "\nNow what?\n> ")
     (flush)
     (let [line (read-line)]
