@@ -18,8 +18,14 @@
 ;; One turn:  prompt -> read -> parse -> respond -> tick -> recur
 
 (def title
-  "=============== DEAD AIR ===============
-A text adventure in Clojure.")
+  ;; Backslashes are doubled: in a Clojure string \\ prints one \.
+  " ____  _____    _    ____        _    ___ ____
+|  _ \\| ____|  / \\  |  _ \\      / \\  |_ _|  _ \\
+| | | |  _|   / _ \\ | | | |    / _ \\  | || |_) |
+| |_| | |___ / ___ \\| |_| |   / ___ \\ | ||  _ <
+|____/|_____/_/   \\_\\____/   /_/   \\_\\___|_| \\_\\
+
+          A text adventure in Clojure")
 
 (def story
   "You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.")
