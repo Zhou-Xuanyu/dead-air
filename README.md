@@ -7,7 +7,7 @@ Simple as that.
 
 Final project for CS 225 honors (Fall 2026).
 
-## Run it
+## Run
 
 You need Java and the [Clojure CLI](https://clojure.org/guides/install_clojure).
 
@@ -29,6 +29,11 @@ src/adventure/
   tools.clj      each tool's own prompt and the receiver physics
   world.clj      all rooms, items, handbook pages and hints (data only)
 ```
+
+## Play online
+
+To make it easier for sharing and getting feedback, I also host the game
+[online](https://deadair.sunnyrains.com) through `ttyd`.
 
 ## The game
 
