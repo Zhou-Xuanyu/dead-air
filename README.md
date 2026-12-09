@@ -18,22 +18,31 @@ clojure -M:run
 You will figure out how to play once the game starts: every clue and
 guide is inside it, though some are hidden.
 
-## Project layout
-
-```
-src/adventure/
-  core.clj       the main loop: read, parse, respond
-  parse.clj      typed line -> command vector
-  dispatch.clj   command -> action or tool
-  actions.clj    walking around: look, take, go, hint, todo, mode ...
-  tools.clj      each tool's own prompt and the receiver physics
-  world.clj      all rooms, items, handbook pages and hints (data only)
-```
-
 ## Play online
 
 To make it easier for sharing and getting feedback, I also host the game
 [online](https://deadair.sunnyrains.com) through `ttyd`.
+
+## Project layout
+
+```
+src/adventure/
+  core.clj       start screen and the main loop: read, parse, respond
+  parse.clj      typed line -> command vector
+  dispatch.clj   command -> action or tool
+  actions.clj    walking around: look, take, go, hint, todo, mode, time ...
+  tools.clj      each tool's own prompt and the receiver physics
+  save.clj       save codes: game state <-> 35-character code
+  world.clj      all rooms, items, handbook pages and hints (data only)
+```
+
+## A few words about saving
+
+For easier sharing and resuming when played online, the game's saving
+mechanism takes inspiration from [Falstad](https://www.falstad.com/circuit/).
+Basically, the whole state of the game is encoded into a base32 code of 35
+chars, and players can restore the state by entering this code, which I
+think is actually quite nice.
 
 ## The game
 
