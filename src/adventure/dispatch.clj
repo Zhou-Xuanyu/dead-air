@@ -21,18 +21,24 @@
    :d :down,  :down  :down})
 
 ;; Verbs that need exactly one thing after them (take antenna-feed).
-(def object-verbs #{:examine :inspect :take :drop :use :read :jump})
+(def object-verbs #{:take :drop :use :jump})
 
 (def shortcuts
-  "One-letter verbs and the command they stand for."
-  {:l :look, :x :examine})
+  "Short or other verbs and the command they stand for.  Only examine and
+  use are in the help; the rest just work."
+  {:l :look, :x :examine, :inspect :examine, :check :examine,
+   :read :use, :operate :use, :get :take})
+
+(def filler
+  "Words dropped from a command: look at the map => look map."
+  #{:at :the :a :an})
 
 (defn expand
-  "Replace a shortcut in the first word: [:x :map] => [:examine :map]."
-  [[verb & more :as command]]
-  (if-let [full (shortcuts verb)]
-    (into [full] more)
-    command))
+  "Drop filler words and replace a shortcut in the first word:
+  [:x :the :map] => [:examine :map]."
+  [command]
+  (let [[verb & more] (remove filler command)]
+    (into [(shortcuts verb verb)] more)))
 
 ;; Replies to a command nobody understands; one is picked at random.
 (def confused
@@ -55,9 +61,9 @@
 
     ;; --- looking ---
     [:look]                      (actions/look state)
-    [:inspect]                   (actions/inspect state)
+    [:look x]                    (actions/examine state x)
+    [:examine]                   (actions/inspect state)
     [:examine x]                 (actions/examine state x)
-    [:inspect x]                 (actions/examine state x)
 
     ;; --- items ---
     [:take x]                    (actions/take-item state x)
@@ -67,7 +73,6 @@
 
     ;; --- tools ---
     [:use x]                     (tools/use-item state x)
-    [:read x]                    (tools/use-item state x)
 
     [:hint]                      (actions/hint state)
     [:todo]                      (actions/todo state)

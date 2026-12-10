@@ -504,7 +504,7 @@
 
 (defn use-item
   "If item is a tool the player can use here, run it and return the new
-  state.  Otherwise say why not."
+  state.  Anything else is examined; if it isn't here, say so."
   [state item]
   (let [here?     (in-room? state item)
         carrying? (has? state item)
@@ -515,8 +515,7 @@
           state)
 
       (not tool)
-      (do (println "You can't use that.")
-          state)
+      (actions/examine state item)
 
       (and carry (not carrying?))
       (do (println "Pick it up first.")

@@ -102,7 +102,7 @@ can be redone (a new result overwrites the old one).
 - `todo` — what to do next, judged by the latest signal carried.
 - `mode easy | medium | hard` — easy: both work, and items in room
   descriptions are marked `[like-this]`; medium: only `todo`; hard:
-  neither. Tool feedback, `inspect` and the handbook work in every mode.
+  neither. Tool feedback, `examine` and the handbook work in every mode.
 - A new game asks for the mode first; Enter picks medium. A loaded save
   keeps its mode.
 
