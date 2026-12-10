@@ -169,11 +169,11 @@
                   :desc "A coax socket labelled ANTENNA.  The antenna-feed is plugged into it: everything the roof antenna hears comes down this cable."}
    :keypad       {:name "keypad" :fixed true :tool true
                   :usage "Type the four-digit code."
-                  :desc "A four-digit keypad beside the locked door.  A sticker under it: \"code in the radio\"  The display reads: - - - -"}
+                  :desc "A four-digit keypad beside the locked door.  A sticker under it: \"code in the radio\"  The display reads: - - - -  You could use it, if you knew the code."}
    ;; --- RF filter room ---
    :rf-filter    {:name "rf-filter" :fixed true :tool true
                   :usage "Set the pass band with: band <low kHz> <high kHz>"
-                  :desc "A rough band-pass filter.  Two dials set its low and high edges in kHz.  It removes far-away junk, including the image, before the mixer."}
+                  :desc "A rough band-pass filter.  Two dials set its low and high edges in kHz.  It removes far-away junk, including the image, before the mixer.  Use it to set the dials."}
    ;; --- hallway ---
    :map          {:name "map"
                   :desc "A hand-drawn map of the station:
@@ -192,7 +192,7 @@
    ;; --- tuning room ---
    :tuner        {:name "tuner" :fixed true :tool true
                   :usage "Set the oscillator with: lo <kHz>"
-                  :desc "A tuner: a local oscillator (LO) and a mixer in one box.  An input for the filtered-feed, an LO dial marked in kHz, and an output marked IF (intermediate frequency)."}
+                  :desc "A tuner: a local oscillator (LO) and a mixer in one box.  An input for the filtered-feed, an LO dial marked in kHz, and an output marked IF (intermediate frequency).  Use it to turn the dial."}
    ;; --- office ---
    :plaque       {:name "plaque" :fixed true
                   :desc "A brass plaque: \"Licensed to broadcast on 1000 kHz.\""}
@@ -207,30 +207,30 @@
    ;; --- scope room ---
    :scope        {:name "scope" :fixed true :tool true
                   :usage "Show a signal you carry: time <signal> or freq <signal>"
-                  :desc "A digital oscilloscope.  time <signal> draws a carried signal in the time domain; freq <signal> runs an FFT (fast Fourier transform) and draws it in the frequency domain."}
+                  :desc "A digital oscilloscope.  time <signal> draws a carried signal in the time domain; freq <signal> runs an FFT (fast Fourier transform) and draws it in the frequency domain.  Use it to look at what you carry."}
    ;; --- IF filter room ---
    :if-filter    {:name "if-filter" :fixed true :tool true
                   :usage "Set the bandwidth with: width <kHz>"
-                  :desc "A precise band-pass filter, fixed at 455 kHz.  One dial sets its bandwidth in kHz."}
+                  :desc "A precise band-pass filter, fixed at 455 kHz.  One dial sets its bandwidth in kHz.  Use it to set the dial."}
    ;; --- floor 2: envelope path ---
    :diode        {:name "diode" :fixed true :tool true
                   :desc "A diode.  It passes the positive half of a signal and blocks the negative half.  No knobs: just use it."}
    :rc-filter    {:name "rc-filter" :fixed true :tool true
                   :usage "Set the time constant with: rc <microseconds>"
-                  :desc "A capacitor and a resistor.  The capacitor charges to each peak; the resistor lets it drain slowly, so the output traces the outline of the signal.  A dial sets the time constant RC (resistance times capacitance)."}
+                  :desc "A capacitor and a resistor.  The capacitor charges to each peak; the resistor lets it drain slowly, so the output traces the outline of the signal.  A dial sets the time constant RC (resistance times capacitance).  Use it to set the dial."}
    ;; --- floor 2: coherent path ---
    :oscillator   {:name "oscillator" :fixed true :tool true
                   :usage "Set it with: osc <kHz> <phase degrees>"
-                  :desc "An oscillator that makes a copy of the carrier.  Two knobs: frequency (kHz) and phase (degrees)."}
+                  :desc "An oscillator that makes a copy of the carrier.  Two knobs: frequency (kHz) and phase (degrees).  Use it to set the knobs."}
    :mixer        {:name "mixer" :fixed true :tool true
                   :desc "A mixer: it multiplies its two inputs together.  No knobs: just use it."}
    :low-pass     {:name "low-pass" :fixed true :tool true
                   :usage "Set the cutoff with: cutoff <kHz>"
-                  :desc "A low-pass filter.  It keeps the slow message and removes the high-frequency leftover."}
+                  :desc "A low-pass filter.  It keeps the slow message and removes the high-frequency leftover.  Use it to set the cutoff."}
    ;; --- floor 2: digital path ---
    :adc          {:name "adc" :fixed true :tool true
                   :usage "Sample with: sample <rate kHz> <window microseconds>"
-                  :desc "An analog-to-digital converter.  Two knobs: sample rate (kHz) and capture window (microseconds)."}
+                  :desc "An analog-to-digital converter.  Two knobs: sample rate (kHz) and capture window (microseconds).  Use it to set the knobs."}
    :computer     {:name "computer" :fixed true :tool true
                   :desc "A computer running a demodulation program.  Feed it samples and it finds the carrier and recovers the message on its own.  No knobs: just use it."}
 
