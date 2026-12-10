@@ -164,20 +164,26 @@
 ;; ## Help
 
 (def help-text
-  "Commands:
-  help                                    this list
+  "Movement:
   n, s, e, w  (or north, go north, ...)   move
   u, d        (or up, down)               take the stairs
   options                                 list the exits
   jump <room>                             go to a room you have visited
+
+Actions:
   l, look                                 describe the room again
-  inspect                                 list what's here
+  x, examine                              list what's here
   x, examine <thing>                      look closely at something
   take <thing> / drop <thing>             pick up / put down
   i, inventory                            what you're carrying
-  use <thing> / read <thing>              operate a tool, read a book
+  use <thing>                             operate a tool or machine
+
+Help:
+  help                                    this list
   hint                                    a clue for this room (easy mode only)
   todo                                    what to do next
+
+Settings:
   mode                                    show the difficulty
   mode easy / medium / hard               easy: items marked, hint and todo
                                           medium: only todo works
