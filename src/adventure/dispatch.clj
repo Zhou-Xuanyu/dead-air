@@ -48,7 +48,7 @@
    "You mutter it to yourself.  Nothing happens."
    "Dead air."])
 
-(defn respond
+(defn act
   "Carry out command and return the new state.
   `match` tries the patterns top to bottom; the first one that fits wins."
   [state command]
@@ -97,3 +97,21 @@
     (do (println (rand-nth confused))
         (println "(Type help for the list of commands.)")
         state)))
+
+(defn respond
+  "g (or again) repeats the last command.  Any other command is carried
+  out and remembered as the last one."
+  [state command]
+  (let [last (get-in state [:adventurer :last])]
+    (cond
+      (not (#{[:g] [:again]} command))
+      (act (cond-> state
+             (seq command) (assoc-in [:adventurer :last] command))
+           command)
+
+      last
+      (act state last)
+
+      :else
+      (do (println "Nothing to repeat yet.")
+          state))))

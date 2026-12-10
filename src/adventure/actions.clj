@@ -177,6 +177,7 @@ Actions:
   take <thing> / drop <thing>             pick up / put down
   i, inventory                            what you're carrying
   use <thing>                             operate a tool or machine
+  g, again                                repeat the last command
 
 Help:
   help                                    this list
