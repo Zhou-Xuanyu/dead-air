@@ -3,7 +3,8 @@
             [clojure.core.match :refer [match]]
             [adventure.world :as world]
             [adventure.parse :as parse]
-            [adventure.actions :as actions :refer [has? in-room?]]))
+            [adventure.actions :as actions :refer [has? in-room?]]
+            [adventure.input :as input]))
 
 ;; # Tools: each tool has its own small REPL.
 ;;
@@ -489,9 +490,7 @@
   input, then returns the state to whoever called it."
   [state tool]
   (loop [state state]
-    (print (str (name tool) "> "))
-    (flush)
-    (let [line (read-line)]
+    (let [line (input/read-line (str (name tool) "> "))]
       (if (nil? line)
         (actions/quit state)
         (let [command (parse/canonicalize line)]
