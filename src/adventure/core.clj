@@ -102,7 +102,7 @@ For example: look; n; take antenna-feed; use rf-filter")
     (flush)
     (let [line (read-line)]
       (if (nil? line)
-        (actions/quit state)
+        (save/quit state)
         (let [new-state (dispatch/respond state (parse/canonicalize line))]
           (when-not (:done new-state)
             (recur (update-in new-state [:adventurer :tick] inc)))))))

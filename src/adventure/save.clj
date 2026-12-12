@@ -272,3 +272,12 @@
   (println "Paste it at the start screen to continue later.")
   (actions/show-time state)
   state)
+
+(defn quit
+  "Show the save code, say goodbye and mark the game as done, which stops
+  the main loop.  Every way of quitting comes here, so progress is never
+  lost."
+  [state]
+  (save-game state)
+  (println "Goodbye!")
+  (assoc state :done true))

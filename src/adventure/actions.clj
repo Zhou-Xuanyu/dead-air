@@ -367,9 +367,3 @@ Names are one word, with dashes: antenna-feed.")
     (-> state
         (assoc-in [:adventurer :seen] (set rooms))
         (update-in [:adventurer :inventory] into gifts))))
-
-(defn quit
-  "Say goodbye and mark the game as done, which stops the main loop."
-  [state]
-  (println "Goodbye!")
-  (assoc state :done true))
