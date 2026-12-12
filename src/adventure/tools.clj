@@ -3,7 +3,8 @@
             [clojure.core.match :refer [match]]
             [adventure.world :as world]
             [adventure.parse :as parse]
-            [adventure.actions :as actions :refer [has? in-room?]]))
+            [adventure.actions :as actions :refer [has? in-room?]]
+            [adventure.save :as save]))
 
 ;; # Tools: each tool has its own small REPL.
 ;;
@@ -493,7 +494,7 @@
     (flush)
     (let [line (read-line)]
       (if (nil? line)
-        (actions/quit state)
+        (save/quit state)
         (let [command (parse/canonicalize line)]
           (if (#{[:back] [:quit]} command)        ; quit = back inside a tool
             state
