@@ -41,6 +41,11 @@
   []
   (boolean (and (identical? *in* (.getRawRoot #'*in*)) @reader)))
 
+(defn term
+  "JLine's Terminal when we have one (for its width and raw key reads), else nil."
+  []
+  (when (terminal?) (.getTerminal ^org.jline.reader.LineReader @reader)))
+
 (defn ask
   "Show prompt, read one line.  nil at end of input (Ctrl+D too);
   Ctrl+C exits, as it would without JLine."

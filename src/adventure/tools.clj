@@ -5,7 +5,8 @@
             [adventure.parse :as parse]
             [adventure.actions :as actions :refer [has? in-room?]]
             [adventure.save :as save]
-            [adventure.input :as input]))
+            [adventure.input :as input]
+            [adventure.typing :as typing]))
 
 ;; # Tools: each tool has its own small REPL.
 ;;
@@ -76,7 +77,7 @@
           state)
 
       :else
-      (do (println "The lock clicks. You step out into the night.")
+      (do (typing/type-out "The lock clicks. You step out into the night.")
           (println (str "*** You escaped in " moves " moves and "
                         (actions/format-time (actions/total-seconds state))
                         ". ***"))

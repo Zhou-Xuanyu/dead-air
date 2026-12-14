@@ -37,6 +37,7 @@ src/adventure/
   world.clj      all rooms, items, handbook pages and hints (data only)
   assets.clj     logo, start screens, help text (data only)
   logo.clj       the logo's tune-in animation
+  typing.clj     story text typed out letter by letter; word wrap
 ```
 
 ## A few words about saving

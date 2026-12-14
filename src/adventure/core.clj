@@ -7,7 +7,8 @@
             [adventure.actions :as actions]
             [adventure.input :as input]
             [adventure.assets :as assets]
-            [adventure.logo :as logo]))
+            [adventure.logo :as logo]
+            [adventure.typing :as typing]))
 
 ;; # Dead Air: the start screen and the main REPL.
 ;;
@@ -36,7 +37,7 @@
   The command list isn't forced on them: how-to-play points to help."
   []
   (println)
-  (println assets/story)
+  (typing/type-out assets/story)
   (pause)
   (println assets/how-to-play)
   (pause)

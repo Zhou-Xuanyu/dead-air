@@ -1,7 +1,8 @@
 (ns adventure.actions
   (:require [clojure.string :as str]
             [adventure.world :as world]
-            [adventure.assets :as assets]))
+            [adventure.assets :as assets]
+            [adventure.typing :as typing]))
 
 ;; # Actions: what the player does while walking around.
 
@@ -46,23 +47,25 @@
     (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")))
 
 (defn status
-  "Print the room's header, then the long :desc on the first visit or
-  the one-line :brief after that.  Marks the room as seen."
+  "Print the room's header, then the long :desc on the first visit (typed
+  out) or the one-line :brief after that.  Marks the room as seen."
   [state]
   (let [location (get-in state [:adventurer :location])
         room     (get-in state [:rooms location])
         seen?    (contains? (get-in state [:adventurer :seen]) location)]
     (println (header room))
     (if seen?
-      (println (room-text state room :brief))
-      (println (str "\n" (room-text state room :desc))))
+      (typing/say (room-text state room :brief))
+      (do (println)
+          (typing/type-out (room-text state room :desc))))
     (update-in state [:adventurer :seen] conj location)))
 
 (defn look
   "Print the room's header and full description again."
   [state]
   (let [room (get-in state [:rooms (get-in state [:adventurer :location])])]
-    (println (str (header room) "\n\n" (room-text state room :desc)))
+    (println (str (header room) "\n"))
+    (typing/say (room-text state room :desc))
     state))
 
 (defn inspect
