@@ -5,30 +5,12 @@
             [adventure.parse :as parse]
             [adventure.dispatch :as dispatch]
             [adventure.actions :as actions]
-            [adventure.input :as input]))
+            [adventure.input :as input]
+            [adventure.assets :as assets]))
 
 ;; # Dead Air: the start screen and the main REPL.
 ;;
 ;; One turn:  prompt -> read -> parse -> respond -> tick -> recur
-
-(def title
-  ;; Backslashes are doubled: in a Clojure string \\ prints one \.
-  " ____  _____    _    ____        _    ___ ____
-|  _ \\| ____|  / \\  |  _ \\      / \\  |_ _|  _ \\
-| | | |  _|   / _ \\ | | | |    / _ \\  | || |_) |
-| |_| | |___ / ___ \\| |_| |   / ___ \\ | ||  _ <
-|____/|_____/_/   \\_\\____/   /_/   \\_\\___|_| \\_\\
-
-          A text adventure in Clojure")
-
-(def story
-  "You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.
-
-It is all dark and you can barely see, but you know there must be a blueprint hanging somewhere in a building like this, maybe in the hallway.  Then you realise it would be great fun to just explore and figure out the map yourself.")
-
-(def how-to-play
-  "How to play: read the text, then type a command and press Enter.
-For example: look; n; take antenna-feed; use rf-filter")
 
 (defn pause
   "Wait for Enter, so the player reads one page at a time."
@@ -40,15 +22,11 @@ For example: look; n; take antenna-feed; use rf-filter")
 (defn choose-mode
   "Ask a new player for the difficulty.  Enter alone picks medium."
   [state]
-  (println "Choose a difficulty (change it later with mode):")
-  (println "  easy    items are marked [like-this]; hint and todo work")
-  (println "  medium  todo works: it says what to do next")
-  (println "  hard    no help but the handbook")
-  (println "Type easy, medium or hard (Enter for medium).")
+  (println assets/choose-mode)
   (let [line (str/trim (str/lower-case (or (input/ask "> ") "")))
         mode (if (str/blank? line) :medium (keyword line))]
-    (if (contains? actions/modes mode)
-      (do (println (actions/modes mode))
+    (if (contains? assets/modes mode)
+      (do (println (assets/modes mode))
           (assoc-in state [:adventurer :mode] mode))
       (recur state))))
 
@@ -56,11 +34,11 @@ For example: look; n; take antenna-feed; use rf-filter")
   "The pages for a new player: story, how to play, commands, difficulty."
   []
   (println)
-  (println story)
+  (println assets/story)
   (pause)
-  (println how-to-play)
+  (println assets/how-to-play)
   (pause)
-  (println actions/help-text)
+  (println assets/help-text)
   (println "help shows this list again any time.")
   (pause)
   (choose-mode world/init-state))
@@ -84,7 +62,7 @@ For example: look; n; take antenna-feed; use rf-filter")
   "The start screen: the title, then a new game or a saved one.
   Returns the starting state."
   []
-  (println title)
+  (println assets/title)
   (println)
   (let [state (start-state)]
     (println)

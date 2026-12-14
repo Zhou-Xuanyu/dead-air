@@ -3,7 +3,8 @@
             [clojure.core.match :refer [match]]
             [adventure.actions :as actions]
             [adventure.tools :as tools]
-            [adventure.save :as save]))
+            [adventure.save :as save]
+            [adventure.assets :as assets]))
 
 ;; # Dispatch: decide which action a command means.
 ;;
@@ -39,14 +40,6 @@
   [command]
   (let [[verb & more] (remove filler command)]
     (into [(shortcuts verb verb)] more)))
-
-;; Replies to a command nobody understands; one is picked at random.
-(def confused
-  ["I don't understand."
-   "The static swallows your words."
-   "Nothing in the station responds to that."
-   "You mutter it to yourself.  Nothing happens."
-   "Dead air."])
 
 (defn act
   "Carry out command and return the new state.
@@ -94,7 +87,7 @@
     (do (println "Names are one word, with dashes: e.g. antenna-feed.") state)
 
     :else
-    (do (println (rand-nth confused))
+    (do (println (rand-nth assets/confused))
         (println "(Type help for the list of commands.)")
         state)))
 

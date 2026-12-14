@@ -1,6 +1,7 @@
 (ns adventure.actions
   (:require [clojure.string :as str]
-            [adventure.world :as world]))
+            [adventure.world :as world]
+            [adventure.assets :as assets]))
 
 ;; # Actions: what the player does while walking around.
 
@@ -163,41 +164,10 @@
 
 ;; ## Help
 
-(def help-text
-  "Movement:
-  n, s, e, w  (or north, go north, ...)   move
-  u, d        (or up, down)               take the stairs
-  options                                 list the exits
-  jump <room>                             go to a room you have visited
-
-Actions:
-  l, look                                 describe the room again
-  x, examine                              list what's here
-  x, examine <thing>                      look closely at something
-  take <thing> / drop <thing>             pick up / put down
-  i, inventory                            what you're carrying
-  use <thing>                             operate a tool or machine
-  g, again                                repeat the last command
-
-Help:
-  help                                    this list
-  hint                                    a clue for this room (easy mode only)
-  todo                                    what to do next
-
-Settings:
-  mode                                    show the difficulty
-  mode easy / medium / hard               easy: items marked, hint and todo
-                                          medium: only todo works
-                                          hard: no help
-  time                                    time played: this session and total
-  save                                    get a code; paste it at the start to continue
-  quit                                    leave the game
-Names are one word, with dashes: antenna-feed.")
-
 (defn help
-  "Print the list of commands.  Keep help-text in step with dispatch/respond."
+  "Print the list of commands (assets/help-text)."
   [state]
-  (println help-text)
+  (println assets/help-text)
   state)
 
 ;; ## Hints
@@ -245,12 +215,6 @@ Names are one word, with dashes: antenna-feed.")
 
 ;; ## Difficulty
 
-(def modes
-  "Each mode and what it says when chosen."
-  {:easy   "Easy: items are marked [like-this]; hint and todo work."
-   :medium "Medium: todo works; no hints, no marks."
-   :hard   "Hard: no hint, todo or marks.  Tools still explain mistakes."})
-
 (defn mode
   "mode        -- show the current mode.
   mode hard   -- change it."
@@ -261,8 +225,8 @@ Names are one word, with dashes: antenna-feed.")
       (do (println (str "Mode: " (name current) ". Change it with: mode easy, mode medium or mode hard."))
           state)
 
-      (contains? modes new-mode)
-      (do (println (get modes new-mode))
+      (contains? assets/modes new-mode)
+      (do (println (get assets/modes new-mode))
           (assoc-in state [:adventurer :mode] new-mode))
 
       :else
