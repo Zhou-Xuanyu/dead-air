@@ -49,6 +49,12 @@ Basically, the whole state of the game is encoded into a base32 code of 35
 chars, and players can restore the state by entering this code, which I
 think is actually quite nice.
 
+## And the new logo
+
+The animated logo and the typing effect are inspired by the video
+[Terminal is All You Need](https://www.youtube.com/watch?v=hKXsGZGeOic)
+from [Tsoding](https://www.youtube.com/@TsodingDaily). Lots of good coding tricks and hacks.
+
 ## The game
 
 If you are an ECE student at UIUC and have taken ECE 210, this game may
