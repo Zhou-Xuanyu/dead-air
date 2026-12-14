@@ -2,7 +2,8 @@
   (:require [clojure.string :as str]
             [adventure.world :as world]
             [adventure.assets :as assets]
-            [adventure.render :as render]))
+            [adventure.render :as render]
+            [adventure.typing :as typing]))
 
 ;; # Actions: what the player does while walking around.
 
@@ -57,15 +58,17 @@
         seen?    (contains? (get-in state [:adventurer :seen]) location)]
     (println (header room))
     (if seen?
-      (println (room-text state room :brief))
-      (println (str "\n" (room-text state room :desc))))
+      (typing/say (room-text state room :brief))
+      (do (println)
+          (typing/say (room-text state room :desc))))
     (update-in state [:adventurer :seen] conj location)))
 
 (defn look
   "Print the room's header and full description again."
   [state]
   (let [room (get-in state [:rooms (get-in state [:adventurer :location])])]
-    (println (str (header room) "\n\n" (room-text state room :desc)))
+    (println (str (header room) "\n"))
+    (typing/say (room-text state room :desc))
     state))
 
 (defn inspect
@@ -98,12 +101,12 @@
           state)
 
       (nil? reveals)
-      (do (println desc)
+      (do (typing/say desc)
           state)
 
       :else
-      (do (println desc)
-          (println reveal-text)
+      (do (typing/say desc)
+          (typing/say reveal-text)
           (-> state
               (update-in [:rooms location :contents] conj reveals)
               (update-in [:items item] dissoc :reveals))))))
@@ -214,7 +217,7 @@
       ;; Past the end: repeat the last hint.
       (let [last-i (dec (count ladder))
             i      (min given last-i)]
-        (println (str "Hint " (inc i) "/" (count ladder) ": " (nth ladder i)))
+        (typing/say (str "Hint " (inc i) "/" (count ladder) ": " (nth ladder i)))
         (assoc-in state [:adventurer :hints location] (inc given))))))
 
 (defn todo
@@ -223,7 +226,7 @@
   [state]
   (if (= (get-in state [:adventurer :mode]) :hard)
     (println "No todo in hard mode. (mode medium turns it on.)")
-    (println (next-step state)))
+    (typing/say (next-step state)))
   state)
 
 ;; ## Difficulty

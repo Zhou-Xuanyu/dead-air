@@ -1,7 +1,7 @@
 (ns adventure.typing
-  "The intro and ending arrive letter by letter, like a weak signal: now and
-  then it stalls between words and a speck of static flashes.  Any key shows
-  the rest.  Pipes and Calva get the text at once."
+  "Word wrap for long text, and the typing effect for the intro and ending:
+  letter by letter, like a weak signal, now and then a stall and a speck of
+  static.  Any key shows the rest.  Pipes and Calva get the text as is."
   (:require [clojure.string :as str]
             [adventure.input :as input]
             [adventure.render :as render])
@@ -11,8 +11,6 @@
 (def char-ms "Per letter." 4)
 (def stall-chance "Chance of a stall at each space." 0.07)
 (def stall-ms "Length of a stall." 120)
-(def wrap? "Wrap lines ourselves; off: the terminal wraps." false)
-(def max-width "Widest line when wrapping." 80)
 
 (defn wrap-line
   "Break line at spaces into pieces no longer than width, keeping its indent."
@@ -34,15 +32,18 @@
        (str/join "\n")))
 
 (defn width
-  "The terminal's width, at most max-width."
+  "Columns to wrap at: one less than the terminal's, as the last column
+  can add a blank line."
   [^Terminal t]
   (let [w (.getWidth t)]
-    (if (pos? w) (min max-width (dec w)) max-width)))
+    (if (> w 1) (dec w) 80)))
 
-(defn fit
-  "text, wrapped if wrap? is on."
-  [t text]
-  (if wrap? (wrap (width t) text) text))
+(defn say
+  "Print text wrapped to the terminal."
+  [text]
+  (if-let [t (input/term)]
+    (println (wrap (width t) text))
+    (println text)))
 
 (defn key-pressed?
   "Wait ms; has a key come in?  Reads System/in directly: JLine's reader
@@ -71,7 +72,7 @@
   hence \\r\\n.  A shutdown hook restores the terminal on Ctrl+C."
   [text]
   (if-let [^Terminal t (input/term)]
-    (let [text    (str/replace (fit t text) "\n" "\r\n")
+    (let [text    (str/replace (wrap (width t) text) "\n" "\r\n")
           before  (.enterRawMode t)
           restore #(do (print render/reset) (flush) (.setAttributes t before))
           hook    (Thread. ^Runnable restore)

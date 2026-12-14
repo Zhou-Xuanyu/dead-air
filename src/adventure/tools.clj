@@ -91,7 +91,7 @@
         topics (str/join ", " (map (comp name first) world/handbook-pages))]
     (cond
       (= command [:contents]) (println (str "Topics: " topics))
-      page                    (println page)
+      page                    (typing/say page)
       :else                   (do (println "No such page.")
                                   (println (str "Topics: " topics))))
     state))
