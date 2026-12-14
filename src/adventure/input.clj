@@ -5,21 +5,34 @@
             EndOfFileException UserInterruptException]
            [org.jline.terminal Terminal TerminalBuilder]))
 
+(defn console?
+  "Are stdin and stdout both a terminal?  Asked before opening JLine: with
+  a pipe, JLine would load native code and print warnings on new JDKs.
+  Up to JDK 21 System/console is nil unless both are a terminal; from
+  JDK 22 it always exists and .isTerminal answers (called by name, since
+  JDK 21 doesn't have it)."
+  []
+  (if-let [c (System/console)]
+    (try (boolean (clojure.lang.Reflector/invokeInstanceMethod c "isTerminal" (object-array 0)))
+         (catch Exception _ true))
+    false))
+
 (def reader
   ;; delay: the terminal is opened on the first read, not when the ns loads.
   (delay
-    (try
-      (let [terminal (-> (TerminalBuilder/builder)
-                         (.provider "exec")   ; via stty: no native code
-                         (.dumb true)
-                         (.build))]
-        (if (#{Terminal/TYPE_DUMB Terminal/TYPE_DUMB_COLOR} (.getType terminal))
-          (do (.close terminal) nil)
-          (-> (LineReaderBuilder/builder)
-              (.terminal terminal)
-              (.option LineReader$Option/DISABLE_EVENT_EXPANSION true) ; "!" stays literal
-              (.build))))
-      (catch Exception _ nil)))) ; can't open JLine: plain read-line, as for dumb
+    (when (console?)
+      (try
+        (let [terminal (-> (TerminalBuilder/builder)
+                           (.provider "exec")   ; via stty: no native code
+                           (.dumb true)
+                           (.build))]
+          (if (#{Terminal/TYPE_DUMB Terminal/TYPE_DUMB_COLOR} (.getType terminal))
+            (do (.close terminal) nil)
+            (-> (LineReaderBuilder/builder)
+                (.terminal terminal)
+                (.option LineReader$Option/DISABLE_EVENT_EXPANSION true) ; "!" stays literal
+                (.build))))
+        (catch Exception _ nil))))) ; can't open JLine: plain read-line, as for dumb
 
 (defn terminal?
   "Are we talking to a real terminal (so JLine, colors and animation work)?
