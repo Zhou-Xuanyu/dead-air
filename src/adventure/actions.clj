@@ -2,7 +2,8 @@
   (:require [clojure.string :as str]
             [adventure.world :as world]
             [adventure.assets :as assets]
-            [adventure.input :as input]))
+            [adventure.input :as input]
+            [adventure.logo :as logo]))
 
 ;; # Actions: what the player does while walking around.
 
@@ -166,6 +167,18 @@
                          (str/join ", "))
                     "."))))
   state)
+
+;; ## Clear
+
+(defn clear-screen
+  "Wipe the screen (on a terminal), then say where you are, so the screen
+  isn't left empty."
+  [state]
+  (let [room (get-in state [:rooms (get-in state [:adventurer :location])])]
+    (logo/clear)
+    (println (header room))
+    (println (room-text state room :brief))
+    state))
 
 ;; ## Help
 

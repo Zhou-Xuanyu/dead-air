@@ -28,7 +28,7 @@
   "Short or other verbs and the command they stand for.  Only examine and
   use are in the help; the rest just work."
   {:l :look, :x :examine, :inspect :examine, :check :examine,
-   :read :use, :operate :use, :get :take})
+   :read :use, :operate :use, :get :take, :cls :clear})
 
 (def filler
   "Words dropped from a command: look at the map => look map."
@@ -74,6 +74,7 @@
     [:save]                      (save/save-game state)
     [:time]                      (actions/show-time state)
     [:help]                      (actions/help state)
+    [:clear]                     (actions/clear-screen state)
     [:h]                         (actions/help state)
     [:quit]                      (save/quit state)
     [:cs225]                     (actions/cs225 state)   ; cheat, not in help
