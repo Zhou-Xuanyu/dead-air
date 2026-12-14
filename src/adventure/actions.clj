@@ -76,9 +76,10 @@
     (if (empty? contents)
       (println "There's nothing here.")
       (println (str "You notice: "
+                    ;; Sorted: sets have no order.
                     (->> contents
                          (map name)
-                         sort                ; sets have no order
+                         sort
                          (str/join ", "))
                     ".")))
     state))
@@ -210,8 +211,9 @@
           state)
 
       :else
+      ;; Past the end: repeat the last hint.
       (let [last-i (dec (count ladder))
-            i      (min given last-i)]           ; past the end: repeat the last
+            i      (min given last-i)]
         (println (str "Hint " (inc i) "/" (count ladder) ": " (nth ladder i)))
         (assoc-in state [:adventurer :hints location] (inc given))))))
 
@@ -297,7 +299,7 @@
   room with `status`."
   [state dir]
   (let [location (get-in state [:adventurer :location])
-        dest     (get-in state [:rooms location :dir dir])]   ; nil = no exit
+        dest     (get-in state [:rooms location :dir dir])]
     (if (nil? dest)
       (do (println "You can't go that way.")
           state)

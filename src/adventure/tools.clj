@@ -188,7 +188,8 @@
           (println "Narrow the band at the rf-filter and tune again.")
           state)
 
-      (contains? #{1455 545} lo)              ; 1000 + 455 or 1000 - 455
+      ;; 1000 + 455 or 1000 - 455.
+      (contains? #{1455 545} lo)
       (do (println "A clear signal appears at 455 kHz.")
           (add-signal state :if-signal))
 
@@ -496,10 +497,12 @@
       (if (nil? line)
         (save/quit state)
         (let [command (parse/canonicalize line)]
-          (if (#{[:back] [:quit]} command)        ; quit = back inside a tool
+          ;; Inside a tool, quit means back.
+          (if (#{[:back] [:quit]} command)
             state
             (let [new-state (tool-respond state tool command)]
-              (if (:done new-state)                 ; the keypad won the game
+              ;; Done: the keypad won the game.
+              (if (:done new-state)
                 new-state
                 (recur new-state)))))))))
 
@@ -522,7 +525,8 @@
       (do (println "Pick it up first.")
           state)
 
-      (nil? usage)                      ; no knobs: act at once
+      ;; No knobs: act at once.
+      (nil? usage)
       (tool-respond state item [])
 
       :else

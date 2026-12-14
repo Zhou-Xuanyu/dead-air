@@ -36,7 +36,7 @@
 ;; Where an item can be: a room, the inventory, or nowhere (not made yet).
 (def places (into rooms [:inventory :nowhere]))
 
-(defn index-of [v x] (.indexOf v x))   ; -1 if absent
+(defn index-of "Index of x in v, -1 if absent." [v x] (.indexOf v x))
 
 ;; ## Encoders and decoders for the longer fields
 ;; encode-x: state -> number            (save)
@@ -127,9 +127,10 @@
 
 (def fields
   (concat
-   [{:size 8                                            ; version
+   [;; Version; decode checks it.
+    {:size 8
      :get  (fn [_] version)
-     :put  (fn [s _] s)}                                ; checked in decode
+     :put  (fn [s _] s)}
 
     {:size (count modes)
      :get  #(index-of modes (get-in % [:adventurer :mode]))
@@ -139,7 +140,8 @@
      :get  #(index-of rooms (get-in % [:adventurer :location]))
      :put  #(assoc-in %1 [:adventurer :location] (rooms %2))}
 
-    {:size (bit-shift-left 1 (count rooms))             ; one bit per room
+    ;; Rooms seen: one bit per room.
+    {:size (bit-shift-left 1 (count rooms))
      :get  encode-seen
      :put  decode-seen}
 
@@ -151,11 +153,13 @@
      :get  encode-band-hi
      :put  decode-band-hi}
 
-    {:size 65536                                         ; tick, wraps around
+    ;; Tick, wraps around.
+    {:size 65536
      :get  #(mod (get-in % [:adventurer :tick]) 65536)
      :put  #(assoc-in %1 [:adventurer :tick] %2)}
 
-    {:size (inc max-seconds)                             ; total time played
+    ;; Total time played.
+    {:size (inc max-seconds)
      :get  #(min (actions/total-seconds %) max-seconds)
      :put  #(assoc-in %1 [:adventurer :time-before] %2)}]
 

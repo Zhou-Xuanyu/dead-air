@@ -77,7 +77,8 @@
     [:clear]                     (actions/clear-screen state)
     [:h]                         (actions/help state)
     [:quit]                      (save/quit state)
-    [:cs225]                     (actions/cs225 state)   ; cheat, not in help
+    ;; Cheat, not in help.
+    [:cs225]                     (actions/cs225 state)
 
     ;; --- errors ---
     ;; a verb with nothing after it: "take"
