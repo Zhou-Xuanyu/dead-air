@@ -6,7 +6,7 @@
 
 ;; # Logo: the title tunes in like a weak radio signal.
 ;;
-;; Static settles into the letters over two seconds, but never quite
+;; Static settles into the letters over a few seconds, but never quite
 ;; clears: a few specks stay and the letters keep flickering.  Only greys,
 ;; from the 24 greys of the 256-color palette (232 = black .. 255 = white).
 ;;
@@ -32,33 +32,39 @@
 
 (def width (count (first assets/logo)))
 
+;; Timing: tune these to change the feel.
+(def settle-seconds 3.5)   ; static -> letters
+(def play-seconds   5.0)   ; whole animation; then the last frame stays
+(def static-rate    10)    ; new static pattern per second
+(def flicker-rate   6)     ; new flicker pattern per second
+
 (defn frame
   "The logo at t seconds, as one string per line.
   settle goes 0 -> 0.97: the chance that a letter shows itself, not static.
   The random generators are seeded by time, so a pattern holds for a
-  moment (1/20 s for static, 1/12 s for the flicker) instead of changing
+  moment (see static-rate and flicker-rate) instead of changing
   every frame; that reads as flicker, not noise."
   [t]
-  (let [settle  (min 0.97 (/ t 2.0))
+  (let [settle  (min 0.97 (/ t settle-seconds))
         fade    (+ 0.4 (* 0.6 settle))               ; dim at first
-        noise   (Random. (long (* t 20)))
-        flicker (Random. (+ 1000003 (long (* t 12))))
+        noise   (Random. (long (* t static-rate)))
+        flicker (Random. (+ 1000003 (long (* t flicker-rate))))
         strips  (vec (repeatedly (inc (quot width 4)) #(.nextDouble flicker)))
         dip     (if (< (.nextDouble flicker) 0.08) 0.18 0.0)  ; the whole signal sags
         speck   #(str (grey (+ 0.25 (* 0.3 (.nextDouble noise))))
                       (nth static (.nextInt noise (count static))))]
     (for [line assets/logo]
       (str (str/join
-             (for [[x ch] (map-indexed vector line)]
-               (let [roll (.nextDouble noise)]
-                 (cond
-                   (and (not= ch \space) (> roll settle))  (speck)
-                   (and (= ch \space) (> roll (+ settle 0.6))) (speck)
-                   (= ch \space) " "
-                   :else (str (grey (- (+ (* fade (base ch))
-                                          (* 0.10 (- (strips (quot x 4)) 0.5)))
-                                       dip))
-                              ch)))))
+            (for [[x ch] (map-indexed vector line)]
+              (let [roll (.nextDouble noise)]
+                (cond
+                  (and (not= ch \space) (> roll settle))  (speck)
+                  (and (= ch \space) (> roll (+ settle 0.6))) (speck)
+                  (= ch \space) " "
+                  :else (str (grey (- (+ (* fade (base ch))
+                                         (* 0.10 (- (strips (quot x 4)) 0.5)))
+                                      dip))
+                             ch)))))
            reset))))
 
 (defn animate
@@ -91,7 +97,7 @@
   "The logo and the tagline: animated on a terminal, plain otherwise."
   []
   (if (input/terminal?)
-    (animate 3.0)
+    (animate play-seconds)
     (println (str/join "\n" assets/logo)))
   (println assets/tagline))
 
