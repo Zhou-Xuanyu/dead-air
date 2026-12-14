@@ -1,48 +1,34 @@
 (ns adventure.logo
+  "The logo tunes in like a weak radio signal: static settles into the
+  letters, but specks stay and the letters keep flickering."
   (:require [clojure.string :as str]
             [adventure.assets :as assets]
             [adventure.input :as input]
             [adventure.render :as render :refer [esc reset grey static]])
   (:import [java.util Random]))
 
-;; # Logo: the title tunes in like a weak radio signal.
-;;
-;; Static settles into the letters over a few seconds, but never quite
-;; clears: a few specks stay and the letters keep flickering.  Only greys
-;; (render/grey).
-;;
-;; An animation is just frames: draw the logo, move the cursor back up to
-;; its first line, draw the next frame over it, wait 1/30 s, repeat.
-;; Pipes, tests and Calva get the plain logo, without escape codes.
-
-(defn base
-  "How bright a character is when the signal is clean: the solid blocks
-  brighter than the thin ╔═╝ lines, which gives the letters depth."
-  [ch]
-  (if (= ch \█) 0.62 0.30))
+(def settle-seconds "Static to letters." 3.5)
+(def play-seconds "Settling, then the logo holds alone a while." 6.5)
+(def static-rate "New static patterns per second." 10)
+(def flicker-rate "New flicker patterns per second." 6)
 
 (def width (count (first assets/logo)))
 
-;; Timing: tune these to change the feel.
-(def settle-seconds 3.5)   ; static -> letters
-(def play-seconds   6.5)   ; whole animation: settling, then the logo holds
-                           ; on its own a while before the start screen
-(def static-rate    10)    ; new static pattern per second
-(def flicker-rate   6)     ; new flicker pattern per second
+(defn base
+  "Brightness of a clean character: blocks brighter than the ╔═╝ lines."
+  [ch]
+  (if (= ch \█) 0.62 0.30))
 
 (defn frame
-  "The logo at t seconds, as one string per line.
-  settle goes 0 -> 0.97: the chance that a letter shows itself, not static.
-  The random generators are seeded by time, so a pattern holds for a
-  moment (see static-rate and flicker-rate) instead of changing
-  every frame; that reads as flicker, not noise."
+  "The logo at t seconds, one string per line.
+  The randoms are seeded by time, so a pattern holds for a moment."
   [t]
   (let [settle  (min 0.97 (/ t settle-seconds))
-        fade    (+ 0.4 (* 0.6 settle))               ; dim at first
+        fade    (+ 0.4 (* 0.6 settle))
         noise   (Random. (long (* t static-rate)))
         flicker (Random. (+ 1000003 (long (* t flicker-rate))))
         strips  (vec (repeatedly (inc (quot width 4)) #(.nextDouble flicker)))
-        dip     (if (< (.nextDouble flicker) 0.08) 0.18 0.0)  ; the whole signal sags
+        dip     (if (< (.nextDouble flicker) 0.08) 0.18 0.0)
         speck   #(str (grey (+ 0.25 (* 0.3 (.nextDouble noise))))
                       (nth static (.nextInt noise (count static))))]
     (for [line assets/logo]
@@ -60,34 +46,33 @@
            reset))))
 
 (defn animate
-  "Play the logo for seconds, then leave the last frame on screen.
-  The cursor is hidden meanwhile; it comes back even if the game is
-  stopped halfway (Ctrl+C), through the shutdown hook."
+  "Play the logo for seconds, about 30 frames a second, redrawn in place.
+  The cursor is hidden meanwhile; a shutdown hook brings it back on Ctrl+C."
   [seconds]
-  (let [height  (count assets/logo)
-        show    #(do (print (str esc "?25h")) (flush))
-        hook    (Thread. ^Runnable show)
-        start   (System/currentTimeMillis)]
+  (let [height (count assets/logo)
+        show   #(do (print (str esc "?25h")) (flush))
+        hook   (Thread. ^Runnable show)
+        start  (System/currentTimeMillis)]
     (.addShutdownHook (Runtime/getRuntime) hook)
     (print (str esc "?25l"))
     (try
       (loop [first? true]
         (let [t (/ (- (System/currentTimeMillis) start) 1000.0)]
           (when-not first?
-            (print (str esc height "A")))             ; back up to line one
+            (print (str esc height "A")))
           (println (str/join "\n" (frame t)))
           (flush)
           (when (< t seconds)
-            (Thread/sleep 33)                          ; ~30 frames a second
+            (Thread/sleep 33)
             (recur false))))
       (finally
         (show)
+        ;; Removing the hook fails if we are already shutting down.
         (try (.removeShutdownHook (Runtime/getRuntime) hook)
-             (catch IllegalStateException _ nil))))))     ; already shutting down
+             (catch IllegalStateException _ nil))))))
 
 (defn show
-  "The logo and the tagline on a fresh screen: animated on a terminal,
-  plain otherwise."
+  "The logo and tagline on a clean screen; animated on a terminal."
   []
   (render/clear)
   (if (input/terminal?)
@@ -96,7 +81,5 @@
   (println assets/tagline))
 
 (comment
-  ;; Try it from the REPL (Calva/Conjure shows the plain logo):
   (show)
-  (frame 0.0)
-  (frame 5.0))
+  (frame 0.0))

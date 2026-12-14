@@ -29,17 +29,17 @@
   (let [line (str/trim (str/lower-case (or (input/ask "> ") "")))
         mode (if (str/blank? line) :medium (keyword line))]
     (if (contains? assets/modes mode)
-      (do (render/clear)              ; the game starts on a clean screen
+      (do (render/clear)
           (println (assets/modes mode))
           (assoc-in state [:adventurer :mode] mode))
       (recur state))))
 
 (defn new-game
-  "The pages for a new player: story, how to play, difficulty.
-  The command list isn't forced on them: how-to-play points to help."
+  "The pages for a new player, each on a clean screen: story, how to play,
+  difficulty."
   []
   (println)
-  (render/clear)                      ; the start screens are pages, redrawn
+  (render/clear)
   (typing/type-out assets/story)
   (pause)
   (render/clear)

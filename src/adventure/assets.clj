@@ -1,17 +1,11 @@
-(ns adventure.assets)
-
-;; # Assets: the logo and the longer screens of text.
-;;
-;; Data only, like world.clj.  world.clj holds the game itself (rooms,
-;; items, handbook, scope views, hints); this file holds what is shown
-;; around it: the logo, the start screens, the help and the replies to
-;; commands nobody understands.  Short messages stay next to the code that
-;; prints them.
+(ns adventure.assets
+  "Data only: the logo, colors and longer screens of text.  The game itself
+  is in world.clj; short messages stay next to the code that prints them.")
 
 ;; ## Logo
 
 (def logo
-  "DEAD AIR in block letters, one string per line.  logo.clj animates it."
+  "DEAD AIR in block letters, one string per line."
   ["██████╗ ███████╗ █████╗ ██████╗    █████╗ ██╗██████╗ "
    "██╔══██╗██╔════╝██╔══██╗██╔══██╗  ██╔══██╗██║██╔══██╗"
    "██║  ██║█████╗  ███████║██║  ██║  ███████║██║██████╔╝"
@@ -22,13 +16,12 @@
 (def tagline "             A text adventure in Clojure")
 
 ;; ## Colors
-;; Numbers from the 256-color palette (232-255 are greys).  Only used on a
-;; real terminal; pipes and Calva get plain text.
 
 (def colors
-  {:prompt 244     ; the > (and tuner> ...) before what you type: grey
-   :input  117     ; what you type: light blue
-   :room   179})   ; room names, == The studio ==: soft gold
+  "256-color palette numbers: prompt grey, input light blue, room names gold."
+  {:prompt 244
+   :input  117
+   :room   179})
 
 ;; ## Start screens
 
