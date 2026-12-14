@@ -2,8 +2,7 @@
   (:require [clojure.string :as str]
             [adventure.world :as world]
             [adventure.assets :as assets]
-            [adventure.input :as input]
-            [adventure.logo :as logo]))
+            [adventure.render :as render]))
 
 ;; # Actions: what the player does while walking around.
 
@@ -47,9 +46,7 @@
   [room]
   (let [title (str/replace (:title room) #"^(in|at|on) " "")
         text  (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")]
-    (if (input/terminal?)
-      (str "\u001b[1;38;5;" (:room assets/colors) "m" text "\u001b[0m")   ; 1 = bold
-      text)))
+    (render/paint (:room assets/colors) :bold text)))
 
 (defn status
   "Print the room's header, then the long :desc on the first visit or
@@ -173,7 +170,7 @@
 (defn clear-screen
   "Wipe the screen, like clear in a terminal.  Does nothing with pipes."
   [state]
-  (logo/clear)
+  (render/clear)
   state)
 
 ;; ## Help

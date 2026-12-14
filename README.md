@@ -36,8 +36,9 @@ src/adventure/
   save.clj       save codes: game state <-> 35-character code
   world.clj      all rooms, items, handbook pages and hints (data only)
   assets.clj     logo, start screens, help text (data only)
+  render.clj     drawing on the terminal: colors, clearing the screen
   logo.clj       the logo's tune-in animation
-  typing.clj     story text typed out letter by letter; word wrap
+  typing.clj     intro and ending typed out letter by letter
 ```
 
 ## A few words about saving

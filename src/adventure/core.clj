@@ -8,6 +8,7 @@
             [adventure.input :as input]
             [adventure.assets :as assets]
             [adventure.logo :as logo]
+            [adventure.render :as render]
             [adventure.typing :as typing]))
 
 ;; # Dead Air: the start screen and the main REPL.
@@ -28,7 +29,7 @@
   (let [line (str/trim (str/lower-case (or (input/ask "> ") "")))
         mode (if (str/blank? line) :medium (keyword line))]
     (if (contains? assets/modes mode)
-      (do (logo/clear)              ; the game starts on a clean screen
+      (do (render/clear)              ; the game starts on a clean screen
           (println (assets/modes mode))
           (assoc-in state [:adventurer :mode] mode))
       (recur state))))
@@ -38,13 +39,13 @@
   The command list isn't forced on them: how-to-play points to help."
   []
   (println)
-  (logo/clear)                      ; the start screens are pages, redrawn
+  (render/clear)                      ; the start screens are pages, redrawn
   (typing/type-out assets/story)
   (pause)
-  (logo/clear)
+  (render/clear)
   (typing/type-out assets/how-to-play)
   (pause)
-  (logo/clear)
+  (render/clear)
   (choose-mode world/init-state))
 
 (defn start-state
@@ -56,7 +57,7 @@
     (if (or (nil? line) (str/blank? line))
       (new-game)
       (if-let [state (save/decode line)]
-        (do (logo/clear)
+        (do (render/clear)
             (println "Save loaded.  help shows the commands.")
             state)
         (do (println "That save code doesn't work.")

@@ -1,28 +1,19 @@
 (ns adventure.logo
   (:require [clojure.string :as str]
             [adventure.assets :as assets]
-            [adventure.input :as input])
+            [adventure.input :as input]
+            [adventure.render :as render :refer [esc reset grey static]])
   (:import [java.util Random]))
 
 ;; # Logo: the title tunes in like a weak radio signal.
 ;;
 ;; Static settles into the letters over a few seconds, but never quite
-;; clears: a few specks stay and the letters keep flickering.  Only greys,
-;; from the 24 greys of the 256-color palette (232 = black .. 255 = white).
+;; clears: a few specks stay and the letters keep flickering.  Only greys
+;; (render/grey).
 ;;
 ;; An animation is just frames: draw the logo, move the cursor back up to
 ;; its first line, draw the next frame over it, wait 1/30 s, repeat.
 ;; Pipes, tests and Calva get the plain logo, without escape codes.
-
-(def esc "\u001b[")
-(def reset (str esc "0m"))
-
-(defn grey
-  "Escape code for a grey; level 0 is black, 1 is white."
-  [level]
-  (str esc "38;5;" (+ 232 (Math/round (* 23.0 (max 0.0 (min 1.0 level))))) "m"))
-
-(def static "░▒▓")
 
 (defn base
   "How bright a character is when the signal is clean: the solid blocks
@@ -94,19 +85,11 @@
         (try (.removeShutdownHook (Runtime/getRuntime) hook)
              (catch IllegalStateException _ nil))))))     ; already shutting down
 
-(defn clear
-  "Wipe the screen and start at the top, so a page is redrawn instead of
-  pushed up.  Only on a terminal."
-  []
-  (when (input/terminal?)
-    (print (str esc "2J" esc "H"))
-    (flush)))
-
 (defn show
   "The logo and the tagline on a fresh screen: animated on a terminal,
   plain otherwise."
   []
-  (clear)
+  (render/clear)
   (if (input/terminal?)
     (animate play-seconds)
     (println (str/join "\n" assets/logo)))

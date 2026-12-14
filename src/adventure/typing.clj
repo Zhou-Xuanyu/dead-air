@@ -1,7 +1,7 @@
 (ns adventure.typing
   (:require [clojure.string :as str]
             [adventure.input :as input]
-            [adventure.logo :as logo])
+            [adventure.render :as render])
   (:import [java.util Random]
            [org.jline.terminal Terminal]))
 
@@ -80,7 +80,7 @@
   (if-let [^Terminal t (input/term)]
     (let [text    (str/replace (fit t text) "\n" "\r\n")
           before  (.enterRawMode t)
-          restore #(do (print logo/reset) (flush) (.setAttributes t before))
+          restore #(do (print render/reset) (flush) (.setAttributes t before))
           hook    (Thread. ^Runnable restore)
           rnd     (Random.)
           cols    (max 1 (.getWidth t))
@@ -98,9 +98,9 @@
                              (< (.nextDouble rnd) stall-chance))]
               (print c)
               (when stall                       ; a speck where the next letter goes
-                (print (str (logo/grey (+ 0.3 (* 0.2 (.nextDouble rnd))))
-                            (nth logo/static (.nextInt rnd (count logo/static)))
-                            logo/reset "\b")))
+                (print (str (render/grey (+ 0.3 (* 0.2 (.nextDouble rnd))))
+                            (nth render/static (.nextInt rnd (count render/static)))
+                            render/reset "\b")))
               (flush)
               (if (key-pressed? (if stall stall-ms char-ms))
                 (do (print (subs text (inc i)))  ; the rest at once
