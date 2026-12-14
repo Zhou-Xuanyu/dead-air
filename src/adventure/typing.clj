@@ -5,11 +5,12 @@
   (:import [java.util Random]
            [org.jline.terminal Terminal]))
 
-;; # Typing: story text arrives letter by letter, like a weak signal.
+;; # Typing: the intro and the ending arrive letter by letter, like a weak
+;; signal.  (Room text prints at once: it is read again and again.)
 ;;
 ;; Steady most of the time; now and then, between two words, the signal
 ;; stalls and a speck of static flashes.  Any key shows the rest at once.
-;; Text is also wrapped at word boundaries to the terminal's width.
+;; Wrapping at word boundaries is there but off (wrap?): the terminal wraps.
 ;;
 ;; Only on a real terminal (input/term).  Pipes, tests and Calva get the
 ;; text printed at once and unwrapped, exactly as before.
@@ -18,7 +19,9 @@
 (def char-ms      4)      ; per letter: faster than reading, so you never wait
 (def stall-chance 0.07)   ; at each space: chance of a stall
 (def stall-ms     120)    ; how long a stall lasts
-(def max-width    80)     ; wrap at the terminal's width, but no wider
+(def wrap?        false)  ; true: break lines at spaces ourselves; false: the
+                          ; terminal wraps (and re-wraps when resized)
+(def max-width    80)     ; when wrapping: the terminal's width, but no wider
 
 (defn wrap-line
   "Break one line at spaces so no piece is longer than width.  A word
@@ -47,16 +50,10 @@
   (let [w (.getWidth t)]
     (if (pos? w) (min max-width (dec w)) max-width)))
 
-(defn say
-  "Print text wrapped to the terminal, all at once (for text seen again)."
-  [text]
-  (if-let [t (input/term)]
-    (println (wrap (width t) text))
-    (println text)))
-
-;; Keys are checked on System/in directly: JLine's own reader only notices
-;; a key while it is reading, and its read with a timeout waits ~100 ms
-;; whatever the timeout, far too slow for 12 ms letters.
+(defn fit
+  "text ready for the terminal t: wrapped if wrap? is on."
+  [t text]
+  (if wrap? (wrap (width t) text) text))
 
 (defn key-pressed?
   "Wait ms, then: has a key come in meanwhile?"
@@ -81,18 +78,24 @@
   game is stopped halfway (Ctrl+C)."
   [text]
   (if-let [^Terminal t (input/term)]
-    (let [text    (str/replace (wrap (width t) text) "\n" "\r\n")
+    (let [text    (str/replace (fit t text) "\n" "\r\n")
           before  (.enterRawMode t)
           restore #(do (print logo/reset) (flush) (.setAttributes t before))
           hook    (Thread. ^Runnable restore)
           rnd     (Random.)
+          cols    (max 1 (.getWidth t))
           n       (count text)]
       (.addShutdownHook (Runtime/getRuntime) hook)
       (try
-        (loop [i 0]
+        (loop [i 0, col 0]                       ; col: where the cursor is
           (when (< i n)
             (let [c     (.charAt ^String text i)
-                  stall (and (= c \space) (< (.nextDouble rnd) stall-chance))]
+                  col   (if (#{\return \newline} c) 0 (inc col))
+                  stall (and (= c \space)
+                             ;; the speck goes in the next cell; not at a line's
+                             ;; edge, where \b misbehaves after a wrap
+                             (< 0 (mod col cols) (dec cols))
+                             (< (.nextDouble rnd) stall-chance))]
               (print c)
               (when stall                       ; a speck where the next letter goes
                 (print (str (logo/grey (+ 0.3 (* 0.2 (.nextDouble rnd))))
@@ -102,7 +105,7 @@
               (if (key-pressed? (if stall stall-ms char-ms))
                 (do (print (subs text (inc i)))  ; the rest at once
                     (drain))
-                (recur (inc i))))))
+                (recur (inc i) col)))))
         (print "\r\n")
         (flush)
         (finally
