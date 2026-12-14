@@ -6,7 +6,8 @@
             [adventure.dispatch :as dispatch]
             [adventure.actions :as actions]
             [adventure.input :as input]
-            [adventure.assets :as assets]))
+            [adventure.assets :as assets]
+            [adventure.logo :as logo]))
 
 ;; # Dead Air: the start screen and the main REPL.
 ;;
@@ -59,10 +60,10 @@
             (recur))))))
 
 (defn intro
-  "The start screen: the title, then a new game or a saved one.
+  "The start screen: the logo, then a new game or a saved one.
   Returns the starting state."
   []
-  (println assets/title)
+  (logo/show)
   (println)
   (let [state (start-state)]
     (println)

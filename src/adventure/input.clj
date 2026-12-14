@@ -21,12 +21,18 @@
               (.build))))
       (catch Exception _ nil)))) ; can't open JLine: plain read-line, as for dumb
 
+(defn terminal?
+  "Are we talking to a real terminal (so JLine, colors and animation work)?
+  Not with pipes, and not in nREPL/Calva: there *in* is rebound and isn't
+  this JVM's terminal, so JLine isn't even opened."
+  []
+  (boolean (and (identical? *in* (.getRawRoot #'*in*)) @reader)))
+
 (defn ask
   "Show prompt, read one line.  nil at end of input (Ctrl+D too);
   Ctrl+C exits, as it would without JLine."
   [prompt]
-  ;; *in* rebound (nREPL/Calva): its input isn't this JVM's terminal, so don't open JLine.
-  (if-let [r (and (identical? *in* (.getRawRoot #'*in*)) @reader)]
+  (if-let [r (and (terminal?) @reader)]
     (try (.readLine r prompt)
          (catch EndOfFileException _ nil)
          (catch UserInterruptException _ (System/exit 130))) ; 130 = default SIGINT exit

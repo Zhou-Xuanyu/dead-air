@@ -35,7 +35,8 @@ src/adventure/
   tools.clj      each tool's own prompt and the receiver physics
   save.clj       save codes: game state <-> 35-character code
   world.clj      all rooms, items, handbook pages and hints (data only)
-  assets.clj     title, start screens, help text (data only)
+  assets.clj     logo, start screens, help text (data only)
+  logo.clj       the logo's tune-in animation
 ```
 
 ## A few words about saving

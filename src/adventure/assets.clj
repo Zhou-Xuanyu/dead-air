@@ -1,24 +1,25 @@
 (ns adventure.assets)
 
-;; # Assets: the title and the longer screens of text.
+;; # Assets: the logo and the longer screens of text.
 ;;
 ;; Data only, like world.clj.  world.clj holds the game itself (rooms,
 ;; items, handbook, scope views, hints); this file holds what is shown
-;; around it: the title, the start screens, the help and the replies to
+;; around it: the logo, the start screens, the help and the replies to
 ;; commands nobody understands.  Short messages stay next to the code that
 ;; prints them.
 
-;; ## Title
+;; ## Logo
 
-(def title
-  ;; Backslashes are doubled: in a Clojure string \\ prints one \.
-  " ____  _____    _    ____        _    ___ ____
-|  _ \\| ____|  / \\  |  _ \\      / \\  |_ _|  _ \\
-| | | |  _|   / _ \\ | | | |    / _ \\  | || |_) |
-| |_| | |___ / ___ \\| |_| |   / ___ \\ | ||  _ <
-|____/|_____/_/   \\_\\____/   /_/   \\_\\___|_| \\_\\
+(def logo
+  "DEAD AIR in block letters, one string per line.  logo.clj animates it."
+  ["██████╗ ███████╗ █████╗ ██████╗    █████╗ ██╗██████╗ "
+   "██╔══██╗██╔════╝██╔══██╗██╔══██╗  ██╔══██╗██║██╔══██╗"
+   "██║  ██║█████╗  ███████║██║  ██║  ███████║██║██████╔╝"
+   "██║  ██║██╔══╝  ██╔══██║██║  ██║  ██╔══██║██║██╔══██╗"
+   "██████╔╝███████╗██║  ██║██████╔╝  ██║  ██║██║██║  ██║"
+   "╚═════╝ ╚══════╝╚═╝  ╚═╝╚═════╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═╝"])
 
-          A text adventure in Clojure")
+(def tagline "             A text adventure in Clojure")
 
 ;; ## Start screens
 
