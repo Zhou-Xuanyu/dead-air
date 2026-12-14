@@ -30,7 +30,8 @@ It is all dark and you can barely see, but you know there must be a blueprint ha
 
 (def how-to-play
   "How to play: read the text, then type a command and press Enter.
-For example: look; n; take antenna-feed; use rf-filter")
+For example: look; n; take antenna-feed; use rf-filter
+Type help any time for the list of commands.")
 
 (def choose-mode
   "Choose a difficulty (change it later with mode):

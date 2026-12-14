@@ -32,15 +32,13 @@
       (recur state))))
 
 (defn new-game
-  "The pages for a new player: story, how to play, commands, difficulty."
+  "The pages for a new player: story, how to play, difficulty.
+  The command list isn't forced on them: how-to-play points to help."
   []
   (println)
   (println assets/story)
   (pause)
   (println assets/how-to-play)
-  (pause)
-  (println assets/help-text)
-  (println "help shows this list again any time.")
   (pause)
   (choose-mode world/init-state))
 
