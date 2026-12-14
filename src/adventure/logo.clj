@@ -34,7 +34,8 @@
 
 ;; Timing: tune these to change the feel.
 (def settle-seconds 3.5)   ; static -> letters
-(def play-seconds   5.0)   ; whole animation; then the last frame stays
+(def play-seconds   6.5)   ; whole animation: settling, then the logo holds
+                           ; on its own a while before the start screen
 (def static-rate    10)    ; new static pattern per second
 (def flicker-rate   6)     ; new flicker pattern per second
 
@@ -93,9 +94,19 @@
         (try (.removeShutdownHook (Runtime/getRuntime) hook)
              (catch IllegalStateException _ nil))))))     ; already shutting down
 
-(defn show
-  "The logo and the tagline: animated on a terminal, plain otherwise."
+(defn clear
+  "Wipe the screen and start at the top, so a page is redrawn instead of
+  pushed up.  Only on a terminal."
   []
+  (when (input/terminal?)
+    (print (str esc "2J" esc "H"))
+    (flush)))
+
+(defn show
+  "The logo and the tagline on a fresh screen: animated on a terminal,
+  plain otherwise."
+  []
+  (clear)
   (if (input/terminal?)
     (animate play-seconds)
     (println (str/join "\n" assets/logo)))

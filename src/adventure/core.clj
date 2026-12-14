@@ -24,11 +24,12 @@
 (defn choose-mode
   "Ask a new player for the difficulty.  Enter alone picks medium."
   [state]
-  (println assets/choose-mode)
+  (typing/type-out assets/choose-mode)
   (let [line (str/trim (str/lower-case (or (input/ask "> ") "")))
         mode (if (str/blank? line) :medium (keyword line))]
     (if (contains? assets/modes mode)
-      (do (println (assets/modes mode))
+      (do (logo/clear)              ; the game starts on a clean screen
+          (println (assets/modes mode))
           (assoc-in state [:adventurer :mode] mode))
       (recur state))))
 
@@ -37,22 +38,26 @@
   The command list isn't forced on them: how-to-play points to help."
   []
   (println)
+  (logo/clear)                      ; the start screens are pages, redrawn
   (typing/type-out assets/story)
   (pause)
-  (println assets/how-to-play)
+  (logo/clear)
+  (typing/type-out assets/how-to-play)
   (pause)
+  (logo/clear)
   (choose-mode world/init-state))
 
 (defn start-state
   "Ask for a save code.  Enter alone starts a new game;
   a bad code asks again."
   []
-  (println "Press Enter for a new game, or paste a save code.")
+  (typing/type-out "Press Enter for a new game, or paste a save code.")
   (let [line (input/ask "> ")]
     (if (or (nil? line) (str/blank? line))
       (new-game)
       (if-let [state (save/decode line)]
-        (do (println "Save loaded.  help shows the commands.")
+        (do (logo/clear)
+            (println "Save loaded.  help shows the commands.")
             state)
         (do (println "That save code doesn't work.")
             (println "Paste it again, or press Enter for a new game.")

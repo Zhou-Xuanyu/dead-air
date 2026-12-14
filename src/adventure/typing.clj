@@ -15,22 +15,24 @@
 ;; text printed at once and unwrapped, exactly as before.
 
 ;; Tune these to change the feel.
-(def char-ms      12)     ; per letter
+(def char-ms      4)      ; per letter: faster than reading, so you never wait
 (def stall-chance 0.07)   ; at each space: chance of a stall
-(def stall-ms     180)    ; how long a stall lasts
+(def stall-ms     120)    ; how long a stall lasts
 (def max-width    80)     ; wrap at the terminal's width, but no wider
 
 (defn wrap-line
   "Break one line at spaces so no piece is longer than width.  A word
-  longer than width gets a line of its own.  Dashed names stay whole."
+  longer than width gets a line of its own.  Dashed names stay whole.
+  An indented line keeps its indent on every piece."
   [width line]
-  (loop [words (re-seq #"\S+ *" line), current "", done []]
-    (if-let [word (first words)]
-      (if (or (empty? current)
-              (<= (count (str current (str/trimr word))) width))
-        (recur (rest words) (str current word) done)
-        (recur (rest words) word (conj done (str/trimr current))))
-      (conj done (str/trimr current)))))
+  (let [indent (re-find #"^ *" line)]
+    (loop [words (re-seq #"\S+ *" line), current indent, done []]
+      (if-let [word (first words)]
+        (if (or (= current indent)
+                (<= (count (str current (str/trimr word))) width))
+          (recur (rest words) (str current word) done)
+          (recur (rest words) (str indent word) (conj done (str/trimr current))))
+        (conj done (str/trimr current))))))
 
 (defn wrap
   "Wrap every line of text; line breaks already in it are kept."
