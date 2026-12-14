@@ -1,7 +1,8 @@
 (ns adventure.actions
   (:require [clojure.string :as str]
             [adventure.world :as world]
-            [adventure.assets :as assets]))
+            [adventure.assets :as assets]
+            [adventure.input :as input]))
 
 ;; # Actions: what the player does while walking around.
 
@@ -40,10 +41,14 @@
     (k room)))
 
 (defn header
-  "\"in the archive\" => \"== The archive ==\""
+  "\"in the archive\" => \"== The archive ==\", in the room color on a
+  terminal."
   [room]
-  (let [title (str/replace (:title room) #"^(in|at|on) " "")]
-    (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")))
+  (let [title (str/replace (:title room) #"^(in|at|on) " "")
+        text  (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")]
+    (if (input/terminal?)
+      (str "\u001b[1;38;5;" (:room assets/colors) "m" text "\u001b[0m")   ; 1 = bold
+      text)))
 
 (defn status
   "Print the room's header, then the long :desc on the first visit or

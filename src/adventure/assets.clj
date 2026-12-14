@@ -21,6 +21,15 @@
 
 (def tagline "             A text adventure in Clojure")
 
+;; ## Colors
+;; Numbers from the 256-color palette (232-255 are greys).  Only used on a
+;; real terminal; pipes and Calva get plain text.
+
+(def colors
+  {:prompt 244     ; the > (and tuner> ...) before what you type: grey
+   :input  117     ; what you type: light blue
+   :room   179})   ; room names, == The studio ==: soft gold
+
 ;; ## Start screens
 
 (def story

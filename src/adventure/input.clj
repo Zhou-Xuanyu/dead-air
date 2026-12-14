@@ -1,9 +1,11 @@
 (ns adventure.input
   "Typed input.  With a real terminal, JLine gives history (up/down) and
   cursor keys; otherwise (pipes, Calva/nREPL) plain read-line."
-  (:import [org.jline.reader LineReader$Option LineReaderBuilder
+  (:require [adventure.assets :as assets])
+  (:import [org.jline.reader LineReader$Option LineReaderBuilder Highlighter
             EndOfFileException UserInterruptException]
-           [org.jline.terminal Terminal TerminalBuilder]))
+           [org.jline.terminal Terminal TerminalBuilder]
+           [org.jline.utils AttributedString AttributedStyle]))
 
 (defn console?
   "Are stdin and stdout both a terminal?  Asked before opening JLine: with
@@ -16,6 +18,14 @@
     (try (boolean (clojure.lang.Reflector/invokeInstanceMethod c "isTerminal" (object-array 0)))
          (catch Exception _ true))
     false))
+
+(def input-color
+  "Shows what the player types in the input color, as it is typed."
+  (reify Highlighter
+    (highlight [_ _ buffer]
+      (AttributedString. ^String buffer
+                         (.foreground AttributedStyle/DEFAULT
+                                      (int (:input assets/colors)))))))
 
 (def reader
   ;; delay: the terminal is opened on the first read, not when the ns loads.
@@ -31,6 +41,7 @@
             (-> (LineReaderBuilder/builder)
                 (.terminal terminal)
                 (.option LineReader$Option/DISABLE_EVENT_EXPANSION true) ; "!" stays literal
+                (.highlighter input-color)
                 (.build))))
         (catch Exception _ nil))))) ; can't open JLine: plain read-line, as for dumb
 
@@ -51,7 +62,7 @@
   Ctrl+C exits, as it would without JLine."
   [prompt]
   (if-let [r (and (terminal?) @reader)]
-    (try (.readLine r prompt)
+    (try (.readLine r (str "\u001b[38;5;" (:prompt assets/colors) "m" prompt "\u001b[0m"))
          (catch EndOfFileException _ nil)
          (catch UserInterruptException _ (System/exit 130))) ; 130 = default SIGINT exit
     (do (print prompt) (flush) (read-line))))
