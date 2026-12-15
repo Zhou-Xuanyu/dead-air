@@ -22,13 +22,14 @@
    :d :down,  :down  :down})
 
 ;; Verbs that need exactly one thing after them (take antenna-feed).
-(def object-verbs #{:take :drop :use :jump})
+(def object-verbs #{:take :drop :use :revisit})
 
 (def shortcuts
   "Short or other verbs and the command they stand for.  Only examine and
   use are in the help; the rest just work."
   {:l :look, :x :examine, :inspect :examine, :check :examine,
-   :read :use, :operate :use, :get :take, :cls :clear})
+   :read :use, :operate :use, :get :take, :cls :clear,
+   :options :memory, :jump :revisit})
 
 (def filler
   "Words dropped from a command: look at the map => look map."
@@ -49,8 +50,8 @@
     ;; --- moving ---
     [(d :guard directions)]      (actions/go state (directions d))
     [:go (d :guard directions)]  (actions/go state (directions d))
-    [:options]                   (actions/options state)
-    [:jump r]                    (actions/jump state r)
+    [:memory]                    (actions/memory state)
+    [:revisit r]                 (actions/revisit state r)
 
     ;; --- looking ---
     [:look]                      (actions/look state)

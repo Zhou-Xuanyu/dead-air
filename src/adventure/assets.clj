@@ -59,8 +59,8 @@ Type easy, medium or hard (Enter for medium).")
   "Movement:
   n, s, e, w  (or north, go north, ...)   move
   u, d        (or up, down)               take the stairs
-  options                                 list the exits
-  jump <room>                             go to a room you have visited
+  memory                                  list the exits
+  revisit <room>                          go to a room you have visited
 
 Actions:
   l, look                                 describe the room again

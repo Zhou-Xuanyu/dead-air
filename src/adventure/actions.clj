@@ -287,7 +287,7 @@
 
 ;; ## Moving and quitting
 
-(defn options
+(defn memory
   "List the exits: direction and the room behind it."
   [state]
   (let [location (get-in state [:adventurer :location])]
@@ -308,9 +308,9 @@
           state)
       (status (assoc-in state [:adventurer :location] dest)))))
 
-(defn jump
+(defn revisit
   "Go straight to a room the player has already visited, by its one-word
-  name (as on the map: jump scope-room)."
+  name (as on the map: revisit scope-room)."
   [state room]
   (let [location (get-in state [:adventurer :location])
         seen     (get-in state [:adventurer :seen])
@@ -324,7 +324,7 @@
       (do (if (contains? (:rooms state) room)
             (println "You haven't been there yet. Walk there first.")
             (println "There's no room by that name."))
-          (println (str "You can jump to: " visited "."))
+          (println (str "You can revisit: " visited "."))
           state)
 
       :else
@@ -333,7 +333,7 @@
 ;; ## Cheat (for debugging; not in help)
 
 (defn cs225
-  "Mark every room as visited, so `jump` can go anywhere, and give the
+  "Mark every room as visited, so `revisit` can go anywhere, and give the
   player the map and the handbook."
   [state]
   (let [rooms (keys (:rooms state))
