@@ -4,8 +4,8 @@ Escape a locked AM radio station by building a receiver and decoding the
 broadcast. The decoded message draws a staircase whose step heights are the
 door code.
 
-Maps and flow only. All game text (rooms, items, handbook, hints, messages)
-is collected in `WORLD.md`.
+Maps and flow only. The game text is in `world.clj` (rooms, items,
+handbook, hints) and `assets.clj` (logo, intro, help, ending).
 
 ## Floor 1 — front end (analog)
 
