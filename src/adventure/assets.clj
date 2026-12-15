@@ -15,6 +15,12 @@
 
 (def tagline "             A text adventure in Clojure")
 
+;; ## Ending
+
+(def ending
+  "Typed out when the door opens."
+  "Which one should I pay regard to? The abrasive electronic sound indication, or the click of the latch bolt? And of course I would step out into the light, but what light? Moonlight, starlight, or the LED light of an empty dressing room, the brightest of all? I remember that LED light. I have never seen light this cold, light getting further away from me so readily. Regardless, I’m outside, or out, or out of it. My parents aren’t working in radio stations anymore, they’ve retired, and after this day there is no more reason to come back, that’s the only thing I’m certain of.")
+
 ;; ## Colors
 
 (def colors
@@ -26,9 +32,7 @@
 ;; ## Start screens
 
 (def story
-  "You are locked inside an AM radio station at night.  The door code is hidden in the station's own broadcast: build a superheterodyne receiver, one stage per room, and decode it to get out.
-
-It is all dark and you can barely see, but you know there must be a blueprint hanging somewhere in a building like this, maybe in the hallway.  Then you realise it would be great fun to just explore and figure out the map yourself.")
+  "In some ways there is no difficulty in this situation: I know I’m in an AM radio station because my parents used to work there, and more often than not, they took me with them, thus an obsession arose. In some ways there is no confusion in this situation: I need to get out, and the only door that leads outside is locked by a keypad lock, and naturally I need the code. There is a note on a wall under the only light left on around me: Dear employees, if, for whatever reason, you still remain in the station after the gates are locked at 6 p.m., please do not panic. The emergency exit code is broadcast on loop on the station’s own frequency after that and you only need to recover the exit code from the AM radio station’s signal to know how to get out. You advised this, and we listened! You have the fun puzzles, and we don’t give the password away to intruders! Thank you for this amazing Idea! This I can do, and I guess it retrospectively means that I am not a trespasser, I said to myself, or the empty space, and a polyphony of echoes replied, glaringly, brushingly like sirens, like alarms. Time to get to work, I thought.")
 
 (def how-to-play
   "How to play: read the text, then type a command and press Enter.

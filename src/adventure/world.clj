@@ -33,45 +33,45 @@
 (def init-rooms
   {;; --- floor 1, bottom row ---
    :rf-room    {:title "in the RF filter room"
-                :brief "The bench lamp still lights the rf-filter; the stairwell is north, the studio east."
-                :desc "A bench lamp throws a small yellow circle onto the bench; beyond it, coils and tuning capacitors crowd the walls, catching the light in copper glints.  In the circle sits an rf-filter (radio frequency filter): a rough band-pass for the raw antenna signal.  The stairwell is a darker shape to the north; the studio lies east."
+                :brief "I can’t see any signs on the door, but if there is one I bet it would say RF and not specify a thing."
+                :desc "Related father, relatively far; realistically foolproof, regrettably fumbled; raging fool, reigning farce; ruminatingly faltered, rudimentary fetters. Radio Frequency, rf-filter. I had a dream once, in it I heard a sound from a radio singing: raining feathers, rain on my feathers kills me with fevers, with the haunting grating timbre of gramophones and I laughed when I woke up because what on earth can rain do to birds? It wouldn’t even scratch a feather."
                 :dir {:north :stairs
                       :east  :studio}
                 :contents #{:rf-filter}}
    :studio     {:title "in the studio"
-                :brief "The silent studio, the keypad glowing blue by the locked door; the hallway is north, the RF filter room west, the archive east."
-                :desc "The studio is dead silent.  The only light comes from the keypad beside the heavy door, the way out, locked; its digits glow a faint blue.  In that glow you make out a cable from the roof antenna, ending in a wall-jack, and an antenna-feed hanging from it.  The hallway opens into darkness to the north, a side door west leads to the RF (radio frequency) filter room, and from the east drifts the smell of old paper: the archive."
+                :brief "The dim on-air button that is the absent Sun, the flickering mixer indicators that are erratic fireflies, the silence that is simply silence, the person that counts as human existence. A tranquil summer night."
+                :desc "I never knew whether my parents were presenters or technicians. Mostly I was just left to my own devices in the empty dressing rooms, looking down at my hands, and then my twiddling thumbs would spin my gaze out towards the closed studio door, and I would hear their voices behind it. I am in the silence behind the studio door when they clocked out and took me home, among the undiscernible sliders and buttons, beside the keypad that dimly shines blue, as blue as Earth and I look upwards to the slightly compromised darkness like the universe tracing a cable to a wall-jack to an antenna-feed to the antenna that disappears in sight, behind the obscuring ceiling and the blinding darkness."
                 :dir {:north :hallway
                       :west  :rf-room
                       :east  :archive}
                 :contents #{:wall-jack :antenna-feed :keypad}}
    :archive    {:title "in the archive"
-                :brief "Dusty shelves in the dark, one reading lamp still on; the tuning room is north, the studio west."
-                :desc "You feel your way between shelves of old logbooks and tape reels, the air thick with dust.  At the far end a single reading lamp is still on, and under it a handbook lies open on its stand, as if someone left it for you.  The studio door is behind you to the west; to the north, the hum of the tuning room leaks through a doorway."
+                :brief "I had a reading lamp just like that in my room, and sometimes I went to bed with it left on. There really wasn’t much difference apart from the slight warm hue in my eyes when I closed them. Sometimes for no reason this hue made my eyes burn as if I was looking directly at the sun, but I just kept sleeping anyway, and I would eventually fall asleep just the same. The Sun would seep into the curtains in the morning, and the lamp light was just negligible by then."
+                :desc "I never liked archives. The corridors between the shelves always make me claustrophobic, and this time is no different, but there is a reading lamp left on at the far end like a vanishing point, and the rays it emits make me realize how dusty this place actually is. I coughed my way through. I can almost feel the irregularities of the silhouettes of the tape reels and the logbooks on me, on my skin, like hives and rashes, but at least there are no echoes. I managed to go through, and under the lamp there is an open handbook, written in handsome italic. I tried to learn that when I was 13, but I just didn’t have much resolution in me. I have written in print capitals ever since to escape the impossible nuances of handwriting."
                 :dir {:north :tuning
                       :west  :studio}
                 :contents #{:handbook}}
 
    ;; --- floor 1, middle row ---
    :stairs     {:title "at the foot of the stairs"
-                :brief "The dark stairwell; the steps lead up to the landing, and the office is north, the hallway east, the RF filter room south."
-                :desc "A narrow stairwell, almost pitch black.  A faint glow from the landing on the second floor shows where the steps lead up.  At the bottom are three doors: the office to the north, the hallway to the east, and the RF (radio frequency) filter room to the south."
+                :brief "I see light from above."
+                :desc "We take the stairs like we take ill, like we take a break like we take flight. What do we take when we take the stairs? Hearts and extremities and replaceable modules, such as bags, such as memories which come with the additional kit of joy or suffering or anything you like, but why do they matter? It’s just the intermeshing of two cogs, truncated and straightened, that hardly matters once it’s over."
                 :dir {:up    :landing
                       :north :office
                       :east  :hallway
                       :south :rf-room}
                 :contents #{}}
    :hallway    {:title "in the hallway"
-                :brief "The dark central hallway; the scope room is north, the studio south, the stairwell west, the tuning room east."
-                :desc "The station's central hallway, long and dark.  As your eyes adjust, you find a map of the station pinned to the wall next to a framed list of credits.  Green light spills from the scope room to the north, the studio is back south, the stairwell opens to the west, and blue status lights blink in the tuning room to the east."
+                :brief "If I just remain stationary and think for a while, I’d be standing at the center of a compass rose, but hallways are for moving, and I am on the move."
+                :desc "A tunnel through darkness made of darkness. And echoes as well, since I am setting foot in here now, loud and rippling echoes that sound like when a stone is thrown into a pond, except the pond is filled with wind and the wind splatters upon contact like water. I am way too slow for the Doppler effect to be perceptible, but it wasn’t like that when I was younger. I ran backwards into a hallway while a sine wave was playing in the room I was facing, and it went siiiiiiiiiiine – siiiiiiiiiiiiiiiiiiigh and I must have cried, I must have cried like kids being themselves or adults being sad, but all I actually remember was the burning brine at the corners of my lips that felt like blisters or ulcers, and I kept running and running until I hit the wall and I howled in pain and tears kept oozing out like the blood that should have to affirm the accident. My mother took me to one of the empty dressing rooms and said: shhhhhhhhhhh, as if she was trying to blow out a candle.\n\nSomething is on the wall, and it might be a map, as I feel something papery when running my palm across it. Then I feel the chill of a metal frame, illuminated by what remains of the lamp light in the archive. The writings in the frame seem to say “credits”."
                 :dir {:north :scope-room
                       :south :studio
                       :west  :stairs
                       :east  :tuning}
                 :contents #{:map :credits}}
    :tuning     {:title "in the tuning room"
-                :brief "Blue lights blink on the racks around the tuner; the IF filter room is north, the hallway west, the archive south."
-                :desc "Racks line both walls, their blue status lights blinking in a slow rhythm, the only light in the room.  A tuner with a big frequency dial sits on the bench, humming quietly.  The racks lead north into the IF (intermediate frequency) filter room; the hallway is west, and the dusty archive south."
+                :brief "I would expect that something so many other things depend on should move on its own, should sort itself out. I’m too used to the revolution of planets, the implementation of gravity and the automatic occurrence of death to appreciate how a dial feels when I move it."
+                :desc "Blinking status lights and their halos are the only source of light in this room, and halos only exist in your eyes and cannot be trusted, because they create an illusion of space, because I just knocked my shin hard on something thanks to that. It might be a bench or a table or a worktop, but I don’t really care at this point. Upon getting closer, I can see a conspicuous dark shade and some small ones beneath it among the status lights that look like a large tuner dial and its knobs, but nothing more apart from that, and it doesn’t bother me."
                 :dir {:north :if-room
                       :west  :hallway
                       :south :archive}
@@ -79,29 +79,29 @@
 
    ;; --- floor 1, top row ---
    :office     {:title "in the station office"
-                :brief "The cramped office, green light on the plaque by its door; the scope room is east, the stairs south."
-                :desc "A cramped office, lit only by green light leaking through the door to the east, from the scope room.  In it you make out a brass plaque by the door, a cluttered desk in the corner, and the gutted chassis of an old receiver on a shelf.  The stairs are to the south."
+                :brief "And the hourglass renews itself with the turbulence I bring whenever I enter."
+                :desc "It’s a still-life in here. Lights left on for shadows, an old receiver chassis for something to take the space outlined by the shelves. I sit behind the desk and kick my feet up, and my heels fall right within the coffee ring, then I see a plaque across the room like a scarred bronze mirror. I wish the office could be larger and the desk could be further away so that the plaque can look like a strange coin, or a lost medal, or a distant star. Everything that glows in the distance in the dark is a star, everything that is illuminated in the dark is a metaphor, and here I am framed by the light among the falling dust, and I’d call this room a snow globe if I smile, or an hourglass regardless of anything. How many seconds older have I been?"
                 :dir {:east  :scope-room
                       :south :stairs}
                 :contents #{:plaque :desk :chassis}}
    :scope-room {:title "in the scope room"
-                :brief "The scope glows green in the dim room; the office is west, the IF filter room east, the hallway south."
-                :desc "A dim room lit by one green screen.  A digital scope sits on the bench, its trace drawing a flat, patient line: it shows any signal you bring, in the time domain or, with its FFT (fast Fourier transform), in the frequency domain.  Through a door to the west you glimpse a cluttered office; to the east lies the quieter IF (intermediate frequency) filter room.  The hallway is back south."
+                :brief "I shout hello, echoes come roaring back at me, and the image of the oscilloscope remains perfectly still, the image of the line used by children to depict the earth."
+                :desc "Only the image of the oscilloscope hovers in the darkness, a green, flat line. A scope that grants sight to nothing. What’s wrong, hi, buddy you’re as cool as a cucumber, hello, is anyone there, kiddo, aren’t you a bit too quiet, daddy’s worried about you, that’s the sequence of wording my father used to employ in the event of my sudden silence. Not silence, anti-sound, the sound of being alone in a hotel room. When he got to the worried part I would cry, I would silently contort my face and wet my eyes and he would be silent and would hold me in his arms, sometimes lifting me up, sometimes squatting down for me. Then I would stop crying, and we would call it a day."
                 :dir {:west  :office
                       :east  :if-room
                       :south :hallway}
                 :contents #{:scope}}
    :if-room    {:title "in the IF filter room"
-                :brief "The if-filter waits in its shielded box; the scope room is west, the tuning room south."
-                :desc "A clean, quiet room, almost cold.  A shielded box on the bench glows a steady blue: inside, a precise if-filter (intermediate frequency filter), fixed at 455 kHz.  The green glow of the scope room shows through the door to the west, and the racks of the tuning room hum to the south."
+                :brief "I see 455, I acknowledge 455, I’ll try to remember 455, but it’s too unimportant for the effort."
+                :desc "The if-filter is fixed at 455 kHz. I’m not going to argue with that. My parents taught me to respect reality whenever they could."
                 :dir {:west  :scope-room
                       :south :tuning}
                 :contents #{:if-filter}}
 
    ;; --- floor 2 ---
    :landing      {:title "on the second-floor landing"
-                  :brief "The top of the stairs, where three wings split: the oscillator room north, the sampling room east, the diode room south.  The stairs lead down."
-                  :desc "The top of the stairs.  Three dark corridors split here, each with a faint light at its end: the coherent-detector wing starts at the oscillator room to the north, the digital wing at the sampling room to the east, and the envelope-detector wing at the diode room to the south.  Behind you, the stairs lead back down."
+                  :brief "Another time I dreamt of opening a tattoo shop upstairs in a townhouse. I would put my patrons on a gramophone and put on a Venetian carnival mask, and then I would sing into the horn so that the needle would vibrate on their skins and they would get the patterns they wanted. One of them didn’t specify any patterns, they just told me what to sing. As the gramophone worked I saw curves, I saw a heart for Cupid, a heart for anatomy, a rugged boulder for Sisyphus, a solid circle like a full stop, and a solid rectangular bar like a redaction mark. Then I woke up to a lethal stomachache."
+                  :desc "Away from the stairs fork three corridors. I dreamt of this place a lot, mostly nightmares, of being chased down the left, of limping down the right and leaving a trail of oily blood, of being frozen where the corridors fork. I dreamt of the middle corridor only once, with my chest open and my mother chasing me, let me get it stitched up, sometimes she said, and other times she said god what has the doctor done to you. I was more perplexed than afraid because I thought if I stick my hand into my chest and squeeze on my heart manually, I could get a more forceful blood circulation and might even run faster. I did run faster, I ran faster and faster until my feet felt like they were stepping on the carpets back home. Then I tripped over, there was a pair of children’s scissors on the ground. I woke up as my heart landed on it."
                   :dir {:down  :stairs
                         :north :osc-room
                         :east  :sampling-room
@@ -109,44 +109,44 @@
                   :contents #{}}
    ;; north row: coherent path
    :osc-room     {:title "in the oscillator room"
-                  :brief "The oscillator hums on the bench; the mixer room is east, the landing south."
-                  :desc "The first stop on the coherent path.  On the bench an oscillator hums, its frequency dial and phase knob lit by a small blue display.  Its cable runs east through the wall into the mixer room; the landing is back south, in the dark."
+                  :brief "The book said decay is only the second phase of a sound."
+                  :desc "I wasn’t impressed even when I first encountered an actual oscillator as a child. It was just a microwave that lost its mind to me, and so were any other knob-operated electronics. Then I turned 15 and decided to try music production on a whim, and my mother put a book about its basics on my desk one evening. I remember reading the book until sunrise and how my eyelids felt like they were held up there by inertia or the suspension of entropy, but all I actually did was to write some nonsensical melodies, and disregarded this episode altogether soon after. I told my parents I’d found my life’s calling in making electronic music, asked them to imagine their child being the next Aphex Twin, and that must have been why they bought me this book at all. Except I don’t think they bought it one bit, I remember them responding to my proclamation in the same manner as calling spending the summer by the sea a good idea."
                   :dir {:south :landing
                         :east  :mixer-room}
                   :contents #{:oscillator}}
    :mixer-room   {:title "in the mixer room"
-                  :brief "The mixer sits between its cables; the oscillator room is west, the low-pass room east."
-                  :desc "Under a single dim lamp, a mixer squats on the bench: two inputs, one output, and it multiplies whatever you feed it.  One input cable comes in from the oscillator room to the west; the output runs east, to the low-pass room."
+                  :brief "Why would a face leave apertures for eyes? Isn’t that the characteristic of a mask?"
+                  :desc "This mixer that I am seeing is not the kind of mixer I’ve read about. I had been an aspiring DJ a few months after the Aphex Twin delusion, until I realized that I’d read all about mixers in that book already, with it the realization that it is too tired for a whim, and that tired whims are no whims at all, then I relinquished the idea altogether. My mother saw the look on my face at that instant, she said I’ve grown up while straining her voice to hold back her tears. I remember that I couldn’t take it anymore. I remember that I rushed to the mirror in the bathroom and the image of a heinous pimple caught my eye. My expression had changed to the old childish annoyed curiosity then, and that was all I saw in me. I thought disappointment was a fascist word because of the double s in the spelling."
                   :dir {:west :osc-room
                         :east :lowpass-room}
                   :contents #{:mixer}}
    :lowpass-room {:title "in the low-pass room"
-                  :brief "The low-pass filter at the end of the coherent path; the mixer room is back west."
-                  :desc "The end of the coherent path, a small room where the hum of the building fades.  A low-pass filter sits on the bench, its pilot light glowing blue; it keeps only the slow part of a signal.  The only door leads back west, to the mixer room."
+                  :brief "Give me a blot of light whose shape comes with corners on the wall opposite the entrance, and I’ll call it a door, the way out, but I won’t take it, it just isn’t the sensible thing to do."
+                  :desc "I’ve exhausted the recollection about my whim in the room before, nothing else comes into my mind. I see a shape that signifies a contraption that is called a low-pass. Names are for dying people or at least weary people. I am very weary now, but I appreciate my inadequacy."
                   :dir {:west :mixer-room}
                   :contents #{:low-pass}}
    ;; middle row: digital path
    :sampling-room {:title "in the sampling room"
-                   :brief "The adc waits on the bench; the landing is west, the computer room east."
-                   :desc "The first stop on the digital path, the border between analog and digital.  An adc (analog-to-digital converter) blinks blue on the bench, ready to turn a signal into numbers.  The landing is back west; a thick data cable runs east into the computer room."
+                   :brief "Let me make the conversion, let me say I was a child once and turn the sentence into something that isn’t a sound, into silence, effectively."
+                   :desc "The analog-to-digital converter, the adc, is in the sampling room. Am I noticing the clash between conversion and sampling or am I demonstrating my illiteracy? I retract this statement, I never wanted to make a ceremonious fool of myself. Let me preserve some dignity in untimely sadness, let me mourn the loss of the word to and the two hyphens although I am the culprit this time. Oh screw it, let me cry for something I know but never understand. But I won’t cry. And I can’t cry. And there goes the lethal question."
                    :dir {:west :landing
                          :east :computer-room}
                    :contents #{:adc}}
    :computer-room {:title "in the computer room"
-                   :brief "The computer hums under its desk; the sampling room is back west."
-                   :desc "The end of the digital path.  The room is lit only by a monitor: a computer hums under a desk, its screen showing a demodulation program waiting for samples.  The only door leads back west, to the sampling room."
+                   :brief "The screen lights up and you can’t see yourself anymore, and nor I me."
+                   :desc "A computer illuminates the room like an old TV. A computer’s keyboard clicks like a lock, a computer’s mouse clicks like a lock, a computer on which my fingers twitch like a heart. Digital rendezvous. Kraftwerk. What the Internet has infflicted upon me. ThankyOu, that was our old Wi-Fi password, so that there would be no more of that Father’s Day or Mother’s Day nonsense, said my parents, type it in on these days – you need to every day for your browsing anyways - and consider your obligation fulfilled. I said thank you to them."
                    :dir {:west :sampling-room}
                    :contents #{:computer}}
    ;; south row: envelope path
    :diode-room   {:title "in the diode room"
-                  :brief "The diode sits on the bench; the landing is north, the RC filter room east."
-                  :desc "The first stop on the envelope path.  A bench lamp flickers over a diode that lets current through one way only.  Back north is the landing; to the east, the RC (resistor-capacitor) filter room."
+                  :brief "And the light from the bench lamp flounces around the diode like a monstrance."
+                  :desc "I guess I don’t have to make sense of why there is an entire room dedicated to a diode. It could be anything ranging from obscure management decisions to cult-like worship, and anything would end up entangled in Therapese and be traced back to childhood trauma, and the speculation would subside, and the room would keep being the way it has been."
                   :dir {:north :landing
                         :east  :rc-room}
                   :contents #{:diode}}
    :rc-room      {:title "in the RC filter room"
-                  :brief "The rc-filter sits on the bench at the end of the envelope path; the diode room is back west."
-                  :desc "The end of the envelope path.  In the light of a single bench lamp sits an rc-filter (resistor-capacitor filter).  The only door leads back west, to the diode room."
+                  :brief "I remember that the color of my hair has never changed so far."
+                  :desc "I see the rc-filter, and the only way out is back. I don’t like back, I don’t miss back then. I just keep remembering, or maybe reciting, something that is neither poetry to enjoy nor law to govern. I guess it has to be classified as stand-up comedy then: few make me laugh, more make me smile, all make my lips bend."
                   :dir {:west :diode-room}
                   :contents #{:rc-filter}}})
 
