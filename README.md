@@ -72,3 +72,15 @@ challenging. I highly recommend keeping a browser open while you play, or
 watching a YouTube video first to get the general picture of a
 superheterodyne receiver. The game also covers sampling and aliasing, if
 you end up on the digital path. Anyway, I hope you have fun.
+
+## Thanks
+
+- My dear friend Ermes W., who rewrote the whole text of the game, which I
+  consider the soul of any text adventure game. I totally enjoy playing the
+  game like reading a novel.
+- Prof. Wei He, my ECE 210 instructor: a very nice person and a great
+  teacher, even though I missed too many lectures.
+- Prof. Mattox Beckman, instructor of the CS 225 honors section, for
+  introducing this interesting language.
+- All my other friends who tried the game and gave me valuable feedback to
+  make it better.
