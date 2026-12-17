@@ -53,7 +53,11 @@ think is actually quite nice.
 
 The animated logo and the typing effect are inspired by the video
 [Terminal is All You Need](https://www.youtube.com/watch?v=hKXsGZGeOic)
-from [Tsoding](https://www.youtube.com/@TsodingDaily). Lots of good coding tricks and hacks.
+from [Tsoding](https://www.youtube.com/@TsodingDaily). Lots of good coding
+tricks and hacks. Also, unlike the video, where each frame is calculated at
+runtime, I learned from the CS 225 mp_traversals way: first generate the
+whole vector of frames (strings in this case), then use a helper to render
+them, which is cleaner considering our animation is fairly short.
 
 ## The game
 
