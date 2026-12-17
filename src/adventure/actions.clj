@@ -47,7 +47,7 @@
   [room]
   (let [title (str/replace (:title room) #"^(in|at|on) " "")
         text  (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")]
-    (render/paint (:room assets/colors) :bold text)))
+    (render/paint (:room assets/colors) true text)))
 
 (defn status
   "Print the room's header, then the long :desc on the first visit or
