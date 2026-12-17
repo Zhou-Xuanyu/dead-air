@@ -4,7 +4,7 @@
   (:require [clojure.string :as str]
             [adventure.assets :as assets]
             [adventure.input :as input]
-            [adventure.render :as render :refer [esc reset grey static]])
+            [adventure.render :as render :refer [reset grey static hide-cursor show-cursor up]])
   (:import [java.util Random]))
 
 (def settle-seconds "Static to letters." 3.5)
@@ -50,16 +50,16 @@
   The cursor is hidden meanwhile; a shutdown hook brings it back on Ctrl+C."
   [seconds]
   (let [height (count assets/logo)
-        show   #(do (print (str esc "?25h")) (flush))
+        show   #(do (print show-cursor) (flush))
         hook   (Thread. ^Runnable show)
         start  (System/currentTimeMillis)]
     (.addShutdownHook (Runtime/getRuntime) hook)
-    (print (str esc "?25l"))
+    (print hide-cursor)
     (try
       (loop [first? true]
         (let [t (/ (- (System/currentTimeMillis) start) 1000.0)]
           (when-not first?
-            (print (str esc height "A")))
+            (print (up height)))
           (println (str/join "\n" (frame t)))
           (flush)
           (when (< t seconds)

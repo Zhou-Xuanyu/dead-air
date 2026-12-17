@@ -5,6 +5,15 @@
 
 (def esc "\u001b[")
 (def reset (str esc "0m"))
+(def hide-cursor (str esc "?25l"))
+(def show-cursor (str esc "?25h"))
+(def clear-screen (str esc "2J"))
+(def home "Cursor to the top left." (str esc "H"))
+
+(defn up
+  "Move the cursor up n lines."
+  [n]
+  (str esc n "A"))
 
 (defn color
   "Escape code for color n of the 256-color palette."
@@ -30,5 +39,5 @@
   "Wipe the screen and move to the top."
   []
   (when (input/terminal?)
-    (print (str esc "2J" esc "H"))
+    (print (str clear-screen home))
     (flush)))
