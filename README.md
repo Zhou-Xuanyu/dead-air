@@ -77,10 +77,6 @@ watching a YouTube video first to get the general picture of a
 superheterodyne receiver. The game also covers sampling and aliasing, if
 you end up on the digital path. Anyway, I hope you have fun.
 
-## Thanks
-
-- My dear friend Ermes W., who rewrote the whole text of the game, which I
-  consider the soul of any text adventure game. I totally enjoy playing the
-  game like reading a novel.
-- All my other friends who tried the game and gave me valuable feedback to
-  make it better.
+In the end, very special thanks to my dear friend Ermes W., who rewrote the
+whole text of the game, which I consider the soul of any text adventure
+game. I totally enjoy playing the game like reading a novel.
