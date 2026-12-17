@@ -49,19 +49,29 @@
         text  (str "== " (str/upper-case (subs title 0 1)) (subs title 1) " ==")]
     (render/paint (:room assets/colors) true text)))
 
-(defn status
-  "Print the room's header, then the long :desc on the first visit or
-  the one-line :brief after that.  Marks the room as seen."
-  [state]
+(defn describe
+  "Print the room's header, then with show the long :desc on the first
+  visit or the one-line :brief after that.  Marks the room as seen."
+  [state show]
   (let [location (get-in state [:adventurer :location])
         room     (get-in state [:rooms location])
         seen?    (contains? (get-in state [:adventurer :seen]) location)]
     (println (header room))
     (if seen?
-      (typing/say (room-text state room :brief))
+      (show (room-text state room :brief))
       (do (println)
-          (typing/say (room-text state room :desc))))
+          (show (room-text state room :desc))))
     (update-in state [:adventurer :seen] conj location)))
+
+(defn status
+  "Describe the room the player is in."
+  [state]
+  (describe state typing/say))
+
+(defn arrive
+  "Describe the first room of a game, typed out like the intro."
+  [state]
+  (describe state typing/type-out))
 
 (defn look
   "Print the room's header and full description again."

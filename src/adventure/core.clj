@@ -35,18 +35,19 @@
       (recur state))))
 
 (defn new-game
-  "The pages for a new player, each on a clean screen: story, how to play,
-  difficulty."
+  "The pages for a new player: the difficulty, then how to play under it,
+  then on a clean screen the story, which leads straight into the first
+  room."
   []
   (println)
   (render/clear)
-  (typing/type-out assets/story)
-  (pause)
-  (render/clear)
-  (typing/type-out assets/how-to-play)
-  (pause)
-  (render/clear)
-  (choose-mode world/init-state))
+  (let [state (choose-mode world/init-state)]
+    (println)
+    (typing/type-out assets/how-to-play)
+    (pause)
+    (render/clear)
+    (typing/type-out assets/story)
+    state))
 
 (defn start-state
   "Ask for a save code.  Enter alone starts a new game;
@@ -77,7 +78,7 @@
 (defn -main
   "Start the game.  Run with `clojure -M:run`."
   [& args]
-  (loop [state (actions/status (actions/start-clock (intro)))]
+  (loop [state (actions/arrive (actions/start-clock (intro)))]
     (println)
     (let [line (input/ask "> ")]
       (if (nil? line)
