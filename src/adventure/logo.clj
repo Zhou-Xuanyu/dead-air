@@ -104,10 +104,9 @@
              (catch IllegalStateException _ nil))))))
 
 (defn show
-  "The logo and tagline on a clean screen; animated on a terminal."
+  "The logo on a clean screen; animated on a terminal."
   []
   (render/clear)
   (if (input/terminal?)
     (play frames)
-    (println (str/join "\n" assets/logo)))
-  (println assets/tagline))
+    (println (str/join "\n" assets/logo))))
