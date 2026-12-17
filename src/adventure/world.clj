@@ -188,7 +188,7 @@
 
   STAIRS (up) <-> LANDING (down)"}
    :credits      {:name "credits" :fixed true
-                  :desc "A framed list:\n\n  Dead Air, a CS 225 honors project.\n  The idea comes from ECE 210, Analog Signal Processing.\n  Thanks to Prof. Wei He, my ECE 210 instructor: a very nice person and a\n  great teacher, even though I missed too many lectures.\n  Thanks to Prof. Mattox Beckman, instructor of the CS 225 honors section,\n  for introducing this interesting language."}
+                  :desc "A framed list:\n\n  Dead Air, a CS 225 honors project.\n  The idea comes from ECE 210, Analog Signal Processing.\n\n  Thanks to my dear friend Ermes W., who rewrote the whole text of the game, which I consider the soul of any text adventure game.  I totally enjoy playing the game like reading a novel.\n\n  Thanks to Prof. Wei He, my ECE 210 instructor: a very nice person and a great teacher, even though I missed too many lectures.\n\n  Thanks to Prof. Mattox Beckman, instructor of the CS 225 honors section, for introducing this interesting language.\n\n  And thanks to all my other friends who tried the game and gave me valuable feedback to make it better."}
    ;; --- tuning room ---
    :tuner        {:name "tuner" :fixed true :tool true
                   :usage "Set the oscillator with: lo <kHz>"
