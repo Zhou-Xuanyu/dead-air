@@ -105,6 +105,3 @@
           (try (.removeShutdownHook (Runtime/getRuntime) hook)
                (catch IllegalStateException _ nil)))))
     (println text)))
-
-(comment
-  (type-out "Hello there.  This arrives letter by letter."))
