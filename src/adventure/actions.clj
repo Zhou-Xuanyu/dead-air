@@ -23,21 +23,20 @@
 ;; ## Looking
 
 (defn highlight
-  "Put [brackets] around each item the text names, as a whole word, in the
-  item color on a terminal."
+  "Show each item the text names, as a whole word, in the item color on a
+  terminal."
   [text items]
   (reduce (fn [text item]
             (str/replace text
                          (re-pattern (str "(?<![\\w-])" (name item)
                                           "(?![\\w-])"))
-                         (render/paint (:item assets/colors) false
-                                       (str "[" (name item) "]"))))
+                         (render/paint (:item assets/colors) false (name item))))
           text
           items))
 
 (defn room-text
   "The room's text under key k (:desc or :brief); in easy mode, with the
-  items in it marked."
+  items in it colored."
   [state room k]
   (if (= :easy (get-in state [:adventurer :mode]))
     (highlight (k room) (:contents room))

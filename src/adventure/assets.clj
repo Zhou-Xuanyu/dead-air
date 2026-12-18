@@ -41,15 +41,15 @@ Type help any time for the list of commands.")
 
 (def choose-mode
   "Choose a difficulty (change it later with mode):
-  easy    items are marked [like-this]; hint and todo work
+  easy    items are in color; hint and todo work
   medium  todo works: it says what to do next
   hard    no help but the handbook
 Type easy, medium or hard (Enter for easy).")
 
 (def modes
   "Each mode and what it says when chosen."
-  {:easy   "Easy: items are marked [like-this]; hint and todo work."
-   :medium "Medium: todo works; no hints, no marks."
+  {:easy   "Easy: items are in color; hint and todo work."
+   :medium "Medium: todo works; no hints, no colors."
    :hard   "Hard: no hint, todo or marks.  Tools still explain mistakes."})
 
 ;; ## Help
@@ -78,7 +78,7 @@ Help:
 
 Settings:
   mode                                    show the difficulty
-  mode easy / medium / hard               easy: items marked, hint and todo
+  mode easy / medium / hard               easy: items in color, hint and todo
                                           medium: only todo works
                                           hard: no help
   time                                    time played: this session and total
