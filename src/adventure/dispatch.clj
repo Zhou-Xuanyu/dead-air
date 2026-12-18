@@ -29,7 +29,7 @@
   use are in the help; the rest just work."
   {:l :look, :x :examine, :inspect :examine, :check :examine,
    :read :use, :operate :use, :get :take, :cls :clear,
-   :options :memory, :jump :revisit})
+   :options :memory, :m :memory, :jump :revisit, :r :revisit})
 
 (def filler
   "Words dropped from a command: look at the map => look map."
