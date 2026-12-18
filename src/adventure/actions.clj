@@ -23,13 +23,15 @@
 ;; ## Looking
 
 (defn highlight
-  "Put [brackets] around each item the text names, as a whole word."
+  "Put [brackets] around each item the text names, as a whole word, in the
+  item color on a terminal."
   [text items]
   (reduce (fn [text item]
             (str/replace text
                          (re-pattern (str "(?<![\\w-])" (name item)
                                           "(?![\\w-])"))
-                         (str "[" (name item) "]")))
+                         (render/paint (:item assets/colors) false
+                                       (str "[" (name item) "]"))))
           text
           items))
 

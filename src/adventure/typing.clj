@@ -19,7 +19,7 @@
     (loop [words (re-seq #"\S+ *" line), current indent, done []]
       (if-let [word (first words)]
         (if (or (= current indent)
-                (<= (count (str current (str/trimr word))) width))
+                (<= (render/visible-length (str current (str/trimr word))) width))
           (recur (rest words) (str current word) done)
           (recur (rest words) (str indent word) (conj done (str/trimr current))))
         (conj done (str/trimr current))))))
@@ -52,27 +52,35 @@
        (nth render/static (.nextInt rnd (count render/static)))
        render/reset))
 
+(def letter-or-code
+  "One escape code, or else one letter."
+  (re-pattern (str render/escape-code "|(?s).")))
+
 (defn type-out
   "Print text letter by letter: print, flush, wait.  At some spaces a
-  longer wait, with a speck of static in the next cell."
+  longer wait, with a speck of static in the next cell.  An escape code
+  goes out whole, with no wait."
   [text]
   (if-let [^Terminal t (input/term)]
     (let [text (wrap (width t) text)
           rnd  (Random.)
           cols (max 1 (.getWidth t))]
-      (loop [chars (seq text), col 0]
-        (when-let [c (first chars)]
-          (let [col   (if (= c \newline) 0 (inc col))
-                ;; The speck goes in the next cell, never at a line's edge:
-                ;; \b misbehaves there.
-                stall (and (= c \space)
-                           (< 0 (mod col cols) (dec cols))
-                           (< (.nextDouble rnd) stall-chance))]
-            (print c)
-            (when stall
-              (print (str (speck rnd) "\b")))
-            (flush)
-            (Thread/sleep (long (if stall stall-ms char-ms)))
-            (recur (rest chars) col))))
+      (loop [pieces (re-seq letter-or-code text), col 0]
+        (when-let [piece (first pieces)]
+          (if (re-matches render/escape-code piece)
+            (do (print piece)
+                (recur (rest pieces) col))
+            (let [col   (if (= piece "\n") 0 (inc col))
+                  ;; The speck goes in the next cell, never at a line's edge:
+                  ;; \b misbehaves there.
+                  stall (and (= piece " ")
+                             (< 0 (mod col cols) (dec cols))
+                             (< (.nextDouble rnd) stall-chance))]
+              (print piece)
+              (when stall
+                (print (str (speck rnd) "\b")))
+              (flush)
+              (Thread/sleep (long (if stall stall-ms char-ms)))
+              (recur (rest pieces) col)))))
       (println))
     (println text)))

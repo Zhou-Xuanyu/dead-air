@@ -1,7 +1,8 @@
 (ns adventure.render
   "Drawing on the terminal: colors and clearing.  Escape codes only on a
   real terminal; pipes and Calva get plain text."
-  (:require [adventure.input :as input]))
+  (:require [clojure.string :as str]
+            [adventure.input :as input]))
 
 ;; ## Escape codes
 ;; Each one is esc, then what to do, then a letter that names the command.
@@ -22,6 +23,15 @@
   "Move the cursor up n lines."
   [n]
   (str esc n move-up-end))
+
+(def escape-code
+  "Matches one escape code: esc, digits and ; or ?, then the command letter."
+  #"\u001b\[[0-9;?]*[A-Za-z]")
+
+(defn visible-length
+  "How many cells text takes on screen: escape codes take none."
+  [text]
+  (count (str/replace text escape-code "")))
 
 ;; ## Colors
 

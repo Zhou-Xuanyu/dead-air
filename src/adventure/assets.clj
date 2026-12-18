@@ -22,9 +22,11 @@
 ;; ## Colors
 
 (def colors
-  "256-color palette numbers: prompt grey, input light blue, room names gold."
+  "256-color palette numbers: prompt grey, input and easy-mode items light
+  blue, room names gold."
   {:prompt 244
    :input  117
+   :item   117
    :room   179})
 
 ;; ## Start screens
