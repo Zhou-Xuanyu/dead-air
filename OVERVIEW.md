@@ -103,7 +103,7 @@ can be redone (a new result overwrites the old one).
 - `mode easy | medium | hard` — easy: both work, and items in room
   descriptions are marked `[like-this]`; medium: only `todo`; hard:
   neither. Tool feedback, `examine` and the handbook work in every mode.
-- A new game asks for the mode first; Enter picks medium. A loaded save
+- A new game asks for the mode first; Enter picks easy. A loaded save
   keeps its mode.
 
 ## Saving

@@ -267,7 +267,7 @@
    :tick 0
    :seen #{}
    :hints {}
-   :mode :medium
+   :mode :easy
    ;; Seconds played in earlier sessions (from a save).
    :time-before 0
    ;; Clock reading when this session began.

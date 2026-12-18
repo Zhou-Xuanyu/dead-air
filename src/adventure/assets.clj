@@ -44,7 +44,7 @@ Type help any time for the list of commands.")
   easy    items are marked [like-this]; hint and todo work
   medium  todo works: it says what to do next
   hard    no help but the handbook
-Type easy, medium or hard (Enter for medium).")
+Type easy, medium or hard (Enter for easy).")
 
 (def modes
   "Each mode and what it says when chosen."

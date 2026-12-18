@@ -23,11 +23,11 @@
   (println))
 
 (defn choose-mode
-  "Ask a new player for the difficulty.  Enter alone picks medium."
+  "Ask a new player for the difficulty.  Enter alone picks easy."
   [state]
   (typing/type-out assets/choose-mode)
   (let [line (str/trim (str/lower-case (or (input/ask "> ") "")))
-        mode (if (str/blank? line) :medium (keyword line))]
+        mode (if (str/blank? line) :easy (keyword line))]
     (if (contains? assets/modes mode)
       (do (render/clear)
           (println (assets/modes mode))
